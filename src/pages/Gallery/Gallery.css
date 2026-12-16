@@ -211,6 +211,11 @@
 .gallery-card__preview--typography {
   background: var(--bbb-color-surface);
 }
+.gallery-card__preview.gallery-card__preview--maker-landing,
+.gallery-card__preview.gallery-card__preview--artist-portfolio {
+  /* Full-page examples own their gutters; avoid a second frame around forms. */
+  padding: 0;
+}
 .gallery-card__info {
   padding: var(--bbb-space-5);
   border-top: var(--bbb-border-width) solid var(--bbb-color-border);

@@ -10,6 +10,7 @@ import { Icon } from '../../../components/Icon/Icon'
 import { ListRow } from '../../../components/ListRow/ListRow'
 import { SettingsSection } from '../../../components/SettingsSection/SettingsSection'
 import { Switch } from '../../../components/Switch/Switch'
+import { TaskRow } from '../../../components/TaskRow/TaskRow'
 import './ContentPreviews.css'
 
 const collaborators: AvatarMember[] = [
@@ -227,6 +228,35 @@ export function EmptyStatePreview() {
             ? 'Showing a recoverable error.'
             : 'No collections yet.'}
       </p>
+    </div>
+  )
+}
+
+export function TaskRowPreview() {
+  const [done, setDone] = useState<Record<string, boolean>>({ review: true })
+  const [selected, setSelected] = useState('draft')
+  const tasks = [
+    { id: 'draft', title: 'Draft the launch note', meta: ['Launch', 'Due Fri', 'Writing'] },
+    { id: 'review', title: 'Review the pricing table', meta: ['Launch', 'Done Tue'] },
+    { id: 'assets', title: 'Export the hero images', meta: ['Brand'] },
+  ]
+  return (
+    <div className="content-preview">
+      <div className="content-preview__rows">
+        {tasks.map((task) => (
+          <TaskRow
+            key={task.id}
+            title={task.title}
+            completed={Boolean(done[task.id])}
+            selected={selected === task.id}
+            onCompletedChange={(value) => setDone((current) => ({ ...current, [task.id]: value }))}
+            onOpen={() => setSelected(task.id)}
+            meta={task.meta.map((label) => (
+              <span key={label}>{label}</span>
+            ))}
+          />
+        ))}
+      </div>
     </div>
   )
 }

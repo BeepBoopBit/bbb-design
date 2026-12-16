@@ -1,0 +1,165 @@
+import { expect, test } from '@playwright/test'
+import type { Page } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+
+const examples = ['maker-landing', 'artist-portfolio', 'entrance-sequence', 'project-selection', 'image-reveal', 'scroll-story']
+async function open(page: Page, id: string) {
+  await page.goto(`/gallery?item=${id}`)
+  return page.locator('.gallery-card')
+}
+
+test('maker page builds local entries, validates empty input, and retains the task across style intensity', async ({ page }) => {
+  const card = await open(page, 'maker-landing')
+  const notes = card.getByRole('textbox', { name: 'Release notes' })
+  await notes.fill('')
+  await card.getByRole('button', { name: 'Build my log' }).click()
+  await expect(notes).toBeFocused()
+  await expect(notes).toHaveAttribute('aria-invalid', 'true')
+  await expect(card.getByText('Add at least one update, with each update on its own line.')).toBeVisible()
+  await notes.fill('- Fixed the keyboard path\n\n* Kept a very long release title that should wrap rather than disappear in a narrow project log')
+  await notes.press('Tab')
+  await page.keyboard.press('Enter')
+  const log = card.getByRole('region', { name: 'Local project log' })
+  await expect(log.getByRole('listitem')).toHaveCount(2)
+  await expect(log).toContainText('Fixed the keyboard path')
+  await expect(log).toContainText('2 updates')
+  await expect(card.getByRole('status')).toContainText('2 updates are ready')
+  await card.getByText('Stronger influence', { exact: true }).click()
+  await expect(card.locator('.bbb-maker')).toHaveAttribute('data-intensity', 'strong')
+  await expect(log.getByRole('listitem')).toHaveCount(2)
+  await card.getByRole('button', { name: 'What happens to my notes?' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(card.getByText('This example runs entirely in this page.', { exact: false })).toBeVisible()
+  await card.getByRole('button', { name: 'Load example' }).click()
+  await expect(log.getByRole('listitem')).toHaveCount(3)
+  await card.getByRole('link', { name: 'Make a little log' }).click()
+  await expect(card.getByRole('heading', { name: 'Make a little log' })).toBeInViewport()
+  await notes.fill('First patch\nSecond patch\nThird patch\nFourth patch')
+  await card.getByRole('button', { name: 'Build my log' }).click()
+  await expect(log.getByRole('listitem')).toHaveCount(4)
+  await expect(log).toContainText('Fourth patch')
+  await expect(log).toContainText('4 updates')
+})
+
+test('portfolio details restore focus and inquiry feedback describes its local outcome', async ({ page }) => {
+  const card = await open(page, 'artist-portfolio')
+  const trigger = card.getByRole('button', { name: 'Explore the garden' })
+  await trigger.focus()
+  await page.keyboard.press('Enter')
+  const dialog = page.getByRole('dialog', { name: 'A garden for the things we almost forgot' })
+  await expect(dialog).toBeVisible()
+  await expect(page.locator('.bbb-modal-overlay')).toHaveAttribute('data-bbb-brand', 'ira-vale')
+  await expect(dialog.getByRole('img')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(trigger).toBeFocused()
+  await card.getByRole('button', { name: 'Let’s make something' }).click()
+  const inquiry = page.getByRole('dialog', { name: 'Tell me about your idea' })
+  await inquiry.getByRole('button', { name: 'Preview inquiry' }).click()
+  await expect(inquiry.getByRole('textbox', { name: 'Your name' })).toBeFocused()
+  await inquiry.getByRole('textbox', { name: 'Your name' }).fill('An interested reader')
+  await inquiry.getByRole('textbox', { name: 'Email address' }).fill('reader@example.test')
+  await inquiry.getByRole('textbox', { name: 'A little about your project' }).fill('An illustrated cover with a long, specific brief.')
+  await inquiry.getByRole('button', { name: 'Preview inquiry' }).click()
+  await expect(inquiry.getByRole('status')).toContainText('Nothing has been sent')
+  await inquiry.getByRole('textbox', { name: 'A little about your project' }).fill('A revised brief')
+  await expect(inquiry.getByRole('status')).toBeEmpty()
+  await page.keyboard.press('Escape')
+  await expect(card.getByRole('button', { name: 'Let’s make something' })).toBeFocused()
+})
+
+test('selection works by keyboard and in a fresh touch context', async ({ page, browser }) => {
+  const card = await open(page, 'project-selection')
+  const market = card.getByRole('button', { name: /Meet me after the market/ })
+  await market.focus()
+  await page.keyboard.press('Enter')
+  await expect(market).toHaveAttribute('aria-pressed', 'true')
+  await expect(card.getByRole('status')).toHaveText('Selected: Meet me after the market')
+  await expect(card.getByRole('img', { name: /evening market/ })).toBeVisible()
+  const context = await browser.newContext({ hasTouch: true, viewport: { width: 390, height: 844 } })
+  try {
+    const touch = await context.newPage()
+    await open(touch, 'project-selection')
+    await touch.getByRole('button', { name: /An atlas of little tides/ }).tap()
+    await expect(touch.locator('.gallery-card').getByRole('status')).toHaveText('Selected: An atlas of little tides')
+    await expect(touch.locator('.bbb-pointer-artwork > svg')).toHaveCSS('transform', 'none')
+  } finally { await context.close() }
+})
+
+test('image reveal reverses immediately and reduced motion preserves its selected view', async ({ page }) => {
+  const card = await open(page, 'image-reveal')
+  const toggle = card.getByRole('button', { name: 'Show construction' })
+  await toggle.click()
+  await toggle.click()
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true')
+  await expect(card.getByRole('img')).toHaveAccessibleName(/Construction grid/)
+  await expect(card.getByRole('status')).toContainText('Construction study')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(card.locator('.bbb-image-reveal__construction')).toHaveCSS('transition-duration', '0s')
+  await toggle.focus()
+  await page.keyboard.press('Space')
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  await expect(card.getByRole('status')).toContainText('Finished study')
+})
+
+test('entrances preserve content with reduced motion and without IntersectionObserver', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const card = await open(page, 'entrance-sequence')
+  await expect(card.getByRole('heading', { name: 'A place for your next idea' })).toBeVisible()
+  const replay = card.getByRole('button', { name: 'Replay entrance' })
+  await replay.focus()
+  await page.keyboard.press('Enter')
+  await expect(replay).toBeFocused()
+  await expect(card.locator('.bbb-entrance').first()).toHaveCSS('animation-name', 'none')
+  await page.addInitScript(() => { delete (window as unknown as Record<string, unknown>).IntersectionObserver })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await open(page, 'maker-landing')
+  await expect(page.getByRole('heading', { name: /Release notes\.\s*Ready to read\./ })).toBeVisible()
+  await expect(page.locator('.bbb-entrance').first()).toHaveCSS('opacity', '1')
+})
+
+test('story chapters use real anchors and retain their document order', async ({ page }) => {
+  const card = await open(page, 'scroll-story')
+  const last = card.getByRole('link', { name: /Make the next step clear/ })
+  await last.focus()
+  await page.keyboard.press('Enter')
+  await expect(card.getByRole('heading', { name: 'Make the next step clear' })).toBeInViewport()
+  await expect(last).toHaveAttribute('aria-current', 'step')
+  await expect(card.locator('[data-chapter]')).toHaveCount(3)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(card.locator('.bbb-scroll-story__diagram span').first()).toHaveCSS('transition-duration', '0s')
+})
+
+for (const mode of ['light', 'dark']) {
+  test(`${mode} examples keep narrow/enlarged content and pass automated accessibility checks`, async ({ page }) => {
+    test.setTimeout(120_000)
+    // Scan the settled composition; motion behavior has separate tests above.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.addInitScript(mode => localStorage.setItem('bbb-gallery-appearance', JSON.stringify({ brand: 'bbb', mode, density: 'comfortable' })), mode)
+    for (const id of examples) {
+      await open(page, id)
+      const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+      expect(result.violations, `${id} ${mode}`).toEqual([])
+      for (const width of [390, 320]) {
+        await page.setViewportSize({ width, height: 844 })
+        await page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${id} ${mode} ${width} enlarged text`).toBe(true)
+        expect(await page.locator('.gallery-card__preview').evaluate(element => element.scrollWidth <= element.clientWidth), `${id} ${mode} ${width} preview bounds`).toBe(true)
+        await expect(page.locator('.gallery-card')).toBeVisible()
+      }
+      await page.setViewportSize({ width: 1440, height: 1000 })
+      await page.evaluate(() => { document.documentElement.style.fontSize = '' })
+      if (id === 'maker-landing') {
+        await page.getByText('Stronger influence', { exact: true }).click()
+        const strong = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+        expect(strong.violations, `strong maker ${mode}`).toEqual([])
+        await page.setViewportSize({ width: 320, height: 844 })
+        await page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `strong maker ${mode} enlarged text`).toBe(true)
+        expect(await page.locator('.gallery-card__preview').evaluate(element => element.scrollWidth <= element.clientWidth), `strong maker ${mode} preview bounds`).toBe(true)
+        await page.setViewportSize({ width: 1440, height: 1000 })
+        await page.evaluate(() => { document.documentElement.style.fontSize = '' })
+      }
+    }
+  })
+}

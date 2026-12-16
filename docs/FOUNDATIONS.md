@@ -18,6 +18,11 @@ for the browser matrix and reviewed visual baselines.
 
 ## Motion
 
+For expressive page composition, see [landing and motion examples](LANDING.md).
+They coordinate entrances, selection, image comparison, and readable chapters
+using separate landing choreography tokens while retaining the shared control
+feedback rules below.
+
 Slider handles deepen their shadow on hover and gently enlarge while dragging,
 then settle on release. Their position and track fill follow input immediately.
 Reduced motion removes the enlargement and makes shadow changes instant. Gallery
@@ -94,16 +99,16 @@ filters and product search bars use their appropriate compact treatments.
 | Loading | Prevent duplicate actions, retain a meaningful label and busy state |
 | Empty/error | Explain the state and offer an applicable next action |
 
-Focus returns to overlay triggers. When an action removes its trigger, the consuming
-pattern moves focus to a stable nearby control. Use alerts for errors needing
-attention and polite status messages for completion; avoid announcing initial
-static content unnecessarily. Unsaved changes belong to the consuming workflow.
-The new pattern demonstrates cancel confirmation and a dirty-only beforeunload
 Accent is a budget, not a decoration. Each view has one accent action, the primary
 button. Selection, focus, and the active navigation item also use accent. Ghost and
 secondary buttons, table titles, row links, status text, and close controls use the
 neutral text color, so a list of rows does not read as a list of calls to action.
 
+Focus returns to overlay triggers. When an action removes its trigger, the consuming
+pattern moves focus to a stable nearby control. Use alerts for errors needing
+attention and polite status messages for completion; avoid announcing initial
+static content unnecessarily. Unsaved changes belong to the consuming workflow.
+The new pattern demonstrates cancel confirmation and a dirty-only beforeunload
 listener; integrate the same policy into a consuming app's router.
 
 ## Theme accessibility

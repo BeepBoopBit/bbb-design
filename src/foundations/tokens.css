@@ -119,6 +119,31 @@
   --bbb-duration-spin: 800ms;
   --bbb-duration-instant: 0ms;
   --bbb-easing-standard: cubic-bezier(0.2, 0, 0.2, 1);
+  /* Landing compositions: roles are independent of a particular page or brand. */
+  --bbb-landing-title: clamp(2.75rem, 7cqi, 6.5rem);
+  --bbb-landing-display: clamp(3.5rem, 11cqi, 10rem);
+  --bbb-landing-section-title: clamp(2rem, 4cqi, 3.5rem);
+  --bbb-landing-intro: clamp(1.125rem, 2cqi, 1.5rem);
+  --bbb-landing-line-height: 0.98;
+  --bbb-landing-measure: 38rem;
+  --bbb-landing-gutter: clamp(var(--bbb-space-2), 4cqi, var(--bbb-space-12));
+  --bbb-landing-section-space: clamp(3rem, 8cqi, 6rem);
+  --bbb-landing-duration: 640ms;
+  --bbb-landing-stagger: 90ms;
+  --bbb-landing-travel: var(--bbb-space-6);
+  --bbb-landing-tilt: 5deg;
+  --bbb-landing-perspective: 60rem;
+  --bbb-landing-sticky-offset: 6rem;
+  --bbb-landing-story-height: 20rem;
+  --bbb-landing-image-width: 26rem;
+  --bbb-landing-swatch-size: 2rem;
+  /* Original illustrated scenes use the canonical BBB identity swatches. */
+  --bbb-art-paper: var(--bbb-brand-pearl);
+  --bbb-art-rust: var(--bbb-brand-ember);
+  --bbb-art-green: var(--bbb-brand-teal);
+  --bbb-art-blue: var(--bbb-brand-teal);
+  --bbb-art-sun: var(--bbb-brand-sand);
+  --bbb-art-ink: var(--bbb-brand-ink);
   --bbb-opacity-disabled: 0.45;
   --bbb-opacity-visible: 1;
   --bbb-opacity-hidden: 0;

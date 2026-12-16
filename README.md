@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/icon.png" alt="BBB design system icon" width="160" height="160">
+</p>
+
 # BBB design system
 
 Editable React components, design foundations, and patterns for BBB products.
@@ -43,6 +47,7 @@ ThemeProvider setup, a working first component, and production builds. Gallery's
 - [Brand, token, icon, and component customization](docs/CUSTOMIZATION.md)
 - [Reusable presets and the brand workspace](docs/BRANDS.md)
 - [Motion, layout, state, and accessibility foundations](docs/FOUNDATIONS.md)
+- [Landing pages, portfolios, and motion examples](docs/LANDING.md)
 - [Content and language](docs/CONTENT.md)
 - [Browser and visual verification](docs/QUALITY.md)
 - [Releases and deployment](docs/RELEASING.md)
@@ -85,12 +90,19 @@ BBB keeps its own visual language while aiming for the finish and familiarity of
 a first-party Apple app. The homepage demonstrates the system through interactive
 examples, brand customization, and a direct path to copying the source.
 
-Gallery includes fifteen foundations, eighty component examples, and twelve
+Gallery includes fifteen foundations, eighty component examples, and eighteen
 patterns. Components cover actions, forms, identity, content, menus, navigation,
 and feedback. Patterns combine them into complete experiences: Profile form,
 Settings, Collection, Workspace shell, and Sidebar dropdowns.
 Search by name or keyword, or filter by category. URLs preserve the selected category, search, or isolated example. Each card offers source code, reset, API documentation, and a direct link. The previews use real shared components;
 FilterGroup and Icon also appear throughout the Gallery controls.
+
+The local 0.4.5 source line includes two contrasting landing pages and four motion
+patterns. Patchboard demonstrates subtle/strong gaming+hacker influence through
+a live release board. Ira Vale presents a studio journal with original narrative
+scenes, project dialogs, and an inquiry preview. Both use the main BBB palette and
+shared components with their native styling. See the
+[landing guide](docs/LANDING.md) for selection, adaptation, and local registry use.
 
 Interface icons use [Lucide](https://lucide.dev/) outline artwork through the shared
 `Icon` component. Prefer canonical Lucide names; the original BBB names remain

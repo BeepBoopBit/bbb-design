@@ -67,13 +67,28 @@ export async function catalogEntries() {
       if (declaration.name.getText(source) !== 'galleryItems') continue
       for (const item of declaration.initializer.elements) {
         const values = Object.fromEntries(item.properties.filter(ts.isPropertyAssignment).map(property =>
-          [property.name.getText(source), ts.isStringLiteral(property.initializer) ? property.initializer.text : property.initializer.getText(source)]))
+          [property.name.getText(source), property.name.getText(source) === 'design'
+            ? catalogData(property.initializer)
+            : ts.isStringLiteral(property.initializer) ? property.initializer.text : property.initializer.getText(source)]))
         entries.push(values)
       }
     }
   }
   if (!entries.length) throw new Error('Gallery catalog is empty.')
   return entries
+}
+
+// Design guidance is portable data. Never evaluate arbitrary catalog expressions.
+function catalogData(node) {
+  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text
+  if (ts.isArrayLiteralExpression(node)) return node.elements.map(catalogData)
+  if (ts.isObjectLiteralExpression(node)) return Object.fromEntries(node.properties.map(property => {
+    if (!ts.isPropertyAssignment(property)) throw new Error('Catalog design metadata must use literal properties.')
+    const name = ts.isIdentifier(property.name) || ts.isStringLiteral(property.name) ? property.name.text : undefined
+    if (!name) throw new Error('Catalog design metadata must use named properties.')
+    return [name, catalogData(property.initializer)]
+  }))
+  throw new Error('Catalog design metadata must contain only literal objects, arrays, and strings.')
 }
 
 export async function createRegistry({ checkTokens = false } = {}) {
@@ -172,7 +187,8 @@ export async function createRegistry({ checkTokens = false } = {}) {
     items.push({ $schema: 'https://ui.shadcn.com/schema/registry-item.json', name: definition.name,
       type: 'registry:item', title: definition.title, description, dependencies, files, docs: setup,
       categories: [definition.category], meta: { bbb: { schemaVersion: config.schemaVersion, release: pkg.version, targetRoot: config.targetRoot,
-        category: definition.category, entrypoints, compatibility: { react: '>=19.2.0 <20', typescript: '>=6 <7', framework: 'Vite', styling: 'CSS' },
+        category: definition.category, entrypoints, design: catalog.find(item => gallery[item.id] === definition.name)?.design,
+        compatibility: { react: '>=19.2.0 <20', typescript: '>=6 <7', framework: 'Vite', styling: 'CSS' },
         components: [...new Set([...sources.keys()].filter(path => path.startsWith('src/components/') && !path.endsWith('.md')).map(path => slug(path.split('/')[2])))].sort(),
         hashes: Object.fromEntries(files.map(file => [file.target, hash(file.content)])) } } })
   }

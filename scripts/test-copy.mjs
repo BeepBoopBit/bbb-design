@@ -153,6 +153,23 @@ try {
         await page.getByRole('button', { name: 'Change appearance' }).click()
       }
       expect(errors).toEqual([])
+      await page.setViewportSize({ width: 1440, height: 1000 })
+      await page.goto(`${url}/?landing=maker`)
+      await page.getByRole('textbox', { name: 'Release notes' }).fill('A copied-source update')
+      await page.getByRole('button', { name: 'Build my log' }).click()
+      await expect(page.getByRole('region', { name: 'Local project log' })).toContainText('A copied-source update')
+      await expect(page.getByRole('heading', { level: 1 })).toContainText('Small updates.')
+      await page.goto(`${url}/?landing=artist`)
+      const project = page.getByRole('button', { name: 'Explore the garden' })
+      await project.click()
+      await expect(page.getByRole('dialog', { name: 'A garden for the things we almost forgot' })).toBeVisible()
+      await page.keyboard.press('Escape')
+      await expect(project).toBeFocused()
+      await page.setViewportSize({ width: 320, height: 844 })
+      await page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+      expect(errors).toEqual([])
+      if (engine === 'chromium') await page.screenshot({ path: resolve(artifacts, 'portfolio-copied-narrow.png'), fullPage: true })
       console.log(`Copied source: ${engine} keyboard, theme/RTL portals, and enlarged narrow layouts passed.`)
     } finally { await browser.close() }
   }

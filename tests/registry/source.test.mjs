@@ -11,6 +11,20 @@ import { tokenModule } from '../../src/foundations/sync-tokens.mjs'
 const registry = await createRegistry({ checkTokens: true })
 const item = name => registry.items.find(item => item.name === name)
 
+test('landing guidance travels with portable bundles and the discovery manifest', () => {
+  const manifest = registryArtifacts(registry).get('manifest.json')
+  for (const name of ['maker-landing', 'artist-portfolio', 'entrance-sequence', 'project-selection', 'image-reveal', 'scroll-story']) {
+    const bundle = item(name)
+    const guidance = bundle.meta.bbb.design
+    assert.ok(['page', 'motion'].includes(guidance.kind), name)
+    assert.ok(Array.isArray(guidance.influences) && guidance.influences.length, name)
+    assert.ok(guidance.useWhen && guidance.adapt, name)
+    assert.deepEqual(manifest.items.find(item => item.name === name).design, guidance)
+    assert.ok(bundle.files.some(file => file.target.endsWith('/patterns/LandingPatterns.css')), name)
+    assert.ok(!bundle.files.some(file => /galleryItems|previewSources/.test(file.path)), name)
+  }
+})
+
 test('every bundle resolves its own imports and declares its runtime packages', () => {
   for (const bundle of registry.items) {
     for (const dependency of bundle.dependencies) assert.match(dependency, /@\d+\.\d+\.\d+$/, `Unpinned runtime dependency: ${dependency}`)

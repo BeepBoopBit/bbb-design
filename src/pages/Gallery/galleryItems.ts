@@ -1,4 +1,10 @@
 import { ButtonGroupPreview, TogglePreview, ToggleGroupPreview, InputGroupPreview, CollapsiblePreview, DrawerPreview } from './previews/CompositionPreviews'
+import { MakerLandingPattern } from './patterns/MakerLandingPattern'
+import { ArtistPortfolioPattern } from './patterns/ArtistPortfolioPattern'
+import { EntranceSequencePattern } from './patterns/EntranceSequencePattern'
+import { ProjectSelectionPattern } from './patterns/ProjectSelectionPattern'
+import { ImageRevealPattern } from './patterns/ImageRevealPattern'
+import { ScrollStoryPattern } from './patterns/ScrollStoryPattern'
 import { HoverCardPreview, NavigationMenuPreview, NativeSelectPreview, SeparatorPreview } from './previews/LibraryPreviews'
 import { FieldVariantsPreview, SearchFieldPreview } from './previews/FieldPreviews'
 import { ThemeSwitcherPreview, AppearanceSettingsPreview, AccountMenuPreview, WorkspaceSwitcherPreview, CopyButtonPreview, CodeBlockPreview, KeyboardShortcutPreview, LoadingIndicatorPreview, StatusIndicatorPreview, BannerPreview, BulkActionBarPreview, NotificationCenterPreview, SplitPanePreview, TreeViewPreview, ContextMenuPreview, MediaPreviewExample, CommandMenuPreview } from './previews/UtilityPreviews'
@@ -57,6 +63,7 @@ import {
   AvatarGroupPreview,
   CardPreview,
   ListRowPreview,
+  TaskRowPreview,
   SettingsSectionPreview,
   EmptyStatePreview,
 } from './previews/ContentPreviews'
@@ -107,9 +114,80 @@ export type GalleryItem = {
   Preview: ComponentType
   source?: string
   wide?: boolean
+  design?: {
+    kind: 'page' | 'motion'
+    influences: string[]
+    useWhen: string
+    adapt: string
+    motion?: { trigger: string; reducedMotion: string }
+  }
 }
 
 export const galleryItems: GalleryItem[] = [
+  {
+    id: 'maker-landing', name: 'Maker landing page', category: 'patterns',
+    description: 'One live release-log work surface, with a quieter introduction or a compact technical composition.',
+    detail: 'Complete page · local release-log demo',
+    keywords: ['landing', 'product', 'maker', 'gaming', 'hacker', 'patchboard', 'animation'],
+    Preview: MakerLandingPattern, source: 'MakerLandingPattern', wide: true,
+    design: { kind: 'page', influences: ['gaming', 'hacker'],
+      useWhen: 'An inspectable artifact can explain a maker product better than abstract claims.',
+      adapt: 'Keep BBB’s primary palette and shared controls; adapt the artifact, composition, and influence intensity to the actual brief. Change branding when explicitly required.' },
+  },
+  {
+    id: 'artist-portfolio', name: 'Illustrator portfolio', category: 'patterns',
+    description: 'A studio journal using BBB cards, artwork in the main palette, and a commission inquiry preview.',
+    detail: 'Complete page · three inspectable projects',
+    keywords: ['landing', 'portfolio', 'artist', 'editorial', 'playful', 'illustration', 'journal', 'ira', 'animation'],
+    Preview: ArtistPortfolioPattern, source: 'ArtistPortfolioPattern', wide: true,
+    design: { kind: 'page', influences: ['editorial', 'playful-illustrated', 'raw-web'],
+      useWhen: 'The work should establish an illustrator’s character and lead to relevant commissions.',
+      adapt: 'Replace the fictional identity and artwork; tune image scale and type to the supplied work, and connect the inquiry only to a real supplied destination.' },
+  },
+  {
+    id: 'entrance-sequence', name: 'Entrance sequence', category: 'patterns',
+    description: 'Establish a short reading order while keeping the settled content available.',
+    detail: 'CSS · observed once · replayable',
+    keywords: ['landing', 'motion', 'animation', 'entrance', 'stagger', 'reduced'],
+    Preview: EntranceSequencePattern, source: 'EntranceSequencePattern', wide: true,
+    design: { kind: 'motion', influences: ['any'],
+      useWhen: 'A few related elements benefit from a clear order of introduction.',
+      adapt: 'Choose the lead element, distance, and overlap for the content. Essential actions should not wait for the sequence.',
+      motion: { trigger: 'IntersectionObserver adds a one-time CSS animation; replay remounts presentation only.', reducedMotion: 'Settled content is immediately visible with no entrance animation.' } },
+  },
+  {
+    id: 'project-selection', name: 'Project selection', category: 'patterns',
+    description: 'Keep an index beside a selected artifact, with optional pointer atmosphere.',
+    detail: 'Keyboard + touch · decorative tilt',
+    keywords: ['landing', 'motion', 'animation', 'portfolio', 'gaming', 'selection', 'pointer', 'hover'],
+    Preview: ProjectSelectionPattern, source: 'ProjectSelectionPattern', wide: true,
+    design: { kind: 'motion', influences: ['gaming', 'hacker', 'minimal-gallery'],
+      useWhen: 'Visitors need to browse comparable work while retaining a visible index.',
+      adapt: 'Use meaningful selection labels and real project information. Keep pointer movement decorative and avoid hiding information on hover.',
+      motion: { trigger: 'Pressed-button selection changes the artwork; mouse movement optionally tilts it.', reducedMotion: 'Selection still works; entry animation and pointer transforms are removed.' } },
+  },
+  {
+    id: 'image-reveal', name: 'Image reveal', category: 'patterns',
+    description: 'Explain the relationship between a finished illustration and its construction.',
+    detail: 'Button-controlled · reversible comparison',
+    keywords: ['landing', 'motion', 'animation', 'image', 'reveal', 'process', 'comparison'],
+    Preview: ImageRevealPattern, source: 'ImageRevealPattern', wide: true,
+    design: { kind: 'motion', influences: ['editorial', 'industrial', 'organic'],
+      useWhen: 'A second image reveals a meaningful process, construction, or before-and-after relationship.',
+      adapt: 'Keep both views aligned, preserve geometry, and describe the selected information in the caption.',
+      motion: { trigger: 'A pressed button reverses a CSS clip-path transition.', reducedMotion: 'The chosen image and caption change immediately.' } },
+  },
+  {
+    id: 'scroll-story', name: 'Scroll story', category: 'patterns',
+    description: 'Connect readable chapters to a supporting diagram through ordinary scrolling.',
+    detail: 'Anchor navigation · progressive enhancement',
+    keywords: ['landing', 'motion', 'animation', 'scroll', 'story', 'cinematic', 'chapters'],
+    Preview: ScrollStoryPattern, source: 'ScrollStoryPattern', wide: true,
+    design: { kind: 'motion', influences: ['editorial', 'cinematic', 'industrial'],
+      useWhen: 'A sequence of ideas benefits from a diagram that changes with the current chapter.',
+      adapt: 'Keep all chapters readable in document order; use a sticky supporting view only where there is space.',
+      motion: { trigger: 'IntersectionObserver updates the diagram; real anchor links navigate chapters.', reducedMotion: 'Diagram changes are immediate, with ordinary scrolling and all chapter text preserved.' } },
+  },
   {
     id: 'hover-card', name: 'Hover card', category: 'components',
     description: 'A useful preview, just a moment away.', detail: 'Hover + focus + touch preview',
@@ -826,6 +904,15 @@ export const galleryItems: GalleryItem[] = [
     detail: 'Content + action + link',
     keywords: ['list', 'item', 'navigation', 'metadata', 'disabled'],
     Preview: ListRowPreview, source: 'ListRowPreview',
+  },
+  {
+    id: 'task-row',
+    name: 'Task row',
+    category: 'components',
+    description: 'A task, its checkbox, and a quiet line of detail.',
+    detail: 'Checkbox + title + metadata',
+    keywords: ['task', 'todo', 'checkbox', 'list', 'row', 'complete', 'metadata'],
+    Preview: TaskRowPreview, source: 'TaskRowPreview',
   },
   {
     id: 'settings-section',

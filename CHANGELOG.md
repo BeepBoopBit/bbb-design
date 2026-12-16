@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+Local source candidate `0.4.5`; installer version remains unchanged.
+
+- Recompose the maker page around one live source-to-result surface. Remove the
+  duplicated snapshot, align the quieter introduction to the working columns,
+  and give the stronger version a narrow introduction beside the principal tool.
+  Retain native BBB fields, actions, links, badge, and brand styling. Keep the
+  portfolio introduction centered beside its edition stamp.
+- Add a maker landing page with subtle/strong gaming+hacker influence and a
+  functional local release-log example, plus an editorial illustrator portfolio
+  with original SVG fixtures, project dialogs, and a local inquiry preview.
+- Add four copyable motion patterns: entrance sequence, project selection with
+  optional pointer atmosphere, image/construction reveal, and scroll chapters.
+  Keep stable content, keyboard/touch tasks, and reduced-motion presentations.
+- Expose optional design-selection metadata in the Gallery catalog and registry
+  manifest. Document example selection, adaptation, source ownership, and local
+  adoption without requiring an animation engine.
+
 ## 0.3.0 — 2026-10-26
 
 Source release `0.3.0`; installer `@beepboopbit/ui` version `0.1.3`.

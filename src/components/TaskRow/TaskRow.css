@@ -1,0 +1,85 @@
+.bbb-task-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bbb-space-3);
+  width: 100%;
+  min-width: 0;
+  min-height: var(--bbb-list-row-height);
+  padding: var(--bbb-space-3) var(--bbb-space-2);
+  border-bottom: var(--bbb-border-width) solid var(--bbb-color-border);
+  color: var(--bbb-color-text);
+}
+
+.bbb-task-row:hover {
+  background: var(--bbb-color-surface-muted);
+}
+
+.bbb-task-row[data-selected] {
+  background: var(--bbb-color-supporting-subtle);
+}
+
+.bbb-task-row__check {
+  flex: none;
+  padding-top: var(--bbb-space-half);
+}
+
+.bbb-task-row__body {
+  display: grid;
+  flex: 1 1 auto;
+  gap: var(--bbb-space-half);
+  min-width: 0;
+}
+
+.bbb-task-row__title {
+  min-width: 0;
+  font-size: var(--bbb-font-size-md);
+  font-weight: var(--bbb-font-weight-medium);
+  line-height: var(--bbb-line-height-body);
+  overflow-wrap: anywhere;
+}
+
+/* The title is a plain button: it reads as text and gets a focus ring, not a link colour. */
+.bbb-task-row__open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.bbb-task-row__open:focus-visible {
+  outline: var(--bbb-focus-width) solid var(--bbb-color-focus);
+  outline-offset: var(--bbb-focus-offset);
+  border-radius: var(--bbb-radius-sm);
+}
+
+.bbb-task-row__open:disabled {
+  cursor: not-allowed;
+}
+
+.bbb-task-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bbb-space-2);
+  font-size: var(--bbb-font-size-xs);
+  line-height: var(--bbb-line-height-body);
+  color: var(--bbb-color-text-secondary);
+}
+
+.bbb-task-row__trailing {
+  display: flex;
+  align-items: center;
+  flex: none;
+  margin-inline-start: auto;
+  font-size: var(--bbb-font-size-sm);
+  color: var(--bbb-color-text-secondary);
+}
+
+/* Completed tasks keep their text, but read as done: muted, struck through. */
+.bbb-task-row[data-completed] .bbb-task-row__title {
+  color: var(--bbb-color-text-secondary);
+  text-decoration: line-through;
+  text-decoration-thickness: var(--bbb-border-width);
+}

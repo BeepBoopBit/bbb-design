@@ -1,5 +1,11 @@
 // Load real example source only when requested. Keep keys stable in production.
 export const previewSources: Record<string, () => Promise<{ default: string }>> = {
+  MakerLandingPattern: () => import('./patterns/MakerLandingPattern.tsx?raw'),
+  ArtistPortfolioPattern: () => import('./patterns/ArtistPortfolioPattern.tsx?raw'),
+  EntranceSequencePattern: () => import('./patterns/EntranceSequencePattern.tsx?raw'),
+  ProjectSelectionPattern: () => import('./patterns/ProjectSelectionPattern.tsx?raw'),
+  ImageRevealPattern: () => import('./patterns/ImageRevealPattern.tsx?raw'),
+  ScrollStoryPattern: () => import('./patterns/ScrollStoryPattern.tsx?raw'),
   HoverCardPreview: () => import('./previews/LibraryPreviews.tsx?raw'),
   NavigationMenuPreview: () => import('./previews/LibraryPreviews.tsx?raw'),
   NativeSelectPreview: () => import('./previews/LibraryPreviews.tsx?raw'),
@@ -85,6 +91,7 @@ export const previewSources: Record<string, () => Promise<{ default: string }>> 
   AvatarGroupPreview: () => import('./previews/ContentPreviews.tsx?raw'),
   CardPreview: () => import('./previews/ContentPreviews.tsx?raw'),
   ListRowPreview: () => import('./previews/ContentPreviews.tsx?raw'),
+  TaskRowPreview: () => import('./previews/ContentPreviews.tsx?raw'),
   SettingsSectionPreview: () => import('./previews/ContentPreviews.tsx?raw'),
   EmptyStatePreview: () => import('./previews/ContentPreviews.tsx?raw'),
   ButtonPreview: () => import('./previews/ComponentPreviews.tsx?raw'),

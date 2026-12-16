@@ -1,5 +1,26 @@
 /** Small adoption examples; full working Gallery source is available alongside them. */
 export const usageExamples: Record<string, string> = {
+  MakerLandingPattern: `import { MakerLandingPage } from './bbb/patterns/MakerLandingPattern'
+
+// Use inside your app's main landmark. The page owns its BBB brand boundary.
+<MakerLandingPage intensity="subtle" />`,
+  ArtistPortfolioPattern: `import { ArtistPortfolioPage } from './bbb/patterns/ArtistPortfolioPattern'
+
+// Replace the fictional identity, original SVG fixtures, and inquiry connection.
+<ArtistPortfolioPage />`,
+  EntranceSequencePattern: `import { Entrance } from './bbb/patterns/LandingMotion'
+
+<Entrance><h2>The main idea</h2></Entrance>
+<Entrance order={1}><p>A representative artifact supports it.</p></Entrance>`,
+  ProjectSelectionPattern: `import { ProjectSelection } from './bbb/patterns/ProjectSelectionPattern'
+
+<ProjectSelection /> // Adapt the supplied project data and artwork.`,
+  ImageRevealPattern: `import { ImageReveal } from './bbb/patterns/ImageRevealPattern'
+
+<ImageReveal /> // Replace both views and their explanatory captions together.`,
+  ScrollStoryPattern: `import { ScrollStory } from './bbb/patterns/ScrollStoryPattern'
+
+<ScrollStory /> // All chapters remain readable without observation or animation.`,
   HoverCardPreview: `import { HoverCard } from './bbb/components/HoverCard/HoverCard'
 
 <HoverCard title="About the team" trigger={<a href="/team">Meet our team</a>}>

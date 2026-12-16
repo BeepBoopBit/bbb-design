@@ -31,6 +31,12 @@ export const registryConfig = {
     'interaction-states': 'foundations',
   },
   patterns: {
+    'maker-landing': 'MakerLandingPattern',
+    'artist-portfolio': 'ArtistPortfolioPattern',
+    'entrance-sequence': 'EntranceSequencePattern',
+    'project-selection': 'ProjectSelectionPattern',
+    'image-reveal': 'ImageRevealPattern',
+    'scroll-story': 'ScrollStoryPattern',
     'workspace-search': 'SearchPattern',
     'advanced-table': 'AdvancedTablePattern',
     authentication: 'AuthenticationPattern',

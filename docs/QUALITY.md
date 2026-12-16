@@ -51,6 +51,14 @@ The brand suite runs in all three engines too: preset validation and round trips
 38 contrast pairs per identity, nested/system modes, independent override scopes,
 portal logos, workspace persistence and imports, and enlarged-text reflow.
 
+The landing suite covers the maker demo, portfolio project/inquiry dialogs,
+selection through keyboard and a fresh touch context, reversible image comparison,
+ordinary chapter links, reduced motion, and missing observation. It checks all six
+examples in both color modes at 320/390px with enlarged root text, and scans the
+settled composition with axe. These checks do not claim browser zoom, real-device,
+or screen-reader coverage. The copied consumer also builds and exercises both
+page exports outside the Gallery.
+
 On a supported host, install browsers and their dependencies with
 `npx playwright install --with-deps chromium firefox webkit`.
 

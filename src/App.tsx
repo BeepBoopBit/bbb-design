@@ -8,7 +8,13 @@ import { useGalleryLocation } from './pages/Gallery/useGalleryLocation'
 import { LoadingIndicator } from './components/LoadingIndicator/LoadingIndicator'
 import { Home } from './pages/Home/Home'
 import { componentPages, isComponentPage, isCompositionPage } from './pages/ComponentDocs/componentRoutes'
+import { ProductApp } from './pages/Product/Product'
 import './pages/Site/Site.css'
+
+/** The Taskboard reference product lives at /product and is not part of the gallery shell. */
+function isProductPath() {
+  return window.location.pathname.replace(/\/$/, '').endsWith(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/product`)
+}
 
 const GetStarted = lazy(() => import('./pages/GetStarted/GetStarted'))
 const ButtonDocs = lazy(() => import('./pages/ComponentDocs/ButtonDocs'))
@@ -41,6 +47,23 @@ function App() {
       : isComponentPage(page) ? `Use the BBB ${componentPages[page]} component: interactive examples, installation, variants, accessibility, and API reference.`
       : 'Shared design foundations and reusable components for BBB products.')
   }, [page, category])
+  function changeAppearance(next: Appearance) {
+    setAppearance(next)
+    try {
+      localStorage.setItem('bbb-gallery-appearance', JSON.stringify(next))
+    } catch {
+      /* In-memory preferences still work when storage is unavailable. */
+    }
+  }
+
+  if (isProductPath()) {
+    return (
+      <ThemeProvider {...appearance} locale="en-US">
+        <ProductApp appearance={appearance} onAppearance={changeAppearance} />
+      </ThemeProvider>
+    )
+  }
+
   return (
     <ThemeProvider {...appearance} locale="en-US">
       <GalleryShell

@@ -48,6 +48,10 @@ published npm installer are live.
 
 ## Gallery integration
 
+Landing and motion items can include optional `design` guidance in
+`meta.bbb.design` and the manifest. Its literal data describes selection and
+adaptation; see [the landing guide](LANDING.md#guidance-for-agents-and-catalog-consumers).
+
 The Vite source-registry plugin serves `/r/manifest.json` and
 `/r/<version>/<item>.json` during development. The production Gallery build emits
 the same artifacts beneath `dist/r/`. Gallery loads source when its code disclosure

@@ -8,6 +8,8 @@ import { Sheet } from './bbb/components/Sheet/Sheet'
 import { Tabs } from './bbb/components/Tabs/Tabs'
 import { createBrand } from './bbb/foundations/brands'
 import { copiedModuleCount } from './catalog'
+import { MakerLandingPage } from './bbb/patterns/MakerLandingPattern'
+import { ArtistPortfolioPage } from './bbb/patterns/ArtistPortfolioPattern'
 import './bbb/foundations/styles.css'
 import './consumer.css'
 
@@ -18,6 +20,8 @@ export function Consumer() {
   const [saved, setSaved] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const brand = new URLSearchParams(location.search).has('custom') ? createBrand({ id: 'consumer', name: 'Consumer' }) : 'bbb'
+  const landing = new URLSearchParams(location.search).get('landing')
+  if (landing) return <ThemeProvider mode={mode}>{landing === 'maker' ? <MakerLandingPage /> : <ArtistPortfolioPage />}</ThemeProvider>
   return <>
     <p id="host-content">Existing app content</p>
     <ThemeProvider brand={brand} mode={mode} locale={arabic ? 'ar-EG' : 'en-US'}>
