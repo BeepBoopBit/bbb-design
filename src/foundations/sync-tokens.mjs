@@ -11,9 +11,9 @@ export function tokenModule(css) {
   const source = css.replace(/\/\*[\s\S]*?\*\//g, '')
   const selectors = {
     foundation: ':root, [data-bbb-theme]',
-    studio: "[data-bbb-brand='studio']",
+    soft: "[data-bbb-brand='soft']",
     dark: "[data-bbb-mode='dark']",
-    studioDark: "[data-bbb-brand='studio'][data-bbb-mode='dark']",
+    softDark: "[data-bbb-brand='soft'][data-bbb-mode='dark']",
   }
   const blocks = [...source.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
   const declarations = Object.fromEntries(Object.entries(selectors).map(([name, selector]) => {

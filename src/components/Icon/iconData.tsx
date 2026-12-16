@@ -9,11 +9,20 @@ import {
   ScrollText, Search, Send, Settings, Sparkles, SquareCheck, SquareTerminal,
   Sun, Trash2, TriangleAlert, UserRound, Volume2, VolumeX, Wallet, Workflow,
   Wrench, X, Minus, Bookmark, SlidersHorizontal,
+  Repeat, ListChecks, MessageSquare, Paperclip, Tag, Flag, Upload, Star,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 // Named imports keep the shared selection small. Add new Lucide icons here.
 export const lucideIcons = {
+  repeat: Repeat,
+  'list-checks': ListChecks,
+  'message-square': MessageSquare,
+  paperclip: Paperclip,
+  tag: Tag,
+  flag: Flag,
+  upload: Upload,
+  star: Star,
   'arrow-down': ArrowDown,
   'arrow-left': ArrowLeft,
   'arrow-right': ArrowRight,

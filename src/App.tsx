@@ -24,7 +24,7 @@ function readAppearance(): Appearance {
   try {
     const saved = JSON.parse(localStorage.getItem('bbb-gallery-appearance') ?? '{}')
     return {
-      brand: saved.brand === 'studio' ? 'studio' : 'bbb',
+      brand: saved.brand === 'soft' ? 'soft' : 'bbb',
       mode: ['light', 'dark', 'system'].includes(saved.mode) ? saved.mode : 'system',
       density: saved.density === 'compact' ? 'compact' : 'comfortable',
     }

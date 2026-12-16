@@ -41,11 +41,11 @@
   border-radius: var(--bbb-radius-sm);
   cursor: pointer;
   outline: none;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: normal;
   transition: background-color var(--bbb-duration-fast) var(--bbb-easing-standard);
 }
 .bbb-calendar__day[data-hovered] {
-  background: var(--bbb-color-supporting-subtle);
+  background: var(--bbb-color-accent-subtle);
 }
 .bbb-calendar__day[data-selected] {
   background: var(--bbb-color-accent-subtle);

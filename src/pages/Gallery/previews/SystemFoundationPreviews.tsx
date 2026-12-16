@@ -14,7 +14,7 @@ import { Card } from '../../../components/Card/Card'
 import './SystemFoundationPreviews.css'
 function ThemeSample({ brand, rounded }: { brand: Brand; rounded: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
-  const label = brand === 'bbb' ? 'BBB' : 'Studio'
+  const label = brand === 'bbb' ? 'BBB' : 'Soft'
   return (
     <ThemeProvider
       brand={brand}
@@ -87,7 +87,7 @@ export function ThemesPreview() {
     <div className="system-preview">
       <div className="system-theme-grid">
         <ThemeSample brand="bbb" rounded={rounded} />
-        <ThemeSample brand="studio" rounded={rounded} />
+        <ThemeSample brand="soft" rounded={rounded} />
       </div>
       <Switch
         label="Pill-shaped action buttons"

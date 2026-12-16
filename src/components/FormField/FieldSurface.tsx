@@ -9,8 +9,12 @@ export type FieldSurfaceProps = {
   ref?: Ref<HTMLDivElement>
 }
 
-/** Places persistent labels inside filled fields and above simpler controls. */
-export function FieldSurface({ children, label, variant = 'filled', invalid, ref }: FieldSurfaceProps) {
+/**
+ * Field styles (see Foundations → Fields for when to use each):
+ *  outlined (default) · filled (floating label) · subtle · plain.
+ * Filled places the label inside the surface; the others place it above.
+ */
+export function FieldSurface({ children, label, variant = 'outlined', invalid, ref }: FieldSurfaceProps) {
   return (
     <>
       {variant !== 'filled' && label}

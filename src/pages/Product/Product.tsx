@@ -739,7 +739,7 @@ function SettingsView({
             variant="plain"
             options={[
               { id: 'bbb', label: 'BBB' },
-              { id: 'studio', label: 'Studio' },
+              { id: 'soft', label: 'Soft' },
             ]}
             value={appearance.brand}
             onChange={(value) => onAppearance({ ...appearance, brand: value as Appearance['brand'] })}

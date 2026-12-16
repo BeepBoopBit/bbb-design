@@ -40,7 +40,7 @@
 }
 .bbb-choice[data-focus-visible] {
   border-color: var(--bbb-color-focus);
-  background: var(--bbb-color-supporting-subtle);
+  background: var(--bbb-color-accent-subtle);
 }
 .bbb-choice[data-disabled] {
   opacity: var(--bbb-opacity-disabled);

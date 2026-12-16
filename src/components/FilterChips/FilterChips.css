@@ -21,8 +21,8 @@
   max-width: 100%;
   padding-inline: var(--bbb-space-3);
   border-radius: var(--bbb-radius-full);
-  background: var(--bbb-color-supporting-subtle);
-  color: var(--bbb-color-supporting-hover);
+  background: var(--bbb-color-accent-subtle);
+  color: var(--bbb-color-accent-text);
   font-size: var(--bbb-font-size-sm);
   text-align: start;
 }
@@ -31,7 +31,7 @@
   overflow-wrap: anywhere;
 }
 .bbb-filter-chip.bbb-button:hover:not(:disabled) {
-  background: var(--bbb-color-supporting-subtle-hover);
+  background: var(--bbb-color-accent-subtle-hover);
 }
 .bbb-filter-chips__clear.bbb-button {
   color: var(--bbb-color-text-secondary);

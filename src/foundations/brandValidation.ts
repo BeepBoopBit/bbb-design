@@ -17,7 +17,7 @@ export function resolveBrandValue(value: string, tokens: ThemeTokens, visited = 
 }
 
 function cssProperty(key: string) {
-  if (key.startsWith('--bbb-color-') || /^--bbb-brand-(ink|ember|teal|sand|pearl)$/.test(key)) return 'color'
+  if (key.startsWith('--bbb-color-') || /^--bbb-brand-(ink|accent|support|tint|paper)$/.test(key)) return 'color'
   if (key.includes('shadow')) return 'box-shadow'
   if (key.includes('duration')) return 'transition-duration'
   if (key.includes('easing')) return 'transition-timing-function'

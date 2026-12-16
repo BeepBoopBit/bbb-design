@@ -4,6 +4,8 @@ import { Dialog } from '../Dialog/Dialog'
 import { CommandSearch } from './CommandSearch'
 import type { CommandSearchProps } from './CommandSearch'
 import { useMessages } from '../LocaleProvider/locale'
+import { KeyboardShortcut } from '../KeyboardShortcut/KeyboardShortcut'
+import './CommandPalette.css'
 export type { CommandItem, CommandSearchProps } from './CommandSearch'
 
 export type CommandPaletteProps = Omit<CommandSearchProps, 'autoFocus' | 'label'> & {
@@ -34,7 +36,13 @@ export function CommandPalette({ trigger, title, searchLabel, open, onOpenChange
     document.addEventListener('keydown', keydown)
     return () => document.removeEventListener('keydown', keydown)
   }, [shortcut, onOpenChange])
-  return <Dialog trigger={trigger} title={title} open={visible} onOpenChange={change}>
+  const hints = <div className="bbb-command-palette__hints" role="group" aria-label={t('commandHints')}>
+    <span><KeyboardShortcut keys={['↑', '↓']} label={t('commandNavigate')} /> {t('commandNavigate')}</span>
+    <span><KeyboardShortcut keys={['↵']} label={t('commandSelect')} /> {t('commandSelect')}</span>
+    <span><KeyboardShortcut keys={['esc']} label={t('commandClose')} /> {t('commandClose')}</span>
+  </div>
+  return <Dialog trigger={trigger} title={title} open={visible} onOpenChange={change}
+    className="bbb-command-palette" bodyClassName="bbb-command-palette__body" footer={hints}>
     <CommandSearch {...props} label={searchLabel ?? t('commandSearch')} autoFocus onAction={id => { change(false); onAction(id) }} />
   </Dialog>
 }

@@ -34,11 +34,12 @@
 
 .bbb-button--secondary {
   color: var(--bbb-color-text);
-  background: var(--bbb-color-surface-muted);
+  background: var(--bbb-color-surface);
+  box-shadow: var(--bbb-shadow-control);
 }
 
 .bbb-button--secondary:hover:not(:disabled) {
-  background: var(--bbb-color-border);
+  background: var(--bbb-color-surface-muted);
 }
 
 .bbb-button--ghost:hover:not(:disabled) {

@@ -30,13 +30,18 @@ export function NotificationCenter({ items, onRead, onReadAll, onOpenItem, loadi
     {loading ? <LoadingIndicator /> : error ? <div role="alert"><p>{error}</p>{onRetry && <Button variant="secondary" onPress={() => { onRetry(); requestAnimationFrame(() => contentRef.current?.focus()) }}>{t('retry')}</Button>}</div> : <>
       <div className="bbb-notification-center__summary"><span role="status">{t('unreadCount', { count: unread })}</span>
         {onReadAll && <Button variant="ghost" size="sm" aria-disabled={!unread} onPress={() => { if (unread) onReadAll() }}>{t('markAllRead')}</Button>}</div>
-      {items.length ? <ul className="bbb-notification-center__list">{items.map(item => <li key={item.id}>
-        <div className="bbb-notification-center__heading"><strong>{item.title}</strong>{item.unread && <Badge dot>{t('unread')}</Badge>}</div>
-        {item.description && <p>{item.description}</p>}{item.time && <small>{item.time}</small>}
-        <div className="bbb-notification-center__actions">
-          {onOpenItem && <Button variant="ghost" size="sm" onPress={() => { onRead(item.id); onOpenItem(item.id) }}>{t('openItem', { name: item.title })}</Button>}
-          <Button variant="ghost" size="sm" aria-disabled={!item.unread} onPress={() => { if (item.unread) onRead(item.id) }} aria-label={t('markItemRead', { name: item.title })}>{item.unread ? t('markRead') : t('read')}</Button>
+      {items.length ? <ul className="bbb-notification-center__list">{items.map(item => <li key={item.id} data-unread={item.unread || undefined}>
+        <span className="bbb-notification-center__dot" aria-hidden="true" />
+        <div className="bbb-notification-center__body">
+          {onOpenItem
+            ? <button type="button" className="bbb-notification-center__title" onClick={() => { onRead(item.id); onOpenItem(item.id) }}>{item.title}</button>
+            : <strong className="bbb-notification-center__title">{item.title}</strong>}
+          {item.unread && <span className="bbb-visually-hidden">{t('unread')}</span>}
+          {item.description && <p>{item.description}</p>}
+          {item.time && <small>{item.time}</small>}
         </div>
+        {item.unread && <Button variant="ghost" size="sm" iconOnly className="bbb-notification-center__read"
+          onPress={() => onRead(item.id)} aria-label={t('markItemRead', { name: item.title })}><Icon name="check" /></Button>}
       </li>)}</ul> : <p>{t('noNotifications')}</p>}
     </>}
   </div></Popover>

@@ -37,7 +37,7 @@
   letter-spacing: var(--bbb-letter-spacing-tight);
 }
 .bbb-dialog__description {
-  margin: var(--bbb-space-3) 0 var(--bbb-space-5);
+  margin: var(--bbb-space-2) 0 0;
   color: var(--bbb-color-text-secondary);
   font-size: var(--bbb-font-size-md);
 }
@@ -50,6 +50,10 @@
 }
 .bbb-dialog__body {
   min-width: 0;
+}
+/* Always separate the title from the content, with or without a description. */
+.bbb-dialog__header + .bbb-dialog__body {
+  margin-top: var(--bbb-space-5);
 }
 .bbb-dialog__footer {
   display: flex;

@@ -7,7 +7,7 @@
   width: 100%;
   color: var(--bbb-color-text-secondary);
   font-size: var(--bbb-font-size-xs);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: normal;
 }
 .bbb-pagination__summary {
   margin: 0;
@@ -28,11 +28,11 @@
   padding-inline: var(--bbb-space-2);
 }
 .bbb-pagination__number.bbb-button[aria-current='page'] {
-  color: var(--bbb-color-supporting-hover);
-  background: var(--bbb-color-supporting-subtle);
+  color: var(--bbb-color-accent-text);
+  background: var(--bbb-color-accent-subtle);
 }
 .bbb-pagination__number.bbb-button[aria-current='page']:hover:not(:disabled) {
-  background: var(--bbb-color-supporting-subtle-hover);
+  background: var(--bbb-color-accent-subtle-hover);
 }
 .bbb-pagination__ellipsis {
   padding-inline: var(--bbb-space-1);

@@ -35,6 +35,6 @@
   color: var(--bbb-color-on-accent);
 }
 .bbb-stepper li[data-complete] .bbb-stepper__marker {
-  color: var(--bbb-color-supporting-hover);
-  background: var(--bbb-color-supporting-subtle);
+  color: var(--bbb-color-accent-text);
+  background: var(--bbb-color-accent-subtle);
 }

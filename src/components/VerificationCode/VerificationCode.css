@@ -1,5 +1,5 @@
 .bbb-verification-code input {
   font-family: var(--bbb-font-mono);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: normal;
   letter-spacing: var(--bbb-code-letter-spacing);
 }

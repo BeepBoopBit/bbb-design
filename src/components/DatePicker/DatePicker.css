@@ -10,7 +10,7 @@
 .bbb-date-segment {
   padding-inline: var(--bbb-space-half);
   border-radius: var(--bbb-choice-radius);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: normal;
   outline: none;
 }
 .bbb-date-segment[data-type='literal'] {
@@ -20,8 +20,8 @@
   color: var(--bbb-color-text-muted);
 }
 .bbb-date-segment:focus {
-  background: var(--bbb-color-supporting-subtle);
-  color: var(--bbb-color-supporting-hover);
+  background: var(--bbb-color-accent-subtle);
+  color: var(--bbb-color-accent-text);
   box-shadow: inset 0 0 0 var(--bbb-border-width) var(--bbb-color-focus);
 }
 .bbb-date-picker[data-disabled] {

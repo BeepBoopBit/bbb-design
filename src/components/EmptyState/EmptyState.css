@@ -15,8 +15,8 @@
   width: var(--bbb-space-12);
   height: var(--bbb-space-12);
   border-radius: var(--bbb-radius-lg);
-  background: var(--bbb-color-supporting-subtle);
-  color: var(--bbb-color-supporting);
+  background: var(--bbb-color-surface-muted);
+  color: var(--bbb-color-text-muted);
 }
 .bbb-empty-state--error .bbb-empty-state__icon {
   background: var(--bbb-color-danger-subtle);

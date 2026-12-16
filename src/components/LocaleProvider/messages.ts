@@ -2,7 +2,7 @@ export const englishMessages = {
   lightMode: 'Light', darkMode: 'Dark', systemMode: 'System', colorMode: 'Color mode',
   interfaceDensity: 'Interface density', comfortableDensity: 'Comfortable', compactDensity: 'Compact',
   copy: 'Copy', copied: 'Copied', copyFailed: 'Copy failed. Try again.', codeExample: 'Code example',
-  dismissBanner: 'Dismiss notice', bulkActions: 'Selected item actions', selectedCount: '{count} selected', clearSelection: 'Clear selection',
+  dismissBanner: 'Dismiss notice', dismissAlert: 'Dismiss message', bulkActions: 'Selected item actions', selectedCount: '{count} selected', clearSelection: 'Clear selection',
   accountFor: 'Account for {name}', workspace: 'Workspace', unreadNotifications: 'Notifications, {count} unread',
   unreadCount: '{count} unread', markAllRead: 'Mark all read', unread: 'Unread', read: 'Read',
   markRead: 'Mark as read', markItemRead: 'Mark {name} as read', openItem: 'Open {name}', noNotifications: 'You’re all caught up.',
@@ -37,6 +37,7 @@ export const englishMessages = {
   uploading: 'Uploading', uploadReady: 'Ready', uploadingFile: 'Uploading {name}',
   uploadSummary: '{count} files. {complete} complete. {failed} failed.',
   commandSearch: 'Search commands', searchResults: 'Search results', clearSearch: 'Clear search',
+  commandNavigate: 'Navigate', commandSelect: 'Open', commandClose: 'Close', commandHints: 'Keyboard shortcuts',
   noResults: 'No results found', noResultsHint: 'Try a different search.',
   searchLoading: 'Searching…', resultCount: '{count} results', resultCountOne: '{count} result',
 } as const
@@ -49,7 +50,7 @@ export const arabicMessages: Record<MessageKey, string> = {
   lightMode: 'فاتح', darkMode: 'داكن', systemMode: 'النظام', colorMode: 'نمط الألوان',
   interfaceDensity: 'كثافة الواجهة', comfortableDensity: 'مريحة', compactDensity: 'مضغوطة',
   copy: 'نسخ', copied: 'تم النسخ', copyFailed: 'تعذر النسخ. حاول مجددًا.', codeExample: 'مثال برمجي',
-  dismissBanner: 'إغلاق التنبيه', bulkActions: 'إجراءات العناصر المحددة', selectedCount: 'المحدد: {count}', clearSelection: 'إلغاء التحديد',
+  dismissBanner: 'إغلاق التنبيه', dismissAlert: 'إغلاق الرسالة', bulkActions: 'إجراءات العناصر المحددة', selectedCount: 'المحدد: {count}', clearSelection: 'إلغاء التحديد',
   accountFor: 'حساب {name}', workspace: 'مساحة العمل', unreadNotifications: 'الإشعارات، غير المقروءة: {count}',
   unreadCount: 'غير المقروءة: {count}', markAllRead: 'تحديد الكل كمقروء', unread: 'غير مقروء', read: 'مقروء',
   markRead: 'تحديد كمقروء', markItemRead: 'تحديد {name} كمقروء', openItem: 'فتح {name}', noNotifications: 'لا توجد إشعارات جديدة.',
@@ -84,6 +85,7 @@ export const arabicMessages: Record<MessageKey, string> = {
   uploading: 'جارٍ الرفع', uploadReady: 'جاهز', uploadingFile: 'جارٍ رفع {name}',
   uploadSummary: 'الملفات: {count}. المكتملة: {complete}. غير الناجحة: {failed}.',
   commandSearch: 'البحث في الأوامر', searchResults: 'نتائج البحث', clearSearch: 'مسح البحث',
+  commandNavigate: 'تنقّل', commandSelect: 'فتح', commandClose: 'إغلاق', commandHints: 'اختصارات لوحة المفاتيح',
   noResults: 'لا توجد نتائج', noResultsHint: 'جرّب بحثًا مختلفًا.',
   searchLoading: 'جارٍ البحث…', resultCount: 'النتائج: {count}', resultCountOne: 'النتائج: {count}',
 }

@@ -42,7 +42,7 @@
 .bbb-list-row__leading {
   display: flex;
   align-items: center;
-  color: var(--bbb-color-supporting);
+  color: var(--bbb-color-accent);
 }
 .bbb-list-row__trailing {
   display: flex;
@@ -65,7 +65,7 @@
   flex-wrap: nowrap;
 }
 .bbb-list-row--interactive:hover:not(:disabled) {
-  background: var(--bbb-color-supporting-subtle);
+  background: var(--bbb-color-accent-subtle);
   border-color: var(--bbb-color-field-hover-border);
 }
 .bbb-list-row--interactive:active:not(:disabled) {

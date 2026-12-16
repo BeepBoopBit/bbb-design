@@ -24,7 +24,7 @@ export function FormField({
   hideLabel,
   hint,
   error,
-  variant = 'filled',
+  variant = 'outlined',
   id,
   className = '',
   describedBy,

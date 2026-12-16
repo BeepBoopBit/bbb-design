@@ -29,7 +29,7 @@
 }
 .bbb-upload__dropzone[data-dragging] {
   border-color: var(--bbb-color-focus);
-  background: var(--bbb-color-supporting-subtle);
+  background: var(--bbb-color-accent-subtle);
 }
 .bbb-upload__dropzone[data-invalid] {
   border-color: var(--bbb-color-danger);

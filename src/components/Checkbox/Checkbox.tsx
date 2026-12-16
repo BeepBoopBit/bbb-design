@@ -1,5 +1,6 @@
 import { Checkbox as AriaCheckbox, Text } from 'react-aria-components'
 import type { CheckboxProps as AriaCheckboxProps } from 'react-aria-components'
+import type { CSSProperties } from 'react'
 import { Icon } from '../Icon/Icon'
 import '../FormField/ChoiceControl.css'
 import './Checkbox.css'
@@ -9,6 +10,11 @@ export type CheckboxProps = Omit<AriaCheckboxProps, 'children' | 'className' | '
   hideLabel?: boolean
   description?: string
   disabled?: boolean
+  /**
+   * Any CSS color (or token, e.g. `var(--bbb-color-priority-1)`) for the box ring and fill.
+   * Use for user data such as task priority; leave unset for ordinary form choices.
+   */
+  color?: string
   className?: string
 }
 
@@ -17,6 +23,7 @@ export function Checkbox({
   hideLabel = false,
   description,
   disabled,
+  color,
   className = '',
   ...props
 }: CheckboxProps) {
@@ -25,6 +32,8 @@ export function Checkbox({
       {...props}
       aria-label={props['aria-label'] ?? label}
       isDisabled={disabled}
+      data-colored={color ? true : undefined}
+      style={color ? ({ '--bbb-checkbox-color': color } as CSSProperties) : undefined}
       className={`bbb-choice bbb-checkbox ${className}`}
     >
       {({ isIndeterminate }) => (

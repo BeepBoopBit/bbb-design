@@ -1,4 +1,4 @@
-import { bbbBrand, studioBrand, createBrand } from '../../../foundations/brands'
+import { bbbBrand, softBrand, createBrand } from '../../../foundations/brands'
 
 // A consumer-defined identity. It is deliberately absent from the provider's registry.
 export const fieldnotesBrand = createBrand({
@@ -18,4 +18,4 @@ export const fieldnotesBrand = createBrand({
     '--bbb-color-accent-subtle': 'var(--bbb-color-supporting-subtle)',
   }])),
 })
-export const exampleBrands = [bbbBrand, studioBrand, fieldnotesBrand]
+export const exampleBrands = [bbbBrand, softBrand, fieldnotesBrand]

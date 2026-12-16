@@ -29,5 +29,5 @@
   transition: width var(--bbb-duration-fast) var(--bbb-easing-standard);
 }
 .bbb-progress__track[data-indeterminate='true'] .bbb-progress__fill {
-  background: var(--bbb-color-supporting);
+  background: var(--bbb-color-accent);
 }

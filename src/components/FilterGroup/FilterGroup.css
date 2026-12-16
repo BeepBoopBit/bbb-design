@@ -26,6 +26,6 @@
 }
 .bbb-filters__count {
   color: var(--bbb-color-text-muted);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: normal;
   font-size: var(--bbb-font-size-xs);
 }

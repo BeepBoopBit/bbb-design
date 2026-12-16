@@ -1,7 +1,7 @@
 .bbb-toggle[data-selected], .bbb-toggle[data-selected]:hover:not(:disabled) {
-  color: var(--bbb-color-supporting);
-  background: var(--bbb-color-supporting-subtle);
-  border-color: var(--bbb-color-supporting);
+  color: var(--bbb-color-accent);
+  background: var(--bbb-color-accent-subtle);
+  border-color: var(--bbb-color-accent);
 }
 @media (forced-colors: active) {
   .bbb-toggle[data-selected] { border-color: Highlight; color: Highlight; }

@@ -8,7 +8,7 @@
 }
 .bbb-option--danger,
 .bbb-option--danger[data-focused] {
-  color: var(--bbb-color-danger);
+  color: var(--bbb-color-danger-text);
 }
 .bbb-option--danger[data-focused] {
   background: var(--bbb-color-danger-subtle);

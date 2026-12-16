@@ -1,5 +1,5 @@
 .bbb-link {
-  color: var(--bbb-color-supporting);
+  color: var(--bbb-color-accent);
   text-decoration-line: underline;
   text-decoration-thickness: var(--bbb-border-width);
   text-underline-offset: var(--bbb-space-1);
@@ -7,7 +7,7 @@
   transition: color var(--bbb-duration-fast) var(--bbb-easing-standard);
 }
 .bbb-link:hover {
-  color: var(--bbb-color-supporting-hover);
+  color: var(--bbb-color-accent-text);
 }
 .bbb-link--quiet {
   color: var(--bbb-color-text-secondary);

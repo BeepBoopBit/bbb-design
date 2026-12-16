@@ -18,11 +18,11 @@ export type BrandPreset = {
 // including server rendering, without raw CSS imports or a runtime network fetch.
 export const foundationTokens: Readonly<ThemeTokens> = Object.freeze(tokenDeclarations.foundation)
 export const brandTokenNames = Object.freeze(Object.keys(foundationTokens).sort() as Array<keyof ThemeTokens>)
-const studio: ThemeTokens = tokenDeclarations.studio
+const soft: ThemeTokens = tokenDeclarations.soft
 const dark: ThemeTokens = tokenDeclarations.dark
-const studioDark: ThemeTokens = tokenDeclarations.studioDark
+const softDark: ThemeTokens = tokenDeclarations.softDark
 const palette = (tokens: ThemeTokens): ThemeTokens => Object.fromEntries(Object.entries(tokens).filter(([key]) =>
-  key.startsWith('--bbb-color-') || ['ink', 'ember', 'teal', 'sand', 'pearl'].some(name => key === `--bbb-brand-${name}`),
+  key.startsWith('--bbb-color-') || ['ink', 'accent', 'support', 'tint', 'paper'].some(name => key === `--bbb-brand-${name}`),
 ))
 const common = Object.fromEntries(Object.entries(foundationTokens).filter(([key]) =>
   /^--bbb-(font-|line-height-|letter-spacing-|radius-|shadow-|duration-|easing-)/.test(key) ||
@@ -35,13 +35,13 @@ export const bbbBrand: BrandPreset = {
   tokens: common,
   modes: { light: palette(foundationTokens), dark: { ...palette(foundationTokens), ...dark } },
 }
-export const studioBrand: BrandPreset = {
-  schemaVersion: 1, id: 'studio', name: 'Studio',
-  logo: { type: 'wordmark', text: 'studio', suffix: '.', label: 'Studio' },
-  tokens: { ...common, ...Object.fromEntries(Object.entries(studio).filter(([key]) => !(key in palette(studio)))) },
-  modes: { light: { ...palette(foundationTokens), ...palette(studio) }, dark: { ...palette(foundationTokens), ...dark, ...studioDark } },
+export const softBrand: BrandPreset = {
+  schemaVersion: 1, id: 'soft', name: 'Soft',
+  logo: { type: 'wordmark', text: 'soft', suffix: '.', label: 'Soft' },
+  tokens: { ...common, ...Object.fromEntries(Object.entries(soft).filter(([key]) => !(key in palette(soft)))) },
+  modes: { light: { ...palette(foundationTokens), ...palette(soft) }, dark: { ...palette(foundationTokens), ...dark, ...softDark } },
 }
-export const brandPresets = { bbb: bbbBrand, studio: studioBrand } as const
+export const brandPresets = { bbb: bbbBrand, soft: softBrand } as const
 export type Brand = keyof typeof brandPresets
 
 /** Inheritance is flattened, so a saved preset has no dependency on a registry. */

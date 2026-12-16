@@ -15,7 +15,7 @@
   padding-inline: var(--bbb-space-2);
   border-radius: var(--bbb-radius-full);
   font-size: var(--bbb-font-size-xs);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: normal;
 }
 .bbb-avatar-group__empty {
   color: var(--bbb-color-text-secondary);

@@ -30,8 +30,8 @@ export function GalleryAppearance({
           value={value.brand}
           onChange={(brand) => onChange({ ...value, brand: brand as Brand })}
           options={[
-            { id: 'bbb', label: 'BBB · warm and calm' },
-            { id: 'studio', label: 'Studio · cool and precise' },
+            { id: 'bbb', label: 'BBB · neutral' },
+            { id: 'soft', label: 'Soft · periwinkle' },
           ]}
         />
         <AppearanceSettings mode={value.mode} onModeChange={mode => onChange({ ...value, mode })}

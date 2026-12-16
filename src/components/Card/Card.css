@@ -1,10 +1,9 @@
 .bbb-card {
   min-width: 0;
   width: 100%;
-  border: var(--bbb-border-width) solid var(--bbb-color-border);
-  border-radius: var(--bbb-radius-xl);
+  border-radius: var(--bbb-radius-lg);
   background: var(--bbb-color-surface);
-  box-shadow: var(--bbb-shadow-sm);
+  box-shadow: var(--bbb-shadow-card);
 }
 .bbb-card--quiet {
   background: var(--bbb-color-surface-inset);

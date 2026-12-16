@@ -14,7 +14,7 @@
   font-weight: var(--bbb-font-weight-medium);
 }
 .bbb-slider__heading output {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: normal;
   color: var(--bbb-color-text-secondary);
 }
 .bbb-slider__track {
