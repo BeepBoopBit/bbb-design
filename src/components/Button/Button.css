@@ -46,7 +46,7 @@
 }
 
 .bbb-button--ghost {
-  color: var(--bbb-color-accent-text);
+  color: var(--bbb-color-text);
   background: var(--bbb-color-transparent);
 }
 

@@ -99,6 +99,11 @@ pattern moves focus to a stable nearby control. Use alerts for errors needing
 attention and polite status messages for completion; avoid announcing initial
 static content unnecessarily. Unsaved changes belong to the consuming workflow.
 The new pattern demonstrates cancel confirmation and a dirty-only beforeunload
+Accent is a budget, not a decoration. Each view has one accent action, the primary
+button. Selection, focus, and the active navigation item also use accent. Ghost and
+secondary buttons, table titles, row links, status text, and close controls use the
+neutral text color, so a list of rows does not read as a list of calls to action.
+
 listener; integrate the same policy into a consuming app's router.
 
 ## Theme accessibility
