@@ -38,6 +38,10 @@ export function GalleryShell({ isolated, children, appearance, category, onCateg
   const menuRef = useRef<HTMLButtonElement>(null)
   const menuContentRef = useRef<HTMLDivElement>(null)
   const pendingFocus = useRef<'content' | 'menu' | null>(null)
+  // Slide the sidebar in only when arriving from the sidebar-less home page, not on a direct load.
+  const previousPage = useRef(page)
+  const sidebarEntering = previousPage.current === 'home' && page !== 'home'
+  useEffect(() => { previousPage.current = page }, [page])
 
   useEffect(() => {
     const header = headerRef.current
@@ -94,7 +98,8 @@ export function GalleryShell({ isolated, children, appearance, category, onCateg
   }
 
   return (
-    <div ref={shellRef} className="gallery-shell site-shell" data-page={page} data-sidebar-collapsed={collapsed || undefined}>
+    <div ref={shellRef} className="gallery-shell site-shell" data-page={page} data-sidebar-collapsed={collapsed || undefined}
+      data-sidebar-entering={sidebarEntering || undefined}>
       <a className="gallery-skip-link" href="#main-content">
         Skip to content
       </a>
@@ -120,7 +125,6 @@ export function GalleryShell({ isolated, children, appearance, category, onCateg
           >
             <div ref={menuContentRef} className="gallery-navigation-sheet">
               <a className="site-mobile-home" href={sitePath('home')} onClick={event => followSiteLink(event, () => navigatePage('home'))}>Home</a>
-              <SiteNavigation page={page} category={category} onPageNavigate={navigatePage} onCategoryChange={category => navigate(category, true)} />
               {isComponentPage(page) ? <ComponentNavigation currentId={page} /> : <GalleryNavigation
                 page={page} onPageNavigate={navigatePage}
                 label="Gallery mobile navigation"
@@ -133,7 +137,8 @@ export function GalleryShell({ isolated, children, appearance, category, onCateg
         </div>
         <a className="site-logo site-logo--mobile" href={sitePath('home')} aria-label="BBB home"
           onClick={event => followSiteLink(event, () => navigatePage('home'))}><BrandLogo brand={bbbBrand} decorative /></a>
-        <div className="site-header__navigation"><SiteNavigation page={page} category={category} onPageNavigate={navigatePage} onCategoryChange={category => navigate(category, true)} /></div>
+        {/* Home has no sidebar, so it carries the site links; elsewhere the sidebar is the navigation. */}
+        {page === 'home' && <div className="site-header__navigation"><SiteNavigation page={page} category={category} onPageNavigate={navigatePage} onCategoryChange={category => navigate(category, true)} /></div>}
         <div className="site-header__tools">
           <SiteSearch />
           <a href={repositoryUrl} className="site-github" aria-label="BBB on GitHub">GitHub</a>

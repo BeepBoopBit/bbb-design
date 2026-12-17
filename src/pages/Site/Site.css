@@ -23,7 +23,19 @@
 .site-github { display: grid; place-items: center; min-width: var(--bbb-control-height-sm); min-height: var(--bbb-control-height-sm); color: var(--bbb-color-text); text-decoration: none; }
 /* Pages with a sidebar: the sidebar runs the full height and carries the logo; the header starts beside it. */
 .site-sidebar { top: 0; padding-top: 0; gap: var(--bbb-space-4); }
-.site-sidebar[hidden] { display: none; }
+/* Moving between home and a sidebar page: the sidebar slides in from the edge while the
+   header and content move over to make room, and slides back out on the way home. */
+.site-sidebar {
+  transition:
+    width var(--bbb-duration-medium) var(--bbb-easing-standard),
+    transform var(--bbb-duration-medium) var(--bbb-easing-standard),
+    display var(--bbb-duration-medium) allow-discrete;
+}
+.site-sidebar[hidden] { display: none; transform: translateX(-100%); }
+@starting-style {
+  .site-shell[data-sidebar-entering] > .site-sidebar { transform: translateX(-100%); }
+}
+.site-header { transition: margin-left var(--bbb-duration-medium) var(--bbb-easing-standard); }
 .site-sidebar__heading { display: flex; align-items: center; justify-content: space-between; gap: var(--bbb-space-2); min-height: var(--bbb-site-header-height, var(--bbb-shell-header-height)); padding-inline: var(--bbb-space-2) 0; }
 .site-sidebar__heading > .site-logo { min-width: 0; overflow: hidden; }
 .site-shell[data-sidebar-collapsed] .site-sidebar__heading { justify-content: center; padding-inline: 0; }
@@ -32,7 +44,6 @@
   margin-left: var(--bbb-sidebar-width);
   flex-wrap: wrap;
   row-gap: var(--bbb-space-2);
-  transition: margin-left var(--bbb-duration-medium) var(--bbb-easing-standard);
 }
 .site-shell[data-sidebar-collapsed]:not([data-page='home']) > .site-header { margin-left: var(--bbb-sidebar-rail-width); }
 .site-shell:not([data-page='home']) > .site-header .site-header__navigation { min-width: 0; }

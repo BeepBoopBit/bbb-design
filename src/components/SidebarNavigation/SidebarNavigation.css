@@ -89,6 +89,8 @@
 .bbb-sidebar-navigation[data-collapsible] .bbb-sidebar-navigation__group {
   position: relative;
   overflow: clip;
+  /* Leave room for the current item's edge and shadow, which sit just outside the group. */
+  overflow-clip-margin: var(--bbb-space-1);
 }
 .bbb-sidebar-navigation[data-collapsible] .bbb-sidebar-navigation__group + .bbb-sidebar-navigation__group::before {
   content: '';

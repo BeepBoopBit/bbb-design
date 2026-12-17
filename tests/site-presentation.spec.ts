@@ -40,10 +40,11 @@ test('site navigation and search connect the introduction, gallery, and document
   await expect(page).toHaveURL(/\/components\/button$/)
   await page.goBack()
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Thoughtful interfaces.')
-  await page.goto('/gallery?q=button')
+  await page.goto('/')
   await page.getByRole('navigation', { name: 'Site navigation' }).getByRole('link', { name: 'Patterns', exact: true }).click()
-  await expect(page.getByRole('searchbox', { name: 'Search gallery' })).toHaveValue('')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Patterns')
+  // With the sidebar on screen, it is the only navigation; the header keeps just the tools.
+  await expect(page.getByRole('navigation', { name: 'Site navigation' })).toHaveCount(0)
 })
 
 test('Button documentation supports keyboard previews, copy, source downloads, and section bookmarks', async ({ page }) => {
@@ -86,7 +87,7 @@ test('mobile navigation dismisses correctly and theme preferences persist betwee
   await page.keyboard.press('Escape')
   await expect(trigger).toBeFocused()
   await trigger.click()
-  await page.getByRole('dialog', { name: 'Browse BBB', exact: true }).getByRole('link', { name: 'Docs', exact: true }).click()
+  await page.getByRole('dialog', { name: 'Browse BBB', exact: true }).getByRole('link', { name: 'Get started', exact: true }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Get started')
   await expect(page.getByRole('main')).toBeFocused()
   await page.reload()
