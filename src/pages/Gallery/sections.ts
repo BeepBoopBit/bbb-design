@@ -20,7 +20,7 @@ export const sections: Record<SectionId, Section> = {
       { id: 'essentials', label: 'Essentials', icon: 'layers', description: 'The visual language every component shares.',
         items: ['color', 'typography', 'spacing', 'surfaces', 'iconography', 'motion'] },
       { id: 'theming', label: 'Theming', icon: 'sparkles', description: 'Make the system yours: brands, modes, density, and fields.',
-        items: ['themes', 'brand-workspace', 'customization', 'layout-density', 'field-variants'] },
+        items: ['themes', 'customization', 'layout-density', 'field-variants'] },
       { id: 'guidelines', label: 'Guidelines', icon: 'list-checks', description: 'States, accessibility, writing, and every language.',
         items: ['interaction-states', 'theme-accessibility', 'content', 'internationalization'] },
     ],

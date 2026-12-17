@@ -5,9 +5,10 @@ from `src/foundations/tokens.css`, including both brand presets and color modes.
 The finish should retain the clarity, restraint, and attention to detail of a
 first-party Apple app while allowing a product's own identity.
 
-The [Brand workspace](BRANDS.md) turns that identity into a reusable preset, with
-wordmarks/assets, mode-specific colors, common typography/shape/motion tokens,
-configuration and contrast validation, and JSON/CSS import/export.
+The [theme studio](BRANDS.md#theme-studio) turns a few seed colors, a roundness,
+and fonts into a complete preset for both modes, checks its contrast, applies it
+across the site, and exports it as JSON or scoped CSS. [Brand presets](BRANDS.md)
+also carry wordmarks or logo assets for your own app.
 
 Content and Internationalization are live Gallery foundations too. Follow the
 [content guide](CONTENT.md) for wording, feedback, long content, and translation.

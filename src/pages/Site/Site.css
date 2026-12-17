@@ -96,3 +96,6 @@
   .get-started .guide-contents { display: none; }
   .get-started .get-started__layout { grid-template-columns: minmax(0, var(--bbb-guide-content-width)); }
 }
+
+/* Appearance menu: the way into the theme studio. */
+.gallery-appearance__studio { color: var(--bbb-color-accent-text); font-size: var(--bbb-font-size-sm); font-weight: var(--bbb-font-weight-medium); }

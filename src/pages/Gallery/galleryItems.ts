@@ -30,7 +30,6 @@ import { FieldVariantsPreview, SearchFieldPreview } from './previews/FieldPrevie
 import { ThemeSwitcherPreview, AppearanceSettingsPreview, AccountMenuPreview, WorkspaceSwitcherPreview, CopyButtonPreview, CodeBlockPreview, KeyboardShortcutPreview, LoadingIndicatorPreview, StatusIndicatorPreview, BannerPreview, BulkActionBarPreview, NotificationCenterPreview, SplitPanePreview, TreeViewPreview, ContextMenuPreview, MediaPreviewExample, CommandMenuPreview } from './previews/UtilityPreviews'
 import { ContentPreview, InternationalizationPreview, PasswordFieldPreview, VerificationCodePreview, DescriptionListPreview, ToolbarPreview, InlineEditPreview, CommandPalettePreview } from './previews/CompletionPreviews'
 import { SearchPattern } from './patterns/SearchPattern'
-import { BrandWorkspace } from './branding/BrandWorkspace'
 import { AdvancedTablePattern } from './patterns/AdvancedTablePattern'
 import {
   ThemesPreview,
@@ -357,16 +356,6 @@ export const galleryItems: GalleryItem[] = [
     keywords: ['commands', 'shortcuts', 'navigation'], Preview: CommandMenuPreview, source: 'CommandMenuPreview', wide: true,
   },
 
-  {
-    id: 'brand-workspace',
-    name: 'Brand workspace',
-    category: 'foundations',
-    description: 'One identity, ready for every screen.',
-    detail: 'Presets + validation + import/export',
-    keywords: ['branding', 'logo', 'wordmark', 'palette', 'theme editor', 'brand presets', 'Fieldnotes'],
-    Preview: BrandWorkspace, source: 'BrandWorkspace',
-    wide: true,
-  },
   {
     id: "content",
     name: "Content",

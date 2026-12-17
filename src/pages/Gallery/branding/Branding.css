@@ -1,22 +1,5 @@
-.brand-workspace {
-  container: brand-workspace / inline-size;
-  display: grid;
-  gap: var(--bbb-space-6);
-  width: 100%;
-  min-width: 0;
-}
-.brand-workspace__controls {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--bbb-space-3);
-}
-.brand-workspace__layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: var(--bbb-space-6);
-  align-items: start;
-}
-.brand-workspace__editor { min-width: 0; }
+/* The brand sample and contrast review, shared by the theme studio. */
+.brand-sample { container: brand-sample / inline-size; }
 .brand-sample {
   border: var(--bbb-border-width) solid var(--bbb-color-border);
   border-radius: var(--bbb-radius-lg);
@@ -34,7 +17,6 @@
 .brand-review code { overflow-wrap: anywhere; }
 .brand-review__checks { display: grid; gap: var(--bbb-space-2); }
 .brand-review__checks > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--bbb-space-2); }
-@container brand-workspace (max-width: 48rem) {
-  .brand-workspace__layout, .brand-workspace__controls { grid-template-columns: minmax(0, 1fr); }
-  .brand-sample { padding: var(--bbb-space-2); }
+@container brand-sample (max-width: 30rem) {
+  .brand-sample__content { gap: var(--bbb-space-3); }
 }

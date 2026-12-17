@@ -92,26 +92,49 @@ and HTTP(S) URLs are supported; ship those assets with the consuming app. Preset
 exports reference assets rather than embedding them. Review logo sizing and clear
 space in the intended layout.
 
-## Gallery workflow
+## From a few seeds
 
-Open **Foundations → Brand workspace**. BBB, Soft, and Fieldnotes use the same
-editor. Fieldnotes is defined solely as a consumer example, with a serif heading
-and wordmark, rounded actions, and the supporting blue as its primary family; the
-provider has no Fieldnotes-specific implementation.
+`brandFromSeeds()` in `foundations/themeSeeds.ts` builds a complete preset from five
+seed colors (accent, supporting, success, warning, danger), a grey tone (`pure`,
+`cool`, `warm`, or `tinted` toward the accent), a corner roundness from 0 to 2, and
+heading and body fonts. Every color family is derived in OKLCH for both modes, then
+each foreground is moved in lightness until its pairing passes the contrast checks
+below, so any seed produces a usable theme. `overrides` sets individual tokens on
+top, per mode or shared.
 
-1. Choose a starter, edit the identity, and review both modes and densities.
-2. In Tokens, choose a scope and token, enter its value, and apply it. Structural
-   errors keep the previous valid value. Color contrast failures remain visible
-   so you can inspect and correct the result.
-3. Try the real form, switch navigation to the table, and open the menu and dialog.
-4. Resolve configuration and contrast issues to enable Save preset and exports.
-5. Save one preset on this browser, restore it later, or export JSON/CSS. Reset
-   returns to the selected starter and does not delete the saved preset.
+```tsx
+import { brandFromSeeds, defaultSeeds } from './bbb/foundations/themeSeeds'
 
-Edits are local to this workspace. Saving does not publish a brand or change the
-Gallery shell. Import validates JSON before replacing the current draft. Malformed
-or unsupported saved files are ignored; browser storage failures offer JSON export
-as the recovery path.
+const ember = brandFromSeeds({
+  id: 'ember', name: 'Ember',
+  seeds: { ...defaultSeeds, accent: '#e4572e', neutral: 'warm', roundness: 1.25 },
+})
+```
+
+The logo stays BBB's; pass the result to `createBrand({ extends: ember, logo })` to
+give it your own. Fonts outside Onest, Parkinsans, and Martian Mono are named, not
+bundled: load them in your app.
+
+## Theme studio
+
+Open **Themes** in the site's top bar. Start from one of eight presets or duplicate
+BBB or Soft, then:
+
+1. Choose the seed colors and greys, corner roundness, and fonts. The preview shows
+   navigation, a form, a table, a menu, and a dialog in light or dark mode, and the
+   38 contrast checks run on every change.
+2. Under **Advanced tokens**, set any token by hand for light colors, dark colors, or
+   type, shape, and motion. Hand-set values win over the seeds; invalid values are
+   refused and keep the previous one. Clear a value to return to the generated one.
+3. **Use on site** applies the theme to every page, including the demo product. It
+   is also listed in the appearance menu, next to BBB and Soft.
+4. Export JSON (a preset for `ThemeProvider` or `createBrand()`) or scoped CSS once
+   the contrast checks pass, or copy a share link. Importing a preset works out the
+   closest seeds and keeps every other token as a hand-set value.
+
+Themes are kept in this browser's local storage (`bbb-themes-v1`), any number of
+them, and sync between open tabs. Deleting the theme the site uses returns it to
+BBB; Undo brings it back.
 
 ## Validation and export APIs
 

@@ -6,7 +6,7 @@ import type { ComponentPage } from '../ComponentDocs/componentRoutes'
 import { isSectionId, sectionOrder } from './sections'
 
 /** 'gallery' is a section page (Foundations, Components or Patterns); `category` says which. */
-export type SitePage = 'home' | 'gallery' | 'getting-started' | ComponentPage
+export type SitePage = 'home' | 'gallery' | 'getting-started' | 'themes' | ComponentPage
 const base = import.meta.env.BASE_URL
 export const sectionPath = (section: GalleryCategory) => `${base}${section}`
 export const sitePath = (page: SitePage) =>
@@ -18,8 +18,8 @@ export function examplePath(id: string) {
   return `${sectionPath(item?.category ?? 'components')}?item=${encodeURIComponent(id)}`
 }
 /** The section a page belongs to, for highlighting the top bar and choosing the sidebar. */
-export function pageSection(page: SitePage, category: GalleryCategory): GalleryCategory | 'getting-started' | undefined {
-  return page === 'home' ? undefined : page === 'getting-started' ? page : isComponentPage(page) ? 'components' : category
+export function pageSection(page: SitePage, category: GalleryCategory): GalleryCategory | 'getting-started' | 'themes' | undefined {
+  return page === 'home' ? undefined : page === 'getting-started' || page === 'themes' ? page : isComponentPage(page) ? 'components' : category
 }
 
 type GalleryLocation = { page: SitePage; category: GalleryCategory; query: string; item?: string }
@@ -29,7 +29,7 @@ const trimmed = (path: string) => path.replace(/\/$/, '')
 function isLegacyUrl() {
   const params = new URLSearchParams(window.location.search)
   const pathname = trimmed(window.location.pathname)
-  return pathname === `${base}gallery` || params.has('category')
+  return pathname === `${base}gallery` || params.has('category') || params.get('item') === 'brand-workspace'
     || (pathname === trimmed(base) && (params.has('item') || params.has('q')))
 }
 
@@ -41,6 +41,8 @@ function readLocation(): GalleryLocation {
   const componentPage = (Object.keys(componentPages) as ComponentPage[]).find(id => pathname === sitePath(id))
   if (componentPage) return { page: componentPage, category: 'components', query: '' }
   if (pathname === sitePath('getting-started')) return { page: 'getting-started', category: 'components', query: '' }
+  // The theme studio replaced the Foundations brand workspace example.
+  if (pathname === sitePath('themes') || params.get('item') === 'brand-workspace') return { page: 'themes', category: 'components', query: '' }
   const pathSection = sectionOrder.find(id => pathname === sectionPath(id))
   // Older links used /gallery?category=…; they still resolve to the matching section.
   const legacy = isLegacyUrl()

@@ -833,8 +833,8 @@ text/suffix and accessible label; an image chooses its light or dark asset. Use
 `--bbb-font-wordmark`, `--bbb-brand-size`, and `--bbb-brand-dot-size`; headings use
 `--bbb-font-heading`. Both font roles default to `--bbb-font-sans`.
 
-The Gallery Brand workspace demonstrates these APIs with BBB, Soft, and the
-consumer-defined Fieldnotes preset. See [BRANDS.md](../../docs/BRANDS.md) for the
+The theme studio (`/themes`) demonstrates these APIs: its themes are presets
+from `brandFromSeeds()`, applied through ThemeProvider. See [BRANDS.md](../../docs/BRANDS.md) for the
 full format, nesting contract, validation, browser contrast checks, persistence,
 and export APIs. `brandTokenNames`, `brandTokens`, `validateBrand`, `parseBrand`,
 `serializeBrand`, `brandToCSS`, and `checkBrandContrast` are available from their

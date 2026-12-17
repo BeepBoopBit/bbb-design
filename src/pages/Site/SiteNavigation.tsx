@@ -33,5 +33,7 @@ export function SiteNavigation({ page, category, item, onPageNavigate, onSection
       onClick={event => followSiteLink(event, () => onSection(id))}>
       {sections[id].label}
     </a>)}
+    <a href={sitePath('themes')} aria-current={current === 'themes' ? 'page' : undefined}
+      onClick={event => followSiteLink(event, () => onPageNavigate('themes'))}>Themes</a>
   </nav>
 }

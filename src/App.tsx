@@ -11,6 +11,7 @@ import { LoadingIndicator } from './components/LoadingIndicator/LoadingIndicator
 import { Home } from './pages/Home/Home'
 import { componentPages, isComponentPage, isCompositionPage } from './pages/ComponentDocs/componentRoutes'
 import { ProductApp } from './pages/Product/Product'
+import { loadThemeFonts, resolveBrand, useThemes } from './pages/Themes/themeStore'
 import './pages/Site/Site.css'
 
 /** The Taskboard reference product lives at /product and is not part of the gallery shell. */
@@ -22,11 +23,13 @@ const GetStarted = lazy(() => import('./pages/GetStarted/GetStarted'))
 const ButtonDocs = lazy(() => import('./pages/ComponentDocs/ButtonDocs'))
 const CompositionDocs = lazy(() => import('./pages/ComponentDocs/CompositionDocs'))
 const LibraryDocs = lazy(() => import('./pages/ComponentDocs/LibraryDocs'))
+const Themes = lazy(() => import('./pages/Themes/Themes'))
 function readAppearance(): Appearance {
   try {
     const saved = JSON.parse(localStorage.getItem('bbb-gallery-appearance') ?? '{}')
     return {
-      brand: saved.brand === 'soft' ? 'soft' : 'bbb',
+      // A built-in brand or a studio theme's ID; a deleted theme falls back to BBB when resolved.
+      brand: typeof saved.brand === 'string' ? saved.brand : 'bbb',
       mode: ['light', 'dark', 'system'].includes(saved.mode) ? saved.mode : 'system',
       density: saved.density === 'compact' ? 'compact' : 'comfortable',
     }
@@ -36,15 +39,22 @@ function readAppearance(): Appearance {
 }
 function App() {
   const [appearance, setAppearance] = useState(readAppearance)
+  const themes = useThemes()
+  const brand = resolveBrand(appearance.brand, themes)
+  const activeTheme = themes.find(theme => theme.id === appearance.brand)
+  useEffect(() => { if (activeTheme) loadThemeFonts(activeTheme.seeds) }, [activeTheme])
   const location = useGalleryLocation()
   const { page, category, item, navigate } = location
   useEffect(() => {
     const title = page === 'home' ? 'Thoughtful interfaces, built with BBB' : page === 'getting-started' ? 'Get started'
+      : page === 'themes' ? 'Theme studio'
       : isComponentPage(page) ? componentPages[page]
       : item ? galleryItems.find(entry => entry.id === item)?.name ?? sections[category].label : sections[category].label
     document.title = `${title} · BBB design system`
     document.querySelector('meta[name="description"]')?.setAttribute('content', page === 'home'
       ? 'Editable React components, design foundations, and patterns. Copy the source into your app, customize it, and make it your own.'
+      : page === 'themes'
+      ? 'Make BBB your own: choose a few colors, shape, and type, then see the whole site in your theme.'
       : page === 'getting-started'
       ? 'Copy BBB components into your React app. Set up the CLI, add components, and make the source your own.'
       : isComponentPage(page) ? `Use the BBB ${componentPages[page]} component: interactive examples, installation, variants, accessibility, and API reference.`
@@ -61,14 +71,14 @@ function App() {
 
   if (isProductPath()) {
     return (
-      <ThemeProvider {...appearance} locale="en-US">
+      <ThemeProvider {...appearance} brand={brand} locale="en-US">
         <ProductApp appearance={appearance} onAppearance={changeAppearance} />
       </ThemeProvider>
     )
   }
 
   return (
-    <ThemeProvider {...appearance} locale="en-US">
+    <ThemeProvider {...appearance} brand={brand} locale="en-US">
       <GalleryShell
         page={page}
         onPageNavigate={page => navigate({ page })}
@@ -80,14 +90,8 @@ function App() {
         appearance={
           <GalleryAppearance
             value={appearance}
-            onChange={(next) => {
-              setAppearance(next)
-              try {
-                localStorage.setItem('bbb-gallery-appearance', JSON.stringify(next))
-              } catch {
-                /* In-memory preferences still work when storage is unavailable. */
-              }
-            }}
+            onChange={changeAppearance}
+            onOpenStudio={() => navigate({ page: 'themes' })}
           />
         }
       >
@@ -97,6 +101,8 @@ function App() {
           ? <Suspense fallback={<LoadingIndicator label="Loading component documentation…" />}>{isCompositionPage(page) ? <CompositionDocs key={page} id={page} /> : <LibraryDocs key={page} id={page} />}</Suspense>
           : page === 'getting-started'
           ? <Suspense fallback={<LoadingIndicator label="Loading getting started…" />}><GetStarted /></Suspense>
+          : page === 'themes'
+          ? <Suspense fallback={<LoadingIndicator label="Loading the theme studio…" />}><Themes appearance={appearance} onAppearance={changeAppearance} /></Suspense>
           : <Gallery location={location} />}
       </GalleryShell>
     </ThemeProvider>

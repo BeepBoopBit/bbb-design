@@ -4,6 +4,8 @@ import { checkBrandContrast } from '../../../foundations/brandContrast'
 import type { BrandContrastCheck } from '../../../foundations/brandContrast'
 import type { BrandPreset } from '../../../foundations/brands'
 import { Accordion } from '../../../components/Accordion/Accordion'
+import './Branding.css'
+
 
 export type BrandReviewResult = { brand: BrandPreset; checks: BrandContrastCheck[]; ready: boolean }
 export function BrandReview({ brand, onReview }: { brand: BrandPreset; onReview: (result: BrandReviewResult) => void }) {

@@ -93,17 +93,14 @@ test('Arabic layout and enlarged field text', async ({ page }) => {
   await expect(await example(page, 'Password field')).toHaveScreenshot('password-enlarged.png')
 })
 
-test('brand workspace and consumer-defined identity', async ({ page }) => {
-  const workspace = await example(page, 'Brand workspace')
-  await expect(workspace.getByRole('button', { name: 'Save preset', exact: true })).toBeEnabled()
-  await expect(workspace).toHaveScreenshot('brand-workspace.png')
-  await page.getByRole('button', { name: /Starter brand/ }).click()
-  await page.getByRole('option', { name: 'Fieldnotes', exact: true }).click()
-  await expect(workspace.locator('.brand-sample')).toHaveScreenshot('fieldnotes-light.png')
+test('theme studio and a generated theme', async ({ page }) => {
+  await page.goto('/themes')
+  await page.getByRole('button', { name: 'Create a theme from Forest' }).click()
+  await expect(page.locator('.brand-review > [role="status"]')).toHaveText('38 contrast checks pass across light and dark.')
+  await expect(page.locator('.themes-studio__preview .brand-sample')).toHaveScreenshot('theme-studio-forest-light.png')
   await page.setViewportSize({ width: 390, height: 1000 })
-  await page.getByRole('button', { name: /Brand preview mode/ }).click()
-  await page.getByRole('option', { name: 'Dark', exact: true }).click()
-  await expect(workspace.locator('.brand-sample')).toHaveScreenshot('fieldnotes-dark-mobile.png')
+  await page.getByRole('radio', { name: 'Dark', exact: true }).check({ force: true })
+  await expect(page.locator('.themes-studio__preview .brand-sample')).toHaveScreenshot('theme-studio-forest-dark-mobile.png')
 })
 
 for (const mode of ['light', 'dark'] as const) test(`theme switcher ${mode}`, async ({ page }) => {

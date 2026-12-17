@@ -3,7 +3,8 @@
  * AppShell, WorkspaceSwitcher, CommandPalette, SidebarNavigation, NotificationCenter,
  * AccountMenu, ThemeSwitcher, PageHeader, TaskRow, Tabs, Table, SplitPane,
  * SettingsSection, AppearanceSettings, Dialog, ConfirmationDialog and Toasts.
- * It has its own ThemeProvider, so its theme and brand switch independently of the page.
+ * It has its own ThemeProvider, so its mode switches independently of the page. Its brand
+ * follows the site's theme (including one made in the theme studio) until another is chosen.
  */
 import { useMemo, useState } from 'react'
 import { ThemeProvider } from '../../../components/ThemeProvider/ThemeProvider'
@@ -85,7 +86,7 @@ const statusLabel = { todo: 'To do', progress: 'In progress', done: 'Done' } as 
 export function ProductDemoPreview() {
   const [mode, setMode] = useState<ThemeMode>('light')
   const [density, setDensity] = useState<Density>('comfortable')
-  const [brand, setBrand] = useState<'default' | 'soft'>('default')
+  const [brand, setBrand] = useState<'site' | 'default' | 'soft'>('site')
   const [workspace, setWorkspace] = useState('acme')
   const [view, setView] = useState<View>('today')
   const [tasks, setTasks] = useState(seed)
@@ -209,7 +210,7 @@ export function ProductDemoPreview() {
           <AppearanceSettings mode={mode} onModeChange={setMode} density={density} onDensityChange={setDensity} />
           <div className="pd-setting-row">
             <div><p className="pd-setting-row__title">Brand</p><p className="pd-muted">Swap the whole identity with one preset.</p></div>
-            <SegmentedControl label="Brand" value={brand} onChange={(v) => setBrand(v as 'default' | 'soft')} options={[{ value: 'default', label: 'Default' }, { value: 'soft', label: 'Soft' }]} />
+            <SegmentedControl label="Brand" value={brand} onChange={(v) => setBrand(v as typeof brand)} options={[{ value: 'site', label: 'Site theme' }, { value: 'default', label: 'Default' }, { value: 'soft', label: 'Soft' }]} />
           </div>
         </SettingsSection>
         <SettingsSection title="Notifications" headingLevel={4}>
@@ -259,7 +260,7 @@ export function ProductDemoPreview() {
   )
 
   return (
-    <ThemeProvider brand={brand === 'soft' ? 'soft' : 'bbb'} mode={mode} density={density} className="pd-frame">
+    <ThemeProvider brand={brand === 'site' ? undefined : brand === 'soft' ? 'soft' : 'bbb'} mode={mode} density={density} className="pd-frame">
       <ToastRegion queue={queue} />
       <AppShell
         label="Acme Tasks" contentLabel={viewName} navigationLabel="Acme Tasks navigation" openNavigationLabel="Open navigation"
@@ -280,11 +281,11 @@ export function ProductDemoPreview() {
                   { id: 'notes', label: 'Notes', group: 'Go to' },
                   { id: 'settings', label: 'Settings', group: 'Go to' },
                   { id: 'theme', label: mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode', group: 'Actions' },
-                  { id: 'soft', label: brand === 'soft' ? 'Use the default brand' : 'Try the Soft brand', group: 'Actions' },
+                  { id: 'soft', label: brand === 'soft' ? 'Back to the site theme' : 'Try the Soft brand', group: 'Actions' },
                 ]}
                 onAction={(id) => {
                   if (id === 'theme') setMode(mode === 'dark' ? 'light' : 'dark')
-                  else if (id === 'soft') setBrand(brand === 'soft' ? 'default' : 'soft')
+                  else if (id === 'soft') setBrand(brand === 'soft' ? 'site' : 'soft')
                   else go(id as View)
                 }} />
             )}

@@ -1,4 +1,4 @@
-import { findExample, sectionSearch } from './gallery'
+import { findExample } from './gallery'
 import { expect, test, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 

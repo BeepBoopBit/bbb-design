@@ -11,8 +11,10 @@ import { Table } from '../../../components/Table/Table'
 import { Badge } from '../../../components/Badge/Badge'
 import { Switch } from '../../../components/Switch/Switch'
 import type { Density } from '../../../components/ThemeProvider/theme'
+import './Branding.css'
 
 const rows = [{ id: 'identity', name: 'Brand identity', status: 'In progress' }, { id: 'launch', name: 'Launch checklist', status: 'Ready' }]
+
 export function BrandSample({ brand, mode, density }: { brand: BrandPreset; mode: BrandMode; density: Density }) {
   const [current, setCurrent] = useState('overview')
   const [saved, setSaved] = useState(false)

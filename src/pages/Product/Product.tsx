@@ -21,6 +21,7 @@ import { ToastRegion } from '../../components/Toast/ToastRegion'
 import { createToastQueue } from '../../components/Toast/toastQueue'
 import { Tooltip } from '../../components/Tooltip/Tooltip'
 import type { Appearance } from '../Gallery/components/GalleryAppearance'
+import { useBrandOptions } from '../Themes/themeStore'
 import {
   dueInfo,
   isoDate,
@@ -701,6 +702,7 @@ function SettingsView({
   onPlacement: (next: Placement) => void
   onReset: () => void
 }) {
+  const brandOptions = useBrandOptions()
   return (
     <div className="product-settings">
       <h1>Settings</h1>
@@ -732,17 +734,14 @@ function SettingsView({
             onChange={(value) => onAppearance({ ...appearance, density: value as Appearance['density'] })}
           />
         </SettingRow>
-        <SettingRow label="Brand" description="The colour set the product uses.">
+        <SettingRow label="Brand" description="The colour set the product uses, including themes made in the BBB theme studio.">
           <Select
             label="Brand"
             hideLabel
             variant="plain"
-            options={[
-              { id: 'bbb', label: 'BBB' },
-              { id: 'soft', label: 'Soft' },
-            ]}
-            value={appearance.brand}
-            onChange={(value) => onAppearance({ ...appearance, brand: value as Appearance['brand'] })}
+            options={brandOptions}
+            value={brandOptions.some(option => option.id === appearance.brand) ? appearance.brand : 'bbb'}
+            onChange={(value) => onAppearance({ ...appearance, brand: String(value) })}
           />
         </SettingRow>
       </section>

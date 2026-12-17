@@ -45,7 +45,6 @@ export const previewSources: Record<string, () => Promise<{ default: string }>> 
   ContextMenuPreview: () => import('./previews/UtilityPreviews.tsx?raw'),
   MediaPreviewExample: () => import('./previews/UtilityPreviews.tsx?raw'),
   CommandMenuPreview: () => import('./previews/UtilityPreviews.tsx?raw'),
-  BrandWorkspace: () => import('./branding/BrandWorkspace.tsx?raw'),
   ContentPreview: () => import('./previews/CompletionPreviews.tsx?raw'),
   InternationalizationPreview: () => import('./previews/CompletionPreviews.tsx?raw'),
   PasswordFieldPreview: () => import('./previews/CompletionPreviews.tsx?raw'),

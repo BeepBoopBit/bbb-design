@@ -14,7 +14,7 @@ import { SegmentedControl } from '../../components/SegmentedControl/SegmentedCon
 import { CodeBlock } from '../../components/CodeBlock/CodeBlock'
 import { Link } from '../../components/Link/Link'
 import { SiteFooter } from '../Site/SiteFooter'
-import { examplePath, sectionPath, sitePath } from '../Gallery/useGalleryLocation'
+import { sectionPath, sitePath } from '../Gallery/useGalleryLocation'
 import './Home.css'
 
 const members = [
@@ -114,7 +114,7 @@ function BrandExample() {
       <span className="site-eyebrow">A foundation, with room for you</span>
       <h2 id="brand-heading" className="site-section-heading">One system.<br />Your point of view.</h2>
       <p>Start with BBB’s neutral, considered defaults. Make the colors, shapes, and density your own. The same components carry your choices into every interaction.</p>
-      <Link href={examplePath('brand-workspace')}>Explore the brand workspace <Icon name="arrow-right" /></Link>
+      <Link href={sitePath('themes')}>Open the theme studio <Icon name="arrow-right" /></Link>
     </div>
     <div className="home-brand-example">
       <SegmentedControl label="Preview a brand" value={brand} onChange={setBrand} options={[
@@ -125,7 +125,7 @@ function BrandExample() {
         <h3>A fresh start, already familiar.</h3>
         <p>Thoughtful choices, all the way through.</p>
         <TextField label="Workspace name" defaultValue="Something good" />
-        <div className="home-brand-preview__footer"><div className="home-palette" role="img" aria-label={`${brand === 'bbb' ? 'BBB' : 'Soft'} color palette`}><i /><i /><i /><i /></div><a className="bbb-button bbb-button--primary site-button-link" href={examplePath('brand-workspace')}>Make it yours <Icon name="arrow-right" /></a></div>
+        <div className="home-brand-preview__footer"><div className="home-palette" role="img" aria-label={`${brand === 'bbb' ? 'BBB' : 'Soft'} color palette`}><i /><i /><i /><i /></div><a className="bbb-button bbb-button--primary site-button-link" href={sitePath('themes')}>Make it yours <Icon name="arrow-right" /></a></div>
       </ThemeProvider>
     </div>
   </section>

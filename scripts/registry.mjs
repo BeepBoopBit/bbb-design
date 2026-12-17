@@ -110,7 +110,7 @@ export async function createRegistry({ checkTokens = false } = {}) {
   definitions.push({ name: 'baseline', title: 'Application baseline', category: 'foundations',
     seeds: ['src/foundations/baseline.css'], entrypoints: ['src/foundations/baseline.css'] })
   definitions.push({ name: 'brand-tools', title: 'Brand tools', category: 'foundations',
-    seeds: ['src/foundations/brandValidation.ts', 'src/foundations/brandContrast.ts'], entrypoints: ['src/foundations/brands.ts', 'src/foundations/brandValidation.ts', 'src/foundations/brandContrast.ts'] })
+    seeds: ['src/foundations/brandValidation.ts', 'src/foundations/brandContrast.ts', 'src/foundations/themeSeeds.ts'], entrypoints: ['src/foundations/brands.ts', 'src/foundations/brandValidation.ts', 'src/foundations/brandContrast.ts', 'src/foundations/themeSeeds.ts'] })
   for (const [name, file] of Object.entries(config.patterns)) {
     definitions.push({ name, title: catalog.find(item => item.id === name)?.name ?? name,
       category: 'patterns', seeds: [`src/pages/Gallery/patterns/${file}.tsx`, 'src/pages/Gallery/previews/Previews.css'],

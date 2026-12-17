@@ -7,6 +7,7 @@ import { examplePath, pageSection, sectionPath } from '../Gallery/useGalleryLoca
 import type { SitePage } from '../Gallery/useGalleryLocation'
 import { guideHeadingId } from '../GetStarted/guideHeadings'
 import guide from '../../../docs/ADOPTION.md?raw'
+import { studioSections } from '../Themes/studioSections'
 
 const guideChapters = [...guide.matchAll(/^## (.+)$/gm)].map(match => match[1].trim())
 const guideGroups: SidebarNavigationGroup[] = [{
@@ -35,6 +36,13 @@ export function SectionNavigation({ page, category, item, label, compact, onSect
     return compact
       ? <SidebarNavigation label={label} compact groups={[{ id: 'guide', items: [{ id: 'guide', label: 'Guide', icon: 'file-text', href: '#main-content' }] }]} currentId="guide" />
       : <SidebarNavigation label={label} groups={guideGroups} className="site-section-navigation" />
+  }
+  if (current === 'themes') {
+    // The studio is one page: its parts link to their headings, the rail shows one icon for each.
+    const items = studioSections.map(part => ({ id: part.id, label: part.label, href: `#${part.id}`, ...(compact ? { icon: part.icon } : {}) }))
+    return compact
+      ? <SidebarNavigation label={label} compact groups={[{ id: 'studio', items }]} />
+      : <SidebarNavigation label={label} groups={[{ id: 'studio', label: 'Theme studio', items }]} className="site-section-navigation" />
   }
   const section = sections[current]
   const currentItem = isComponentPage(page) ? page : item
