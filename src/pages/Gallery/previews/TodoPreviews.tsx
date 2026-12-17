@@ -106,7 +106,7 @@ export function AppShellPreview() {
           </div>
         )}
       >
-        <PageHeader eyebrow="Thursday, December 17" title="Today" description={`${open} tasks planned.`}
+        <PageHeader headingLevel={4} eyebrow="Thursday, December 17" title="Today" description={`${open} tasks planned.`}
           actions={<Button><Icon name="plus" />New task</Button>} />
         <div className="todo-preview-list">
           {tasks.map(t => (

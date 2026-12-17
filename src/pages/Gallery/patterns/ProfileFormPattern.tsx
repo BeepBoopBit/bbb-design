@@ -72,7 +72,7 @@ export function ProfileFormPattern() {
       }}
     >
       <header className="profile-form__header">
-        <Avatar name={saved.fullName} size="lg" tone="teal" decorative />
+        <Avatar name={saved.fullName} size="lg" tone="support" decorative />
         <div className="profile-form__heading">
           <h4 id={headingId}>Personal details</h4>
           <p>Choose how you appear to your team.</p>

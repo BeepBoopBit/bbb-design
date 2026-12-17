@@ -1,5 +1,5 @@
 .bbb-toggle[data-selected], .bbb-toggle[data-selected]:hover:not(:disabled) {
-  color: var(--bbb-color-accent);
+  color: var(--bbb-color-accent-text);
   background: var(--bbb-color-accent-subtle);
   border-color: var(--bbb-color-accent);
 }

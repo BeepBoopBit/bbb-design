@@ -49,7 +49,7 @@ export function ProjectNameCell({ project }: { project: Project }) {
 export function ProjectOwnerCell({ name }: { name: string }) {
   return (
     <span className="collection-project__owner">
-      <Avatar name={name} size="sm" tone="teal" decorative />
+      <Avatar name={name} size="sm" tone="support" decorative />
       <span>{name}</span>
     </span>
   )

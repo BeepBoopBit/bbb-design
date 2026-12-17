@@ -18,8 +18,8 @@ import { examplePath, sitePath } from '../Gallery/useGalleryLocation'
 import './Home.css'
 
 const members = [
-  { id: 'alex', name: 'Alex Morgan', tone: 'teal' as const },
-  { id: 'jamie', name: 'Jamie Chen', tone: 'ember' as const },
+  { id: 'alex', name: 'Alex Morgan', tone: 'support' as const },
+  { id: 'jamie', name: 'Jamie Chen', tone: 'accent' as const },
   { id: 'robin', name: 'Robin Lee', tone: 'neutral' as const },
 ]
 
@@ -66,7 +66,7 @@ function ProfileExample() {
   const [role, setRole] = useState('designer')
   const [saved, setSaved] = useState(false)
   return <section className="home-demo" aria-labelledby="profile-heading">
-    <div className="home-demo__topline"><Avatar name={name || 'Your profile'} tone="teal" size="lg" /><Badge dot tone="success">Available for ideas</Badge></div>
+    <div className="home-demo__topline"><Avatar name={name || 'Your profile'} tone="support" size="lg" /><Badge dot tone="success">Available for ideas</Badge></div>
     <h3 id="profile-heading">Make yourself at home.</h3>
     <p>A few details that make this space yours.</p>
     <form className="home-demo-form" onChange={() => setSaved(false)} onSubmit={event => { event.preventDefault(); setSaved(true) }}>

@@ -96,7 +96,7 @@ function AppScenario() {
           actions={<><AvatarGroup label="Project members" size="sm" members={[{ id: 'a', name: 'Alex Rivera' }, { id: 'm', name: 'Maya Chen' }, { id: 'j', name: 'Jonas Berg' }]} /><Button><Icon name="plus" />New task</Button></>} />
         <Tabs label="Project sections" items={[
           { id: 'tasks', label: 'Tasks', count: 26, content: list },
-          { id: 'activity', label: 'Activity', count: 3, content: <p className="ns-muted">Maya commented on "Finalize homepage hero copy".</p> },
+          { id: 'activity', label: 'Updates', count: 3, content: <p className="ns-muted">Maya commented on "Finalize homepage hero copy".</p> },
           { id: 'files', label: 'Files', content: <p className="ns-muted">Brand assets, copy docs and exports live here.</p> },
           { id: 'settings', label: 'Settings', content: <p className="ns-muted">Members, visibility and integrations.</p> },
         ]} />

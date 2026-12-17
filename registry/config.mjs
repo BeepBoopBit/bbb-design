@@ -13,6 +13,9 @@ export const registryConfig = {
     'time-picker': 'date-picker',
     'range-slider': 'slider',
     'tag-entry': 'tag-field',
+    'checkbox-color': 'checkbox',
+    'task-row-priority': 'task-row',
+    'document-workspace-component': 'document-workspace',
   },
   foundationExamples: {
     'field-variants': 'form-field',
@@ -49,5 +52,9 @@ export const registryConfig = {
     'profile-form': 'ProfileFormPattern',
     settings: 'SettingsPattern',
     collection: 'CollectionPattern',
+    'product-demo': 'ProductDemo',
+    'field-styles-in-context': 'FieldScenarios',
+    'navigation-in-context': 'NavigationScenarios',
+    'data-in-context': 'DataScenarios',
   },
 }

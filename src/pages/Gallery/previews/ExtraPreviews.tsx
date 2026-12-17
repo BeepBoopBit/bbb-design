@@ -85,11 +85,11 @@ export function DocumentWorkspacePreview() {
         account={<AccountMenu name="Alex Rivera" email="alex@example.com" actions={[{ id: 'settings', label: 'Settings' }, { id: 'out', label: 'Sign out', danger: true }]} />}
         footer={<p className="document-preview__status" role="status">{docs.length} documents</p>}
       >
-        <article className="document-preview__doc">
+        <div className="document-preview__doc">
           <p className="preview-note">Library / Documents</p>
           <h4>{doc.title}</h4>
           <p>{doc.body}</p>
-        </article>
+        </div>
       </DocumentWorkspace>
     </div>
   )

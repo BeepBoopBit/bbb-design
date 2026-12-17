@@ -14,11 +14,11 @@ import { TaskRow } from '../../../components/TaskRow/TaskRow'
 import './ContentPreviews.css'
 
 const collaborators: AvatarMember[] = [
-  { id: 'alex', name: 'Alex Morgan', tone: 'teal' },
-  { id: 'jamie', name: 'Jamie Chen', tone: 'ember' },
+  { id: 'alex', name: 'Alex Morgan', tone: 'support' },
+  { id: 'jamie', name: 'Jamie Chen', tone: 'accent' },
   { id: 'robin', name: 'Robin Lee' },
-  { id: 'sam', name: 'Sam Rivera', tone: 'teal' },
-  { id: 'taylor', name: 'Taylor Park', tone: 'ember' },
+  { id: 'sam', name: 'Sam Rivera', tone: 'support' },
+  { id: 'taylor', name: 'Taylor Park', tone: 'accent' },
 ]
 
 export function AvatarPreview() {
@@ -34,9 +34,9 @@ export function AvatarPreview() {
   return (
     <div className="preview-stack">
       <div className="preview-row">
-        <Avatar name="Jamie Chen" size="sm" tone="ember" />
+        <Avatar name="Jamie Chen" size="sm" tone="accent" />
         <Avatar name="Robin Lee" />
-        <Avatar name="Alex Morgan" size="lg" tone="teal" src={photo} />
+        <Avatar name="Alex Morgan" size="lg" tone="support" src={photo} />
         <Avatar name="" />
       </div>
       <div className="preview-row">
@@ -123,7 +123,7 @@ export function ListRowPreview() {
         <ListRow
           label="Jamie Chen"
           description="Design · available to collaborate"
-          leading={<Avatar name="Jamie Chen" tone="ember" decorative />}
+          leading={<Avatar name="Jamie Chen" tone="accent" decorative />}
           trailing={<Badge>Member</Badge>}
         />
         <ListRow

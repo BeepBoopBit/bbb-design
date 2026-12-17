@@ -110,7 +110,7 @@ for (const variant of ['outlined', 'subtle', 'plain'] as const) {
     expect((await edge.boundingBox())?.height).toBe(bounds?.height)
     expect((await edge.boundingBox())?.width).toBe(bounds?.width)
     // Focus keeps the same edge and adds an outer halo, so nothing inside moves.
-    expect(await edge.evaluate(element => getComputedStyle(element).boxShadow)).toContain('0px 0px 0px 3px')
+    await expect.poll(() => edge.evaluate(element => getComputedStyle(element).boxShadow)).toContain('0px 0px 0px 3px')
     await input.fill('A considered detail')
     await expect(input).not.toHaveAttribute('aria-invalid', 'true')
   })

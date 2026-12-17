@@ -1,7 +1,6 @@
 /* Copyable examples share BBB roles; none of these selectors style a host page. */
 .bbb-landing-example, .bbb-landing-lab { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--bbb-space-6); width: 100%; min-width: 0; }
-.bbb-landing-example > .bbb-segmented .bbb-filters__option { min-width: 0; flex: 1 1 auto; white-space: normal; overflow-wrap: anywhere; }
-.bbb-landing-example > .bbb-segmented { margin: var(--bbb-space-4); }
+.bbb-landing-example > .bbb-segmented { margin: var(--bbb-space-4); max-width: calc(100% - var(--bbb-space-4) * 2); }
 .bbb-landing-example > .bbb-landing-notes { margin: 0 var(--bbb-space-4) var(--bbb-space-4); }
 .bbb-landing-lab { overflow-wrap: anywhere; }
 .bbb-entrance { min-width: 0; }

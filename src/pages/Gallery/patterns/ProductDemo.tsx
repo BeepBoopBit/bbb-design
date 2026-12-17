@@ -172,7 +172,7 @@ export function ProductDemoPreview() {
             { id: 'p', label: 'Priority', align: 'end', renderCell: (r) => `P${r.p}` },
           ]} />
         ) },
-        { id: 'activity', label: 'Activity', content: (
+        { id: 'activity', label: 'History', content: (
           <ul className="pd-activity">{seedNotifications.map((n) => <li key={n.id}><ListRow label={n.title} description={n.time} leading={<Avatar name={n.title.split(' ')[0]} size="sm" />} onAction={() => {}} /></li>)}</ul>
         ) },
       ]} />
@@ -186,12 +186,12 @@ export function ProductDemoPreview() {
             <p className="pd-subhead">Notes</p>
             <ul>{notes.map((n) => <li key={n.id}><ListRow label={n.title} description={n.body.split('\n')[0]} className={n.id === noteId ? 'pd-selected' : ''} onAction={() => setNoteId(n.id)} /></li>)}</ul>
           </div>}>
-          <article className="pd-note">
+          <div className="pd-note">
             <TextField variant="plain" label="Note title" hideLabel value={note.title} className="pd-note__title"
               onChange={(e) => setNotes((ns) => ns.map((n) => (n.id === note.id ? { ...n, title: e.target.value } : n)))} />
             <Textarea variant="plain" label="Note" hideLabel rows={8} value={note.body}
               onChange={(e) => setNotes((ns) => ns.map((n) => (n.id === note.id ? { ...n, body: e.target.value } : n)))} />
-          </article>
+          </div>
         </SplitPane>
       </div>
     )

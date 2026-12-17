@@ -6,6 +6,7 @@
   display: inline-flex;
   align-items: stretch;
   gap: var(--bbb-space-half);
+  min-width: 0;
   max-width: 100%;
   padding: var(--bbb-segmented-inset);
   border-radius: var(--bbb-radius-sm);
@@ -15,7 +16,7 @@
   vertical-align: middle;
 }
 /* Hug the options even inside grid or flex-column parents that stretch children. */
-.bbb-segmented:not([data-full-width]) { justify-self: start; align-self: start; width: fit-content; }
+.bbb-segmented:not([data-full-width]) { justify-self: start; align-self: start; }
 .bbb-segmented[data-size='md'] { --bbb-segmented-height: var(--bbb-control-height); }
 .bbb-segmented[data-full-width] { display: flex; width: 100%; }
 .bbb-segmented[data-full-width] .bbb-segmented__option { flex: 1 1 0; }
@@ -26,15 +27,18 @@
   align-items: center;
   justify-content: center;
   gap: var(--bbb-space-1);
-  flex: none;
+  /* Options keep their natural width; when space runs out they share it and labels wrap
+     between words. Past the longest word, the group scrolls instead. */
+  flex: 0 1 auto;
   min-height: calc(var(--bbb-segmented-height) - var(--bbb-segmented-inset) * 2);
-  padding: 0 var(--bbb-space-3);
+  padding: var(--bbb-space-half) var(--bbb-space-3);
   border-radius: calc(var(--bbb-radius-sm) - var(--bbb-segmented-inset));
   color: var(--bbb-color-text-muted);
   font-size: var(--bbb-font-size-sm);
   font-weight: var(--bbb-font-weight-medium);
   line-height: var(--bbb-line-height-label);
-  white-space: nowrap;
+  text-align: center;
+  overflow-wrap: break-word;
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;

@@ -7,7 +7,7 @@ export type AvatarProps = {
   name: string
   src?: string
   size?: 'sm' | 'md' | 'lg'
-  tone?: 'neutral' | 'teal' | 'ember'
+  tone?: 'neutral' | 'support' | 'accent'
   decorative?: boolean
   className?: string
 }

@@ -65,10 +65,10 @@ function InviteForm({
 }
 
 const initialMembers: AvatarMember[] = [
-  { id: 'alex', name: 'Alex Morgan', tone: 'teal' },
-  { id: 'jamie', name: 'Jamie Chen', tone: 'ember' },
+  { id: 'alex', name: 'Alex Morgan', tone: 'support' },
+  { id: 'jamie', name: 'Jamie Chen', tone: 'accent' },
   { id: 'robin', name: 'Robin Lee' },
-  { id: 'sam', name: 'Sam Rivera', tone: 'teal' },
+  { id: 'sam', name: 'Sam Rivera', tone: 'support' },
 ]
 
 export function SettingsPattern() {
@@ -106,7 +106,7 @@ export function SettingsPattern() {
         <ListRow
           label="Alex Morgan"
           description="alex@example.com"
-          leading={<Avatar name="Alex Morgan" tone="teal" size="lg" decorative />}
+          leading={<Avatar name="Alex Morgan" tone="support" size="lg" decorative />}
           trailing={<Badge tone="accent">Owner</Badge>}
         />
       </Card>
@@ -186,7 +186,7 @@ export function SettingsPattern() {
                 key={invite.id}
                 label={invite.name}
                 description={invite.email}
-                leading={<Avatar name={invite.name} tone="ember" decorative />}
+                leading={<Avatar name={invite.name} tone="accent" decorative />}
                 trailing={<Badge>Pending</Badge>}
               />
             ))}

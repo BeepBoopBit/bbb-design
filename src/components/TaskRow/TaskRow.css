@@ -6,6 +6,9 @@
   min-width: 0;
   min-height: var(--bbb-list-row-height);
   padding: var(--bbb-space-3) var(--bbb-space-4);
+  /* At extreme zoom on tiny screens the row clips rather than widening the page. */
+  overflow: clip;
+  overflow-clip-margin: var(--bbb-space-1);
   border-radius: var(--bbb-radius-md);
   background: var(--bbb-color-surface);
   box-shadow: var(--bbb-shadow-card);
@@ -34,6 +37,10 @@
 
 .bbb-task-row__body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* Never widen the row: anything that still cannot wrap is clipped, not spilled. */
+  overflow: clip;
+  overflow-clip-margin: var(--bbb-space-1);
   flex: 1 1 auto;
   gap: var(--bbb-space-half);
   min-width: 0;
@@ -98,6 +105,12 @@
 @container (max-width: 30rem) {
   .bbb-task-row__trailing .bbb-task-row-meta { display: none; }
 }
+/* Very narrow rows (phones at large text sizes): meta wraps; trailing extras step aside
+   rather than being cut in half. Put essential details in meta, not trailing. */
+@container (max-width: 20rem) {
+  .bbb-task-row-meta { white-space: normal; overflow-wrap: anywhere; }
+  .bbb-task-row__trailing { display: none; }
+}
 .bbb-task-row__rank {
   flex: none;
   width: 0.75rem;
@@ -127,6 +140,9 @@
   font-size: var(--bbb-font-size-xs);
   white-space: nowrap;
 }
+/* A user color (label, project) marks the icon or dot only; text stays readable. */
+.bbb-task-row-meta:not([data-tone]) { color: var(--bbb-color-text-secondary); }
+.bbb-task-row-meta:not([data-tone]) > :is(svg, .bbb-icon, .bbb-task-row-meta__dot) { color: var(--bbb-task-meta-color); }
 .bbb-task-row-meta[data-tone='danger'] { --bbb-task-meta-color: var(--bbb-color-danger); }
 .bbb-task-row-meta[data-tone='success'] { --bbb-task-meta-color: var(--bbb-color-success); }
 .bbb-task-row-meta[data-tone='warning'] { --bbb-task-meta-color: var(--bbb-color-warning); }

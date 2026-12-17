@@ -141,7 +141,7 @@ test('combobox releases background content when tabbing in either direction', as
     await expect(
       direction === 'Tab'
         ? page.getByRole('button', { name: /Combobox example state/ })
-        : page.getByRole('article', { name: 'Combobox', exact: true }).getByRole('radio', { name: 'Filled', exact: true }),
+        : page.getByRole('article', { name: 'Combobox', exact: true }).getByRole('radio', { name: 'Outlined', exact: true }),
     ).toBeFocused()
     expect(
       await page.evaluate(() => document.activeElement?.closest('[aria-hidden="true"], [inert]')),
@@ -247,7 +247,7 @@ test('tabs skip disabled items and accordions expose one panel at a time', async
 })
 
 test('feedback, progress, skeleton, and notification dismissal work', async ({ page }) => {
-  await choose(page, 'Message tone', 'Error')
+  await page.getByRole('group', { name: 'Show an alert' }).getByRole('button', { name: 'Show error' }).click()
   await expect(page.getByText('We couldn’t save that')).toBeVisible()
   const progress = page.getByRole('progressbar', { name: 'Upload progress' })
   await expect(progress).toHaveAttribute('aria-valuenow', '40')
@@ -258,7 +258,9 @@ test('feedback, progress, skeleton, and notification dismissal work', async ({ p
   await expect(page.getByRole('progressbar', { name: 'Preparing your files' })).not.toHaveAttribute(
     'aria-valuenow',
   )
-  await page.getByRole('button', { name: 'Reveal content' }).click()
+  await expect(page.getByText('Profile loaded.')).toBeVisible()
+  await page.getByRole('button', { name: 'Reload profile' }).click()
+  await expect(page.getByRole('group', { name: 'Profile preview' })).toHaveAttribute('aria-busy', 'true')
   await expect(page.getByText('Profile loaded.')).toBeVisible()
   const notify = page.getByRole('button', { name: 'Show notification' })
   await notify.click()
@@ -411,13 +413,9 @@ test('field focus uses one edge and preserves validation color without moving th
   await expect
     .poll(() => control.evaluate(el => getComputedStyle(el).borderColor))
     .toBe('rgb(207, 38, 38)')
-  const style = await control.evaluate(el => ({
-    outline: getComputedStyle(el).outlineStyle,
-    shadow: getComputedStyle(el).boxShadow,
-  }))
-  expect(style.outline).toBe('none')
-  expect(style.shadow).toContain('0px 0px 0px 3px')
-  expect(style.shadow).not.toContain('inset')
+  expect(await control.evaluate(el => getComputedStyle(el).outlineStyle)).toBe('none')
+  await expect.poll(() => control.evaluate(el => getComputedStyle(el).boxShadow)).toContain('0px 0px 0px 3px')
+  expect(await control.evaluate(el => getComputedStyle(el).boxShadow)).not.toContain('inset')
   const focused = await control.boundingBox()
   expect(focused?.width).toBe(initial?.width)
   expect(focused?.height).toBe(initial?.height)
@@ -1214,7 +1212,7 @@ test('Gallery navigation fits narrow screens with enlarged text', async ({ page 
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 844 })
-    const menu = page.getByRole('button', { name: 'Open navigation' })
+    const menu = page.locator('.gallery-topbar').getByRole('button', { name: 'Open navigation' })
     await menu.click()
     const sheet = page.getByRole('dialog', { name: 'Browse BBB', exact: true })
     expect(await sheet.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)

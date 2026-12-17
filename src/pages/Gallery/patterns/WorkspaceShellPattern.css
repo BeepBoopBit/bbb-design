@@ -139,9 +139,3 @@
   .workspace-shell__mobile-brand { flex-basis: 100%; order: -1; }
 }
 
-.workspace-shell-preview__variants .bbb-filters__option {
-  min-width: 0;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  flex: 1 1 auto;
-}

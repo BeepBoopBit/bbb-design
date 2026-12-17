@@ -40,7 +40,7 @@
 @keyframes bbb-alert-in {
   from { opacity: var(--bbb-opacity-hidden); transform: translateY(calc(-1 * var(--bbb-space-2))); }
 }
-.bbb-alert__body { flex: 1; min-width: 0; }
+.bbb-alert__body { flex: 1; min-width: 0; overflow-wrap: break-word; }
 .bbb-alert__actions { display: flex; flex-wrap: wrap; gap: var(--bbb-space-2); margin-top: var(--bbb-space-3); }
 .bbb-alert__dismiss.bbb-button {
   flex: none;

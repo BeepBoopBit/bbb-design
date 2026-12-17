@@ -1,5 +1,5 @@
 /* The product lives in a fixed-height "browser window". */
-.pd-frame { display: block; height: 46rem; border-radius: var(--bbb-radius-lg); overflow: hidden; box-shadow: 0 0 0 var(--bbb-border-width) var(--bbb-color-border); background: var(--bbb-color-chrome); }
+.pd-frame { width: 100%; min-width: 0; display: block; height: 46rem; border-radius: var(--bbb-radius-lg); overflow: hidden; box-shadow: 0 0 0 var(--bbb-border-width) var(--bbb-color-border); background: var(--bbb-color-chrome); }
 .pd-frame .bbb-app-shell__toolbar-content { justify-content: flex-start; }
 .pd-crumbs { margin-inline-end: auto; }
 .pd-content { display: grid; gap: var(--bbb-space-4); align-content: start; }
@@ -60,3 +60,6 @@
 .pd-account__copy span:first-child { font-size: var(--bbb-font-size-sm); font-weight: var(--bbb-font-weight-medium); color: var(--bbb-color-text); }
 .pd-account__copy span:last-child { font-size: var(--bbb-font-size-xs); color: var(--bbb-color-text-muted); overflow: hidden; text-overflow: ellipsis; }
 .pd-account .bbb-icon:last-child { margin-inline-start: auto; color: var(--bbb-color-text-muted); }
+
+/* Phones: the view title already says where you are; keep the toolbar on one row. */
+@media (max-width: 40rem) { .pd-crumbs { display: none; } }

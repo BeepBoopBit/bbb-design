@@ -28,3 +28,7 @@ body {
   outline: var(--bbb-focus-width) solid var(--bbb-color-focus);
   outline-offset: var(--bbb-focus-offset);
 }
+
+/* Display faces are wide: let a long heading word break rather than widen the page
+   on small screens with enlarged text. */
+:where(h1, h2, h3, h4, h5, h6) { overflow-wrap: anywhere; }

@@ -1,5 +1,5 @@
-.ns { display: grid; gap: var(--bbb-space-4); }
-.ns__head { display: grid; gap: var(--bbb-space-3); }
+.ns { width: 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--bbb-space-4); }
+.ns__head { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--bbb-space-3); }
 .ns__note { margin: 0; max-width: 48rem; font-size: var(--bbb-font-size-sm); color: var(--bbb-color-text-secondary); }
 .ns__note strong { color: var(--bbb-color-text); font-weight: var(--bbb-font-weight-semibold); }
 .ns-muted { margin: 0; font-size: var(--bbb-font-size-md); color: var(--bbb-color-text-secondary); }

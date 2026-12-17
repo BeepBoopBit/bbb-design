@@ -1,9 +1,23 @@
-import { FieldScenariosPreview } from './previews/FieldScenarios'
-import { NavigationScenariosPreview } from './previews/NavigationScenarios'
-import { DataScenariosPreview } from './previews/DataScenarios'
-import { ProductDemoPreview } from './previews/ProductDemo'
-import { AppShellPreview, PriorityCheckboxPreview, PriorityTaskRowPreview } from './previews/TodoPreviews'
-import { BrandLogoPreview, FilterGroupPreview, DocumentWorkspacePreview } from './previews/ExtraPreviews'
+import { createElement, lazy, Suspense } from 'react'
+import { LoadingIndicator } from '../../components/LoadingIndicator/LoadingIndicator'
+
+/** Large previews load on demand, so the catalog stays light until a card renders them. */
+function lazyPreview<M>(load: () => Promise<M>, pick: (module: M) => ComponentType): ComponentType {
+  const Lazy = lazy(() => load().then(module => ({ default: pick(module) })))
+  return function LazyPreview() {
+    return createElement(Suspense, { fallback: createElement(LoadingIndicator, { label: 'Loading example…' }) }, createElement(Lazy))
+  }
+}
+const FieldScenariosPreview = lazyPreview(() => import('./patterns/FieldScenarios'), m => m.FieldScenariosPreview)
+const NavigationScenariosPreview = lazyPreview(() => import('./patterns/NavigationScenarios'), m => m.NavigationScenariosPreview)
+const DataScenariosPreview = lazyPreview(() => import('./patterns/DataScenarios'), m => m.DataScenariosPreview)
+const ProductDemoPreview = lazyPreview(() => import('./patterns/ProductDemo'), m => m.ProductDemoPreview)
+const AppShellPreview = lazyPreview(() => import('./previews/TodoPreviews'), m => m.AppShellPreview)
+const PriorityCheckboxPreview = lazyPreview(() => import('./previews/TodoPreviews'), m => m.PriorityCheckboxPreview)
+const PriorityTaskRowPreview = lazyPreview(() => import('./previews/TodoPreviews'), m => m.PriorityTaskRowPreview)
+const BrandLogoPreview = lazyPreview(() => import('./previews/ExtraPreviews'), m => m.BrandLogoPreview)
+const FilterGroupPreview = lazyPreview(() => import('./previews/ExtraPreviews'), m => m.FilterGroupPreview)
+const DocumentWorkspacePreview = lazyPreview(() => import('./previews/ExtraPreviews'), m => m.DocumentWorkspacePreview)
 import { ButtonGroupPreview, TogglePreview, ToggleGroupPreview, InputGroupPreview, CollapsiblePreview, DrawerPreview } from './previews/CompositionPreviews'
 import { MakerLandingPattern } from './patterns/MakerLandingPattern'
 import { ArtistPortfolioPattern } from './patterns/ArtistPortfolioPattern'

@@ -10,7 +10,7 @@ import { ProjectStatusBadge } from './CollectionProjectCells'
 
 export type WorkspaceView = 'overview' | 'projects' | 'members' | 'active-projects' | 'review-projects'
 const projects = initialProjects.slice(0, 3)
-const members = projectOwners.map(name => ({ id: name, name, tone: 'teal' as const }))
+const members = projectOwners.map(name => ({ id: name, name, tone: 'support' as const }))
 
 function WorkspaceProjects({ overview, status }: { overview: boolean; status?: 'active' | 'review' }) {
   const visibleProjects = status ? projects.filter(project => project.status === status) : projects
@@ -70,7 +70,7 @@ export function WorkspaceContent({ view }: { view: WorkspaceView }) {
           {members.map((member, index) => (
             <li key={member.id}>
               <ListRow
-                leading={<Avatar name={member.name} tone="teal" decorative />}
+                leading={<Avatar name={member.name} tone="support" decorative />}
                 label={member.name}
                 description={index === 0 ? 'Workspace administrator' : 'Workspace member'}
                 trailing={

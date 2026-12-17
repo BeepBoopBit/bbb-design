@@ -127,7 +127,7 @@ function SubtleScenario() {
 
 function PlainScenario() {
   return (
-    <article className="fs-doc" aria-label="Task details">
+    <div className="fs-doc" role="group" aria-label="Task details">
       <p className="fs-muted fs-crumb">Website relaunch <Icon name="chevron-right" /> Design</p>
       <TextField variant="plain" label="Task title" hideLabel defaultValue="Finalize homepage hero copy" className="fs-doc__title" />
       <dl className="fs-props">
@@ -148,7 +148,7 @@ function PlainScenario() {
       </dl>
       <Textarea variant="plain" label="Description" hideLabel rows={3} className="fs-doc__body"
         defaultValue={'Keep it under 12 words. Test two variants with the team before lunch, then pick the one that reads best on mobile.'} />
-    </article>
+    </div>
   )
 }
 

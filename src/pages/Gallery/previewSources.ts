@@ -1,9 +1,9 @@
 // Load real example source only when requested. Keep keys stable in production.
 export const previewSources: Record<string, () => Promise<{ default: string }>> = {
-  ProductDemoPreview: () => import('./previews/ProductDemo.tsx?raw'),
-  FieldScenariosPreview: () => import('./previews/FieldScenarios.tsx?raw'),
-  NavigationScenariosPreview: () => import('./previews/NavigationScenarios.tsx?raw'),
-  DataScenariosPreview: () => import('./previews/DataScenarios.tsx?raw'),
+  ProductDemoPreview: () => import('./patterns/ProductDemo.tsx?raw'),
+  FieldScenariosPreview: () => import('./patterns/FieldScenarios.tsx?raw'),
+  NavigationScenariosPreview: () => import('./patterns/NavigationScenarios.tsx?raw'),
+  DataScenariosPreview: () => import('./patterns/DataScenarios.tsx?raw'),
   AppShellPreview: () => import('./previews/TodoPreviews.tsx?raw'),
   PriorityCheckboxPreview: () => import('./previews/TodoPreviews.tsx?raw'),
   PriorityTaskRowPreview: () => import('./previews/TodoPreviews.tsx?raw'),

@@ -23,11 +23,11 @@
   --bbb-avatar-size: var(--bbb-avatar-size-lg);
   font-size: var(--bbb-font-size-base);
 }
-.bbb-avatar--teal {
-  background: var(--bbb-color-accent-subtle);
-  color: var(--bbb-color-accent);
+.bbb-avatar--support {
+  background: var(--bbb-color-supporting-subtle);
+  color: var(--bbb-color-supporting-hover);
 }
-.bbb-avatar--ember {
+.bbb-avatar--accent {
   background: var(--bbb-color-accent-subtle);
   color: var(--bbb-color-accent-text);
 }
