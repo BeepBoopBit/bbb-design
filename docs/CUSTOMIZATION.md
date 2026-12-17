@@ -1,7 +1,8 @@
 # Make the system yours
 
-BBB is the default identity. Studio is a second, deliberately different identity
-used to verify that shared components can change brand without being copied.
+BBB is the default identity: deliberately neutral (ink on white, true greys) so a
+product can put its own brand on top. Soft (periwinkle, warm paper chrome) is a
+second, complete identity that shows how far one preset can move the same components.
 Both include coordinated light and dark palettes. All values, including preset
 values, live in `src/foundations/tokens.css`.
 
@@ -12,12 +13,12 @@ import { ThemeProvider } from './bbb/components/ThemeProvider/ThemeProvider'
 import { Button } from './bbb/components/Button/Button'
 import './bbb/foundations/styles.css'
 
-<ThemeProvider brand="studio" mode="system" density="comfortable" locale="en-US">
+<ThemeProvider brand="soft" mode="system" density="comfortable" locale="en-US">
   <Button>Continue</Button>
 </ThemeProvider>
 ```
 
-`brand` is `bbb`, `studio`, or a reusable `BrandPreset` object. See
+`brand` is `bbb`, `soft`, or a reusable `BrandPreset` object. See
 [brand presets and the Gallery workspace](BRANDS.md) to create, validate, and export
 another identity. `mode` is `light`, `dark`, or `system`; system mode
 responds to OS changes. `density` is `comfortable` or `compact`. Compact reduces
@@ -61,9 +62,9 @@ Override a **complete color family**, separately for light and dark:
 
 | Family | Roles to coordinate |
 | --- | --- |
-| Primary | `brand-ember`, `color-accent-hover`, `color-accent-pressed`, `color-accent-text`, `color-accent-subtle`, `color-on-accent` |
-| Supporting | `brand-teal`, `color-supporting-hover`, `color-supporting-subtle`, `color-supporting-subtle-hover`, `color-focus` |
-| Neutrals | `brand-ink`, `brand-pearl`, `brand-sand`; all surface, text, border, field, and scrim roles |
+| Primary | `brand-accent`, `color-accent-hover`, `color-accent-pressed`, `color-accent-text`, `color-accent-subtle`, `color-on-accent` |
+| Supporting | `brand-support`, `color-supporting-hover`, `color-supporting-subtle`, `color-supporting-subtle-hover`, `color-focus` |
+| Neutrals | `brand-ink`, `brand-paper` (chrome), `brand-tint` (soft surfaces); all surface, text, border, field, and scrim roles |
 | Outcomes | Success, warning, and danger foreground/tint pairs; danger hover/pressed and `color-on-danger` |
 | Depth | Shadow roles appropriate to the surfaces and mode |
 

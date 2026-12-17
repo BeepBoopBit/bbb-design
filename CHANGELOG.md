@@ -2,6 +2,41 @@
 
 ## Unreleased
 
+### 0.5.0: Soft rebrand (source candidate, not frozen)
+
+Breaking for copied source; update components and foundations together.
+
+- **Neutral default brand.** BBB now ships ink on white with true greys, a paper
+  chrome behind an inset white canvas, and a blue for supporting details, so a
+  product can put its own brand on top. Brand swatches are renamed to
+  `--bbb-brand-ink`, `-accent`, `-support`, `-tint`, and `-paper`
+  (were ink/ember/teal/pearl/sand).
+- **Soft replaces Studio** as the second built-in preset (`brand="soft"`,
+  `softBrand`): periwinkle actions, warm paper chrome, light and dark.
+- **Type:** Onest (interface), Parkinsans (headings), Martian Mono (code), each
+  with system fallbacks. Larger, softer radii (10/14/18/24px).
+- **Fields:** four styles with usage rules; `outlined` is the new default. Focus
+  keeps the edge and adds an outer halo instead of an inset edge. Read-only fields
+  show a neutral ring. High-contrast mode strengthens every style's edge.
+- **SegmentedControl:** sliding thumb, `size`, `fullWidth`, option icons; labels
+  wrap between words before the group scrolls. **Tabs:** `variant` underline/pills
+  and per-tab `count`.
+- **Alert:** `onDismiss`, `actions`, entrance motion; danger defaults to
+  `role="alert"`. **Skeleton:** shimmer (pulse under reduced motion).
+- **Tasks:** new `AppShell`; `TaskRow` gains `description`, `actions`, `rank`,
+  `color`, and `TaskRowMeta`; `Checkbox` gains `color`; priority tokens
+  `--bbb-color-priority-1..4`.
+- **CommandPalette:** larger, with a hints footer. Sidebar and tree density match
+  the app shell. New icons: repeat, list-checks, message-square, paperclip, tag,
+  flag, upload, star.
+- **Avatar:** `tone` values renamed to `support` / `accent` (were teal / ember).
+- **Contrast:** danger red is now `#cf2626` so danger text passes 4.5:1 on its
+  tint. Avatar and Toggle use `--bbb-color-accent-text` on tints.
+- **Gallery:** new patterns (a complete product demo; field styles, navigation,
+  and data in context) and component examples (app shell, colored checkbox,
+  priority task row, brand logo, filter group, document workspace). Large
+  examples load on demand.
+
 Local source candidate `0.4.5`; installer version remains unchanged.
 
 - Recompose the maker page around one live source-to-result surface. Remove the

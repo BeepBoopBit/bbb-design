@@ -71,12 +71,19 @@ table, and tab scrolling inside the component instead of the page.
 
 ## Field styles
 
-The default `filled` fields keep persistent inset labels. `outlined` uses a slim
-surface and a visible edge for everyday forms; `subtle` uses the same proportions
-with a quiet fill for supporting controls. `plain` provides minimal chrome for
-embedded toolbars and inline editing. These three styles place labels above the
-surface in normal flow. All use the same focus, validation, feedback, and dropdown
-behavior, with one continuous inward-strengthened edge. Density applies to each
+Pick a field style by how much emphasis the task needs:
+
+- `outlined` (default): a white surface with a quiet edge, for everyday forms and
+  dialogs.
+- `filled`: a tinted surface with no edge, for short, focused forms such as sign-in.
+- `subtle`: a light tint for supporting controls such as filter toolbars.
+- `plain`: no chrome until hover or focus, for inline editing in documents and
+  detail panes.
+
+All four place the label above the surface and share focus, validation, feedback,
+and dropdown behavior. Focus keeps the same edge in the focus color and adds an
+outer halo (`--bbb-shadow-focus`), so nothing inside the field moves. Read-only
+fields take focus for copying but show a neutral ring. Density applies to each
 style without shrinking text or clipping labels.
 
 SearchField provides a compact rounded search surface with an accessible hidden

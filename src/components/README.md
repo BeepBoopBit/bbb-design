@@ -72,7 +72,7 @@ provide start/end placement.
 | TextField  | `label`, `hideLabel`, `hint`, `error`, `leadingIcon`, `trailingAction`                                                                               | Native input attributes and ref; associated label and feedback.                                                                                                                                           |
 | Select     | `label`, `options`, `value` / `defaultValue`, `onChange(value)`, `placeholder`, `hideLabel`, `hint`, `error`, `name`, `required`, `disabled`, `ref`  | Options have string `id`, `label`, and optional `disabled`. Uses the shared dropdown surface, arrow keys, typeahead, Escape, and focus return. `ref` targets the trigger button.                          |
 | Textarea   | `label`, `hideLabel`, `hint`, `error`; native textarea attributes and ref                                                                            | Multiline, vertically resizable input; supports `maxLength`, `rows`, required, read-only, and disabled states.                                                                                            |
-| Checkbox   | `label`, `description`, `isSelected` / `defaultSelected`, `isIndeterminate`, `onChange(boolean)`, `disabled`                                         | Native checkbox semantics, Space activation, mixed selection, `name` / `value`, and `isRequired`.                                                                                                         |
+| Checkbox   | `label`, `hideLabel`, `description`, `isSelected` / `defaultSelected`, `isIndeterminate`, `onChange(boolean)`, `disabled`, `color` | Native checkbox semantics, Space activation, mixed selection, `name` / `value`, and `isRequired`. `color` sets the ring and fill from user data, such as `var(--bbb-color-priority-1)`. |
 | RadioGroup | `label`, `options`, `value` / `defaultValue`, `onChange(value)`, `hint`, `error`, `disabled`                                                         | Options have `value`, `label`, optional `description`, and `disabled`. Arrow keys choose among enabled options. Supports `name` and `isRequired`.                                                         |
 | Switch     | `label`, `description`, `checked` / `defaultChecked`, `onChange(event)`, `disabled`                                                                  | Native checkbox with switch semantics; supports form attributes and input ref.                                                                                                                            |
 | Combobox   | `label`, `options`, `selectedKey` / `defaultSelectedKey`, `onSelectionChange`, `placeholder`, `hint`, `error`, `disabled`, `loading`, `emptyMessage` | Options have string `id`, `label`, and optional `disabled`. Filters by text; arrows and Enter select; Escape dismisses. Supports `name` and `isRequired`. Uses `null` for no selection.                   |
@@ -159,16 +159,16 @@ inward without shifting layout; an invalid field retains its error color while
 focused. Increased-contrast preferences add a stronger resting edge. The Profile
 form preview demonstrates composition, local saving, discarding, and validation
 with the actual shared controls. Checkboxes animate their mark, and radios use grouped rows
-with a raised selected surface. Radio hover uses the supporting Teal tint and a
+with a raised selected surface. Radio hover uses the supporting tint and a
 subtle edge on both selected and unselected rows; the selected dot stays visible.
-Keyboard focus keeps its stronger Teal edge, including while hovered. Disabled
+Keyboard focus keeps its focus edge and halo, including while hovered. Disabled
 rows do not gain hover styling.
 
 ## Identity, content, and settings
 
 | Component | Main props | Behavior |
 | --- | --- | --- |
-| Avatar | `name`, `src`, `size`: sm / md / lg, `tone`: neutral / teal / ember, `decorative` | 32/40/48px sizes. First and last initials stay beneath the image while it loads; failed images fall back to initials. An empty name uses a person icon. Changing `src` attempts the new image. |
+| Avatar | `name`, `src`, `size`: sm / md / lg, `tone`: neutral / support / accent, `decorative` | 32/40/48px sizes. First and last initials stay beneath the image while it loads; failed images fall back to initials. An empty name uses a person icon. Changing `src` attempts the new image. |
 | AvatarGroup | `label`, `members`, `maxVisible` (default 3), `size` | Members have stable `id`, `name`, optional `src` and `tone`. Overflow opens the full named member list with keyboard dismissal and focus return. No members displays a text empty state. |
 | Card | `title`, `description`, `action`, `footer`, `children`, `headingLevel`, `variant`: default / quiet, `as`: div / section | A surface with optional header, body, and footer. Native div attributes are supported. A titled section is a named region. Header actions wrap when space is limited. |
 | ListRow | `label`, `description`, `leading`; either `trailing`, `onAction` + optional `disabled`, or `href` | A content row, native button action, or native link. Action/link rows have a chevron. Independent trailing controls belong only in static rows, avoiding nested interactive targets. |
@@ -188,7 +188,7 @@ local photo selection and releases its object URL when replaced or unmounted.
 ```tsx
 <Card title="Team" action={<Button onPress={openInvite}>Invite</Button>}>
   <ListRow
-    leading={<Avatar name="Alex Morgan" tone="teal" decorative />}
+    leading={<Avatar name="Alex Morgan" tone="support" decorative />}
     label="Alex Morgan"
     description="alex@example.com"
     trailing={<Badge>Owner</Badge>}
@@ -383,7 +383,7 @@ content and custom popup styling. A controlled value must be reset by the app.
 exported types. Empty groups are omitted. Supply unique item IDs across groups.
 
 Enabled items are native Link anchors. `currentId` adds `aria-current="page"` and
-the shared Teal selected surface. Unavailable items remain labeled, expose
+the shared supporting selected surface. Unavailable items remain labeled, expose
 `aria-disabled`, and leave the tab order. The component uses ordinary link
 keyboard behavior, not arrow-key menu navigation. Tab reaches each enabled link;
 Enter follows it. Badges are part of the accessible link name.
@@ -461,7 +461,7 @@ accessibility tree and tab order. Gallery and Workspace shell demonstrate this
 shared behavior.
 
 Link renders a native anchor and accepts native anchor props and a ref. Its
-`variant` is `default` (underlined Teal) or `quiet` (secondary text). Supply `href`
+`variant` is `default` (underlined, supporting color) or `quiet` (secondary text). Supply `href`
 for navigation; use Button for actions. `external` opens a new tab. Any
 `target="_blank"` adds `noopener noreferrer`, an external icon, and hidden new-tab
 text. If supplying a custom `aria-label`, include the new-tab announcement in it.
@@ -484,7 +484,7 @@ renders nothing. Give multiple breadcrumb regions distinct labels.
 
 | Component   | Main props                                                                                    | Behavior                                                                                                                                                                                            |
 | ----------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Tabs        | `label`, `items`, `selectedKey` / `defaultSelectedKey`, `onSelectionChange`, `orientation`    | Items have `id`, `label`, `content`, optional `disabled`. Selection and panels are associated; arrows skip disabled tabs. Default automatic activation; `keyboardActivation="manual"` is available. |
+| Tabs        | `label`, `items`, `variant`: underline (default) / pills, `selectedKey` / `defaultSelectedKey`, `onSelectionChange`, `orientation` | Items have `id`, `label`, `content`, optional `disabled` and `count`. Underline tabs switch page sections; pills switch views inside a card. Selection and panels are associated; arrows skip disabled tabs. Default automatic activation; `keyboardActivation="manual"` is available. |
 | Accordion   | `items`, `defaultExpandedKeys` / `expandedKeys`, `onExpandedChange`, `allowsMultipleExpanded` | Items have `id`, `title`, `content`, optional `disabled`. One section expands at a time by default; buttons support Enter and Space.                                                                |
 | FilterGroup | `label`, `value`, `options`, `onChange`                                                       | Pressed buttons for filtering one collection; distinct from tabs with associated panels.                                                                                                            |
 
@@ -564,7 +564,7 @@ and selection. All example data and actions remain in the pattern.
 
 Table sizing uses `--bbb-table-min-width`, `--bbb-table-primary-width`, and
 `--bbb-table-row-height` (aliased to the established list-row height). Selected
-rows, current pages, and filter chips share the Teal supporting tint, with
+rows, current pages, and filter chips share the supporting tint, with
 `--bbb-color-supporting-subtle-hover` for hover. The complete composition uses
 `--bbb-collection-preview-width`; spacing, corners, typography, and motion reuse
 the existing foundation values.
@@ -573,10 +573,10 @@ the existing foundation values.
 
 | Component   | Main props                                                             | Behavior                                                                                                                                                               |
 | ----------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Alert       | `title`, `tone`: info / success / warning / danger; `children`, `role` | Persistent message. Defaults to polite `role="status"`; use `role="alert"` for urgent new feedback.                                                                    |
+| Alert       | `title`, `tone`: info / success / warning / danger; `children`, `actions`, `onDismiss`, `dismissLabel`, `role` | Persistent message that enters with a short motion. Defaults to polite `role="status"`, or `role="alert"` for danger. `onDismiss` adds a close button; `actions` sits under the text. |
 | ToastRegion | `queue` from `createToastQueue()`                                      | Mount one region per queue. Notifications are portalled, keyboard accessible with F6, and individually dismissible. Up to three are visible.                           |
 | Progress    | `label`, optional `value`, `max` (default 100)                         | Clamps finite values to the valid range. Omit `value` for unknown progress. Labels and numeric values are available to assistive technology.                           |
-| Skeleton    | `variant`: line / title / avatar; `short`; `className`                 | Decorative placeholder hidden from assistive technology. Set `aria-busy` on the loading content container and provide a separate loading status. Intentionally static. |
+| Skeleton    | `variant`: line / title / avatar; `short`; `className`                 | Decorative placeholder hidden from assistive technology, with a shimmer (a gentle pulse under reduced motion). Set `aria-busy` on the loading content container and provide a separate loading status. |
 | Badge       | `tone`: neutral / accent / success / warning; `dot`                    | Compact label with optional status dot.                                                                                                                                |
 | Icon        | `name: IconName`, native SVG props, `className` | Lucide outline SVG. Prefer canonical names; existing BBB aliases remain supported. Size and stroke follow shared tokens. Label the containing control. |
 
@@ -632,7 +632,7 @@ BBB component package. The optional `baseline` bundle provides whole-app styles.
 [customization](../../docs/CUSTOMIZATION.md) documents provider tokens, icon
 replacement, content slots, CSS overrides, and portal inheritance.
 
-ThemeProvider accepts `brand: bbb | studio | BrandPreset`, `mode: light | dark | system`,
+ThemeProvider accepts `brand: bbb | soft | BrandPreset`, `mode: light | dark | system`,
 `density: comfortable | compact`, `tokens`, `locale`, `dir`, and native div props.
 Nested providers inherit unspecified choices. Pass CSS variable overrides through
 `tokens` to propagate them into overlays. IconProvider accepts an `icons` map from
@@ -662,7 +662,7 @@ preserved; rich content retains plain labels for accessible naming and typeahead
 | TagField | `label`, `value`/`defaultValue`: string[], `onChange`, `name`, `maxTags`, `disabled`, `hint`, `error`, `placeholder` | Enter/comma or Add commits a trimmed tag. Empty/case-insensitive duplicates are rejected with a status announcement; IME composition is not interrupted. Arrow/Delete navigation uses TagGroup. Removing the final tag returns focus to input. Hidden inputs submit repeated names. |
 | FileUpload | `label`, `files`, `onAdd`, `onRemove`, `onRetry`, `accept`, `multiple`, `maxSize` in bytes, `disabled`, `hint`, `error` | Native file chooser plus drop target; validates type/size, reports rejected files, displays ready/uploading/complete/error state and progress, retries/removes. The consumer owns upload, cancellation, server validation and the file list. No network request is made by this control. |
 | Slider / RangeSlider | `label`, numeric `value`/`defaultValue`, `onChange`, `onChangeEnd`, `minValue`, `maxValue`, `step`, `keyboardStep`, `formatOptions`, `disabled`, `hint`, `thumbLabels`, `names` | Arrow/Home/End operation and drag interaction. RangeSlider uses a two-value array and independently named handles that cannot cross. `names` assigns hidden native inputs for form submission. Horizontal only. |
-| SegmentedControl | `label`, `options`, `value`/`defaultValue`, `onChange`, `disabled`, `className` | Single selection, arrow-key navigation, disabled choices, no empty selection after choosing. Shares FilterGroup's visual treatment but uses radio-group selection semantics. Use Tabs for tab panels. |
+| SegmentedControl | `label`, `options` (`value`, `label`, optional `icon`, `disabled`), `value`/`defaultValue`, `onChange`, `size`: sm / md, `fullWidth`, `disabled`, `className` | Single selection with a sliding thumb, arrow-key navigation, disabled choices, no empty selection after choosing. Labels wrap between words when space runs out; past that the group scrolls. Use it for views and settings; use Tabs for tab panels. |
 | Stepper | `label`, `steps`: string[], `currentStep`: zero-based number, `className` | Informational ordered progress. Current step has aria-current=step; prior steps are complete. A currentStep equal to steps.length marks all complete. The consuming form owns navigation/validation. |
 
 Calendar width follows seven `--bbb-calendar-cell-size` day columns plus its inset
@@ -821,7 +821,7 @@ stay inside the branch. Both page and section dropdowns share this treatment.
 
 `ThemeProvider.brand` also accepts a `BrandPreset`. `createBrand` derives one from
 BBB or another preset, flattening common and light/dark tokens into a serializable
-configuration. Built-in objects are exported as `bbbBrand` and `studioBrand`.
+configuration. Built-in objects are exported as `bbbBrand` and `softBrand`.
 An explicit brand starts an independent override boundary; providers without a
 brand inherit the preset and explicit overrides. Mode palettes are resolved again
 when switching modes, including nested and portaled content.
@@ -833,7 +833,7 @@ text/suffix and accessible label; an image chooses its light or dark asset. Use
 `--bbb-font-wordmark`, `--bbb-brand-size`, and `--bbb-brand-dot-size`; headings use
 `--bbb-font-heading`. Both font roles default to `--bbb-font-sans`.
 
-The Gallery Brand workspace demonstrates these APIs with BBB, Studio, and the
+The Gallery Brand workspace demonstrates these APIs with BBB, Soft, and the
 consumer-defined Fieldnotes preset. See [BRANDS.md](../../docs/BRANDS.md) for the
 full format, nesting contract, validation, browser contrast checks, persistence,
 and export APIs. `brandTokenNames`, `brandTokens`, `validateBrand`, `parseBrand`,
@@ -926,3 +926,27 @@ function Preferences() {
 Links use native navigation; `onAction` can close the palette or handle app actions.
 Hints do not install additional shortcuts. Keep at most one app-level palette
 shortcut. `DropdownMenu` also accepts controlled `open` and `onOpenChange` props.
+
+## App shell and tasks
+
+| Component | Key props | Behavior |
+| --- | --- | --- |
+| AppShell | `label`, `navigationLabel`, `openNavigationLabel`, `contentLabel`, `sidebar({ compact, onNavigate })`, `sidebarHeader`, `sidebarFooter`, `toolbar`, `inspector`, `inspectorLabel`, `contentWidth`: readable / wide / full, `defaultCollapsed`, `contentRef` | The sidebar sits on the paper chrome beside an inset white canvas. The sidebar collapses to an icon rail on desktop and becomes a sheet on narrow screens; call `onNavigate` after a choice to close it. An `inspector` opens beside the content and overlays it below 74rem. |
+| TaskRow | `title`, `completed` / `onCompletedChange`, `onOpen`, `description`, `meta`, `trailing`, `actions`, `rank`, `color`, `selected`, `disabled` | A task card with a round checkbox. `color` colors the checkbox (priority). `actions` appear on hover and focus. `rank` shows a number for ordered lists. At very narrow widths the row clips instead of widening the page. |
+| TaskRowMeta | `icon`, `tone`: neutral / danger / success / warning / accent / support, `color`, `dot`, `children` | One item in a task's metadata line. Tones color the text (status, deadlines). A user `color` (label, project) colors only the icon or dot so the text stays readable. |
+
+```tsx
+<TaskRow
+  title="Finalize homepage hero copy"
+  color="var(--bbb-color-priority-1)"
+  onCompletedChange={setDone}
+  meta={<>
+    <TaskRowMeta icon="calendar" tone="danger">Yesterday</TaskRowMeta>
+    <TaskRowMeta icon="tag" color="oklch(0.6 0.14 230)">deep-work</TaskRowMeta>
+  </>}
+/>
+```
+
+Priority colors live in `--bbb-color-priority-1` to `--bbb-color-priority-4`. Field
+components now default to `variant="outlined"`; see Field styles in
+[FOUNDATIONS.md](../../docs/FOUNDATIONS.md) for when to use each style.

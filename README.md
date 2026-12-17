@@ -81,7 +81,7 @@ The shared header links to Docs, Components, Patterns, and Foundations, and sear
 the full catalog. Existing Gallery query links continue to work.
 
 Use the single sun/moon icon button for a quick mode change, or **Appearance** to
-switch BBB/Studio, light/dark/system mode, and comfortable/compact density. Themes
+switch BBB/Soft, light/dark/system mode, and comfortable/compact density. Themes
 demonstrates both brands and exports CSS; Theme accessibility checks live color pairings.
 
 Our design principle is **Apple-quality craft**: clean, modern interfaces with
@@ -121,29 +121,31 @@ Develop pages by composing components. Define all visual values in
 `src/foundations/tokens.css`, then reference those variables from component styles.
 The palette and scale evolve together, guided by this quality standard.
 
-- **Color:** Pearl and white surfaces, Bit Ink text, Ember actions, and Sea Teal
-  supporting details. Soft Sand adds restrained warmth. Semantic success, warning,
-  and error colors remain distinct. Hover, pressed, and focus values are shared.
-- **Type:** native system fonts (San Francisco on Apple platforms), a readable
-  12–24px supporting scale, and a fluid 40–52px page title at the default root size.
-- **Space and shape:** a 4px spacing rhythm, 8/12/16/20px corner radii, and 44px
-  standard buttons. Labeled fields have a 72px minimum height with room to grow;
+- **Color:** deliberately neutral by default: ink on white, true greys, a paper
+  chrome behind an inset white canvas, and a blue for supporting details. It is
+  meant to be branded; the built-in Soft preset (periwinkle) shows how far one
+  preset can move it. Semantic success, warning, and error colors remain distinct.
+  Hover, pressed, and focus values are shared.
+- **Type:** Onest for interface text, Parkinsans for headings, Martian Mono for
+  code, each falling back to system fonts. This site loads them from Google Fonts;
+  load them in your app the same way, self-host them, or replace the
+  `--bbb-font-*` tokens.
+- **Space and shape:** a 4px spacing rhythm, 10/14/18/24px corner radii, and 40px
+  standard controls. Labeled fields have a 72px minimum height with room to grow;
   compact buttons are 36px and switch interaction areas are 44px.
 - **Depth and motion:** inset, base, and translucent surfaces; subtle card,
   control, and raised shadows. Control transitions are 160ms; tab selection
   and panel transitions are 240ms. Reduced motion removes transitions and spinner
   rotation while keeping the loading label visible.
 
-All values live in `src/foundations/tokens.css`; there are no downloaded fonts or
-external assets. The `--bbb-color-accent` token drives buttons, switches, and the
-color and spacing previews together. `--bbb-color-supporting` supplies Teal for
-navigation, details, and focus. Use `--bbb-radius-*` for shape and
+All values live in `src/foundations/tokens.css`. The `--bbb-color-accent` token
+drives buttons, switches, and selection; `--bbb-color-supporting` supplies the blue
+for information and details. Focus uses `--bbb-color-focus` with the
+`--bbb-shadow-focus` halo. Use `--bbb-radius-*` for shape and
 `--bbb-shadow-*` for elevation, as demonstrated by the Surfaces preview.
 
-See [BBB brand colors](./src/foundations/BRAND.md) for the new palette, its connection
-to BeepBoopBit's orange/teal/ink/sand identity, and accessible color pairings. This
-replaces the old `beepboopbit-colors.scss` snapshot with the live CSS tokens used by
-the app. Import `src/foundations/tokens.css` in other products to reuse the system.
+See [Branding BBB](./src/foundations/BRAND.md) for the five brand swatches (ink,
+accent, support, tint, paper), what each one drives, and how to make a preset. Import `src/foundations/tokens.css` in other products to reuse the system.
 
 | Component   | Main props                                                                                         | Native behavior                                                                                                                         |
 | ----------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -281,7 +283,7 @@ See the [foundations guide](docs/FOUNDATIONS.md) for shared behavior and
 accessibility conventions.
 
 **Brand workspace** edits reusable presets with logos, common tokens, and both
-color modes. Try BBB, Studio, or the consumer-defined Fieldnotes example; review
+color modes. Try BBB, Soft, or the consumer-defined Fieldnotes example; review
 38 contrast pairings, save a local preset, or import/export JSON and scoped CSS.
 Custom presets go directly into ThemeProvider without component changes.
 

@@ -2,11 +2,11 @@
 
 A `BrandPreset` carries an identity, common visual choices, and complete light/dark
 color maps. Pass the object directly to ThemeProvider; custom brands do not need
-registration or changes to shared components. The named `bbb` and `studio` options
-remain supported.
+registration or changes to shared components. The named `bbb` (neutral) and `soft`
+(periwinkle) presets are built in.
 
 ```tsx
-import { createBrand, studioBrand } from './bbb/foundations/brands'
+import { createBrand, softBrand } from './bbb/foundations/brands'
 import { ThemeProvider } from './bbb/components/ThemeProvider/ThemeProvider'
 import { BrandLogo } from './bbb/components/BrandLogo/BrandLogo'
 import { Button } from './bbb/components/Button/Button'
@@ -15,7 +15,7 @@ import './bbb/foundations/styles.css'
 const north = createBrand({
   id: 'north',
   name: 'North',
-  extends: studioBrand,
+  extends: softBrand,
   logo: { type: 'wordmark', text: 'north', suffix: '.', label: 'North' },
   tokens: {
     '--bbb-font-heading': 'var(--bbb-font-serif)',
@@ -84,7 +84,7 @@ identity explicitly while retaining the surrounding theme's visual roles. Its
 accessible image name comes from `logo.label`; use `decorative` inside a link that
 already names the destination. A text wordmark preserves left-to-right spelling
 and its accent suffix. Wordmarks scale together to fit a narrow container, keeping
-the full identity visible. BBB uses `bbb.` with the larger Ember dot.
+the full identity visible. BBB uses `bbb.` with the larger accent dot.
 
 Image logos use `{ type: 'image', light: '/logo.svg', dark: '/logo-light.svg',
 label: 'North' }`. `dark` is optional and falls back to `light`. Local asset paths
@@ -94,10 +94,10 @@ space in the intended layout.
 
 ## Gallery workflow
 
-Open **Foundations → Brand workspace**. BBB, Studio, and Fieldnotes use the same
+Open **Foundations → Brand workspace**. BBB, Soft, and Fieldnotes use the same
 editor. Fieldnotes is defined solely as a consumer example, with a serif heading
-and wordmark, rounded actions, and a teal primary family; the provider has no
-Fieldnotes-specific implementation.
+and wordmark, rounded actions, and the supporting blue as its primary family; the
+provider has no Fieldnotes-specific implementation.
 
 1. Choose a starter, edit the identity, and review both modes and densities.
 2. In Tokens, choose a scope and token, enter its value, and apply it. Structural

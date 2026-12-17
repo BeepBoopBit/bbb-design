@@ -41,8 +41,8 @@ the installer preserves owned edits and does not combine source releases.
 
 ## Use a page or borrow a mechanism
 
-Both examples use the main BBB palette: Pearl and white surfaces, Ink text,
-Ember actions, Sea Teal supporting details, and Sand in the illustrations.
+Both examples use the main BBB palette: paper and white surfaces, ink text and
+actions, the support blue for details, and the tint in the illustrations.
 `LandingBrands.ts` changes only the fictional names and logos; it inherits BBB's
 colors, type roles, corner radii, and light/dark modes without overrides.
 
