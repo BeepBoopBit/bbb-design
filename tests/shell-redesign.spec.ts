@@ -79,7 +79,7 @@ for (const mode of ['light', 'dark']) test(`shell reflows at narrow widths with 
 
 test('branded shell is the default and document layout preserves each workspace state', async ({ page }) => {
   await page.goto('/gallery')
-  await expect(page.locator('.gallery-desktop-toggle .bbb-brand-logo')).toBeVisible()
+  await expect(page.locator('.gallery-sidebar .site-logo .bbb-brand-logo')).toBeVisible()
   await page.getByRole('searchbox', { name: 'Search gallery' }).fill('Workspace shell')
   const shell = page.getByRole('group', { name: 'Workspace shell example', exact: true })
   await expect(shell.locator('.workspace-shell__desktop-toggle .bbb-brand-logo')).toBeVisible()

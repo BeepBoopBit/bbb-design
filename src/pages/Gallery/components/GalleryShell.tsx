@@ -145,7 +145,10 @@ export function GalleryShell({ isolated, children, appearance, category, onCateg
         className="gallery-sidebar site-sidebar"
         hidden={page === 'home'}
       >
-        <div className="site-sidebar__heading"><span className="bbb-sidebar-reveal" data-hidden={collapsed || undefined}>Explore BBB</span>
+        <div className="site-sidebar__heading">
+          <a className="site-logo bbb-sidebar-reveal" data-hidden={collapsed || undefined} href={sitePath('home')} aria-label="BBB home"
+            tabIndex={collapsed ? -1 : undefined} aria-hidden={collapsed || undefined}
+            onClick={event => followSiteLink(event, () => navigatePage('home'))}><BrandLogo brand={bbbBrand} decorative /></a>
           <SidebarToggle collapsed={collapsed} controls={sidebarId} onToggle={toggle} buttonRef={buttonRef} /></div>
         {isComponentPage(page) && !collapsed ? <ComponentNavigation currentId={page} /> : <GalleryNavigation page={page} onPageNavigate={navigatePage} label="Main navigation" category={category} onNavigate={navigate} compact={collapsed} />}
         <div className="gallery-sidebar__help"><HelpResources compact={collapsed} getStartedHref={sitePath('getting-started')} /></div>

@@ -31,7 +31,7 @@ test('site navigation and search connect the introduction, gallery, and document
   await page.getByRole('article', { name: 'Button', exact: true }).getByRole('link', { name: 'View documentation' }).click()
   await expect(page).toHaveURL(/\/components\/button$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Button')
-  await page.locator('.site-header').getByRole('link', { name: 'BBB home' }).click()
+  await page.locator('.gallery-sidebar').getByRole('link', { name: 'BBB home' }).click()
   await expect(page).toHaveURL(/\/$/)
   await page.getByRole('button', { name: 'Search documentation', exact: true }).click()
   const search = page.getByRole('dialog', { name: 'Search BBB' })
