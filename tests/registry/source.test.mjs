@@ -80,10 +80,10 @@ test('catalog artifacts use the same release and complete bundle hashes as Galle
 test('preset data tracks CSS edits and retains mode aliases without requiring a raw loader', async () => {
   const css = await readFile(new URL('../../src/foundations/tokens.css', import.meta.url), 'utf8')
   const before = tokenModule(css)
-  const edited = tokenModule(css.replace('--bbb-brand-ember: #bd542f;', '--bbb-brand-ember: #123456;'))
+  const edited = tokenModule(css.replace('--bbb-brand-accent: #18181b;', '--bbb-brand-accent: #123456;'))
   assert.notEqual(before, edited)
-  assert.ok(edited.includes('"--bbb-brand-ember": "#123456"'))
-  assert.ok(edited.includes('"--bbb-color-accent": "var(--bbb-brand-ember)"'))
+  assert.ok(edited.includes('"--bbb-brand-accent": "#123456"'))
+  assert.ok(edited.includes('"--bbb-color-accent": "var(--bbb-brand-accent)"'))
   assert.ok(!item('brand-tools').files.some(file => file.content.includes('tokens.css?raw')))
 })
 
