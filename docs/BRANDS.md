@@ -111,6 +111,26 @@ const ember = brandFromSeeds({
 })
 ```
 
+`sidebar` sets the sidebar apart: `match` (the app chrome), `tinted` (a soft accent
+tint), `dark` (a dark panel in light mode, a deeper one in dark mode), or `accent`
+(the accent itself, with text in its on-accent color). `tint` (0 to 1) sets how
+colored the greys and paper are.
+
+### Sidebar regions
+
+Sidebars have their own color family: `--bbb-color-sidebar`, `-sidebar-text`,
+`-sidebar-text-secondary`, `-sidebar-text-muted`, `-sidebar-raised` (the current item
+and buttons), `-sidebar-hover`, `-sidebar-field`, `-sidebar-border`,
+`-sidebar-accent`, `-sidebar-on-accent`, and `-sidebar-focus`. By default each one
+is the matching everyday role, so nothing changes until a theme sets them.
+
+Add the `bbb-sidebar-region` class to a sidebar. It paints the sidebar color and
+points text, surfaces, borders, accent, and focus at the sidebar family, so the
+navigation, buttons, fields, and badges inside stay readable on a dark or colored
+sidebar without changes of their own. AppShell's sidebar is a region, and the
+frame around its canvas takes the sidebar color. Overlays opened from a sidebar
+render outside it and keep the everyday colors.
+
 The logo stays BBB's; pass the result to `createBrand({ extends: ember, logo })` to
 give it your own. Fonts outside Onest, Parkinsans, and Martian Mono are named, not
 bundled: load them in your app.
@@ -122,7 +142,7 @@ BBB or Soft, then:
 
 1. Choose the seed colors and greys, corner roundness, and fonts. The preview shows
    navigation, a form, a table, a menu, and a dialog in light or dark mode, and the
-   38 contrast checks run on every change.
+   54 contrast checks run on every change.
 2. Under **Advanced tokens**, set any token by hand for light colors, dark colors, or
    type, shape, and motion. Hand-set values win over the seeds; invalid values are
    refused and keep the previous one. Clear a value to return to the generated one.
@@ -145,9 +165,9 @@ BBB; Undo brings it back.
 - `validateBrand(unknown)`: path/message issues for schema, identity, token names,
   complete color maps, invalid values, and unresolved/circular references. CSS
   syntax checks additionally use the browser's CSS parser when available.
-- `checkBrandContrast(preset)`: browser-only results for 38 pairings across both
-  modes. Covers normal text, action hover/press, selected content, status feedback,
-  and focus/error edges. Alpha is composited over the canvas; a translucent canvas
+- `checkBrandContrast(preset)`: browser-only results for 27 pairings in each mode
+  (54 in all). Covers normal text, action hover/press, selected content, status
+  feedback, focus/error edges, and the sidebar's text, current item, accent, and focus. Alpha is composited over the canvas; a translucent canvas
   reports an unknown result because its product background is unspecified.
 - `parseBrand(json)` and `serializeBrand(preset)`: validate and read/write versioned
   JSON. Invalid input throws an error with the relevant paths. These validate the

@@ -65,8 +65,8 @@
 .theme-card__detail { display: flex; color: var(--bbb-color-text-secondary); font-size: var(--bbb-font-size-sm); line-height: var(--bbb-line-height-label); }
 .theme-thumb {
   display: grid;
-  gap: var(--bbb-space-2);
-  padding: var(--bbb-space-2);
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  overflow: hidden;
   border-radius: var(--bbb-radius-md);
   background: var(--bbb-color-chrome);
   box-shadow: inset 0 0 0 var(--bbb-border-width) var(--bbb-color-border);
@@ -74,6 +74,10 @@
   font-family: var(--bbb-font-sans);
   pointer-events: none;
 }
+.theme-thumb__sidebar { display: grid; align-content: start; gap: 0.3rem; padding: var(--bbb-space-2) 0.3rem; }
+.theme-thumb__sidebar i { display: block; height: 0.4rem; border-radius: var(--bbb-radius-full); background: var(--bbb-color-text-muted); opacity: 0.5; }
+.theme-thumb__sidebar i[data-current] { height: 0.55rem; background: var(--bbb-color-surface); opacity: 1; box-shadow: var(--bbb-shadow-sm); }
+.theme-thumb__main { display: grid; gap: var(--bbb-space-2); min-width: 0; padding: var(--bbb-space-2); }
 .theme-thumb__surface {
   display: flex;
   align-items: center;

@@ -96,10 +96,10 @@ test('Arabic layout and enlarged field text', async ({ page }) => {
 test('theme studio and a generated theme', async ({ page }) => {
   await page.goto('/themes')
   await page.getByRole('button', { name: 'Create a theme from Forest' }).click()
-  await expect(page.locator('.brand-review > [role="status"]')).toHaveText('38 contrast checks pass across light and dark.')
+  await expect(page.locator('.brand-review > [role="status"]')).toHaveText('54 contrast checks pass across light and dark.')
   await expect(page.locator('.themes-studio__preview .brand-sample')).toHaveScreenshot('theme-studio-forest-light.png')
   await page.setViewportSize({ width: 390, height: 1000 })
-  await page.getByRole('radio', { name: 'Dark', exact: true }).check({ force: true })
+  await page.getByRole('radiogroup', { name: 'Preview mode' }).getByRole('radio', { name: 'Dark', exact: true }).check({ force: true })
   await expect(page.locator('.themes-studio__preview .brand-sample')).toHaveScreenshot('theme-studio-forest-dark-mobile.png')
 })
 

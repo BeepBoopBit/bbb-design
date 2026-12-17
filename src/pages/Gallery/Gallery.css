@@ -12,7 +12,8 @@
   overflow-y: auto;
   padding: var(--bbb-space-4) var(--bbb-space-3) var(--bbb-space-5);
   border-right: var(--bbb-border-width) solid var(--bbb-color-border);
-  background: var(--bbb-color-surface-inset);
+  /* A sidebar region: a theme's sidebar color and its readable contents. */
+  background: var(--bbb-color-sidebar);
   overflow-x: hidden;
   transition: width var(--bbb-duration-medium) var(--bbb-easing-standard);
 }

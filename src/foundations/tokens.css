@@ -53,6 +53,20 @@
   --bbb-color-focus-halo: color-mix(in srgb, var(--bbb-color-focus) 18%, transparent);
   --bbb-color-danger-halo: color-mix(in srgb, var(--bbb-color-danger) 16%, transparent);
 
+  /* Sidebar: its own region (.bbb-sidebar-region). By default it is the app chrome with the
+     everyday roles; a theme can make it tinted, dark, or the accent, with readable contents. */
+  --bbb-color-sidebar: var(--bbb-color-chrome);
+  --bbb-color-sidebar-text: var(--bbb-color-text);
+  --bbb-color-sidebar-text-secondary: var(--bbb-color-text-secondary);
+  --bbb-color-sidebar-text-muted: var(--bbb-color-text-muted);
+  --bbb-color-sidebar-raised: var(--bbb-color-surface); /* current item, buttons */
+  --bbb-color-sidebar-hover: var(--bbb-color-surface-muted);
+  --bbb-color-sidebar-field: var(--bbb-color-field-surface);
+  --bbb-color-sidebar-border: var(--bbb-color-border);
+  --bbb-color-sidebar-accent: var(--bbb-color-accent);
+  --bbb-color-sidebar-on-accent: var(--bbb-color-on-accent);
+  --bbb-color-sidebar-focus: var(--bbb-color-focus);
+
   /* Outcomes stay separate from the accent. */
   --bbb-color-success: #15803d;
   --bbb-color-success-subtle: #f0fdf4;

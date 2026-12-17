@@ -48,7 +48,7 @@ The calendar/slider regression suite also runs in all three engines, including
 enlarged calendar geometry, slider fill alignment, drag targets, and token overrides.
 
 The brand suite runs in all three engines too: preset validation and round trips,
-38 contrast pairs per identity, nested/system modes, independent override scopes,
+54 contrast pairs per identity (27 per mode, including the sidebar), nested/system modes, independent override scopes,
 portal logos, workspace persistence and imports, and enlarged-text reflow.
 
 The landing suite covers the maker demo, portfolio project/inquiry dialogs,

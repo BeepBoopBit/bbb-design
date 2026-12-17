@@ -1,22 +1,25 @@
-/* The brand sample and contrast review, shared by the theme studio. */
-.brand-sample { container: brand-sample / inline-size; }
+/* The brand sample and contrast review, shared by the theme studio. A sidebar beside the content. */
 .brand-sample {
+  container: brand-sample / inline-size;
+  overflow: hidden;
   border: var(--bbb-border-width) solid var(--bbb-color-border);
   border-radius: var(--bbb-radius-lg);
-  padding: var(--bbb-space-5);
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.brand-sample__content, .brand-sample__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--bbb-space-4); min-width: 0; }
-.brand-sample h4 { margin: var(--bbb-space-4) 0 var(--bbb-space-2); font-size: var(--bbb-font-size-xl); letter-spacing: var(--bbb-letter-spacing-tight); }
-.brand-sample p { margin: 0; font-size: var(--bbb-font-size-sm); color: var(--bbb-color-text-secondary); }
-.brand-sample .bbb-sidebar-navigation ul { display: flex; flex-wrap: wrap; gap: var(--bbb-space-2); }
-.brand-sample .bbb-sidebar-navigation li { min-width: 0; }
+.brand-sample__content { display: grid; grid-template-columns: 11rem minmax(0, 1fr); min-width: 0; }
+.brand-sample__sidebar { display: grid; align-content: start; gap: var(--bbb-space-4); min-width: 0; padding: var(--bbb-space-5) var(--bbb-space-3); }
+.brand-sample__sidebar .bbb-brand-logo { padding-inline: var(--bbb-space-2); }
+.brand-sample__main, .brand-sample__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--bbb-space-4); min-width: 0; }
+.brand-sample__main { padding: var(--bbb-space-5); background: var(--bbb-color-canvas); }
+.brand-sample h4 { margin: 0 0 var(--bbb-space-2); font-size: var(--bbb-font-size-xl); letter-spacing: var(--bbb-letter-spacing-tight); }
+.brand-sample__main p { margin: 0; font-size: var(--bbb-font-size-sm); color: var(--bbb-color-text-secondary); }
 .brand-review { display: grid; gap: var(--bbb-space-3); min-width: 0; font-size: var(--bbb-font-size-sm); }
 .brand-review p, .brand-review ul { margin: 0; }
 .brand-review code { overflow-wrap: anywhere; }
 .brand-review__checks { display: grid; gap: var(--bbb-space-2); }
 .brand-review__checks > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--bbb-space-2); }
 @container brand-sample (max-width: 30rem) {
-  .brand-sample__content { gap: var(--bbb-space-3); }
+  .brand-sample__content { grid-template-columns: minmax(0, 1fr); }
+  .brand-sample__sidebar .bbb-sidebar-navigation ul { display: flex; flex-wrap: wrap; gap: var(--bbb-space-2); }
 }

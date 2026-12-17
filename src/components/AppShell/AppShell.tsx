@@ -69,7 +69,7 @@ export function AppShell({ label, contentLabel, navigationLabel, openNavigationL
   return (
     <div className={`bbb-app-shell-frame ${className}`} role="group" aria-label={label}>
       <div className="bbb-app-shell" data-collapsed={collapsed || undefined} data-inspector={inspector ? true : undefined}>
-        <aside id={sidebarId} className="bbb-app-shell__sidebar" aria-label={navigationLabel}>
+        <aside id={sidebarId} className="bbb-app-shell__sidebar bbb-sidebar-region" aria-label={navigationLabel}>
           <div className="bbb-app-shell__sidebar-header">
             {sidebarHeader && !compact && <div className="bbb-app-shell__sidebar-header-content">{sidebarHeader}</div>}
             <SidebarToggle collapsed={collapsed} controls={sidebarId} buttonRef={buttonRef} onToggle={toggle} />

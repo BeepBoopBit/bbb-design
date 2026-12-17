@@ -141,7 +141,7 @@ export function GalleryShell({ isolated, children, appearance, category, item, o
       </header>
       <aside
         id={sidebarId}
-        className="gallery-sidebar site-sidebar"
+        className="gallery-sidebar site-sidebar bbb-sidebar-region"
         hidden={page === 'home'}
       >
         <div className="site-sidebar__heading">

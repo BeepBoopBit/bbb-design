@@ -18,6 +18,14 @@ const pairs: Pair[] = [
   ...(['success', 'warning', 'danger'] as const).map(role => textPair(`${role} feedback`, `--bbb-color-${role}`, `--bbb-color-${role}-subtle`)),
   ...(['surface', 'field-surface'] as const).map(surface => ({ label: `Focus on ${surface}`, foreground: '--bbb-color-focus' as const, background: `--bbb-color-${surface}` as const, minimum: 3 })),
   { label: 'Invalid field edge', foreground: '--bbb-color-danger', background: '--bbb-color-field-surface', minimum: 3 },
+  textPair('Sidebar text', '--bbb-color-sidebar-text', '--bbb-color-sidebar'),
+  textPair('Sidebar secondary text', '--bbb-color-sidebar-text-secondary', '--bbb-color-sidebar'),
+  textPair('Sidebar labels', '--bbb-color-sidebar-text-muted', '--bbb-color-sidebar'),
+  textPair('Sidebar current item', '--bbb-color-sidebar-text', '--bbb-color-sidebar-raised'),
+  textPair('Sidebar hover', '--bbb-color-sidebar-text', '--bbb-color-sidebar-hover'),
+  textPair('Sidebar accent', '--bbb-color-sidebar-accent', '--bbb-color-sidebar-raised'),
+  textPair('Sidebar action', '--bbb-color-sidebar-on-accent', '--bbb-color-sidebar-accent'),
+  { label: 'Sidebar focus', foreground: '--bbb-color-sidebar-focus', background: '--bbb-color-sidebar', minimum: 3 },
 ]
 export type BrandContrastCheck = { mode: BrandMode; label: string; ratio: number | null; minimum: number; pass: boolean }
 

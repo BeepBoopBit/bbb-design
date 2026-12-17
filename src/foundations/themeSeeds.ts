@@ -6,12 +6,15 @@ import type { BrandPreset, ThemeTokens } from './brands'
  * derived from these seeds in OKLCH, then nudged until its WCAG pairings pass.
  */
 export type NeutralTone = 'pure' | 'cool' | 'warm' | 'tinted'
+/** The sidebar: the app chrome (match), a soft accent tint, a dark panel, or the accent itself. */
+export type SidebarStyle = 'match' | 'tinted' | 'dark' | 'accent'
 export type ThemeSeeds = {
   accent: string
   support: string
   neutral: NeutralTone
   /** How much the greys lean toward their tone, from 0 (nearly grey) to 1 (clearly colored paper). */
   tint: number
+  sidebar: SidebarStyle
   success: string
   warning: string
   danger: string
@@ -38,7 +41,7 @@ export const themeFonts = {
 export const isFontId = (value: unknown): value is FontId => typeof value === 'string' && value in themeFonts
 
 export const defaultSeeds: ThemeSeeds = {
-  accent: '#18181b', support: '#2563eb', neutral: 'pure', tint: 0.2,
+  accent: '#18181b', support: '#2563eb', neutral: 'pure', tint: 0.2, sidebar: 'match',
   success: '#15803d', warning: '#a16207', danger: '#cf2626',
   roundness: 1, headingFont: 'parkinsans', bodyFont: 'onest',
 }
@@ -177,6 +180,12 @@ function palette(seeds: ThemeSeeds, mode: 'light' | 'dark'): ThemeTokens {
   const dangerPressed = separate(shift(dangerFill, away * 0.1), [onDanger], 4.6, away)
 
   return {
+    ...sidebarFamily(seeds.sidebar, mode, accent, tone, hex(accentFill)),
+    // A matching sidebar keeps the everyday roles; only an accent too light to read as text there changes.
+    ...(seeds.sidebar === 'match' && [surfaces.surface, surfaces.muted, surfaces.paper].some(bg => contrast(hex(accentFill), bg) < 4.6) ? {
+      '--bbb-color-sidebar-accent': hex(accentText),
+      '--bbb-color-sidebar-on-accent': contrast(hex(accentText), '#ffffff') >= contrast(hex(accentText), darkInk) ? '#ffffff' : darkInk,
+    } : {}),
     '--bbb-brand-ink': surfaces.text,
     '--bbb-brand-accent': hex(accentFill),
     '--bbb-brand-support': hex(supportBase),
@@ -219,6 +228,54 @@ function palette(seeds: ThemeSeeds, mode: 'light' | 'dark'): ThemeTokens {
     '--bbb-color-danger-subtle': bad.subtle,
     '--bbb-color-danger-text': hex(dangerFill),
     '--bbb-color-on-danger': onDanger,
+  }
+}
+
+/**
+ * The sidebar family from its background: text that reads on it, a raised current item and a
+ * hover step, an edge, and an accent with its own text. Every pairing is separated to pass.
+ */
+function sidebarFamily(style: SidebarStyle, mode: 'light' | 'dark', accent: Lch, tone: { h: number; c: number }, accentFill: string): ThemeTokens {
+  if (style === 'match') return {}
+  const dark = mode === 'dark'
+  const bgBase: Lch = style === 'tinted'
+    ? (dark ? at(accent, 0.24, Math.min(accent.c * 0.45, 0.07)) : at(accent, 0.92, Math.min(accent.c * 0.35, 0.06)))
+    : style === 'dark'
+    ? { l: dark ? 0.12 : 0.21, c: Math.min(tone.c * 1.5, 0.03), h: tone.h }
+    : (dark ? at(accent, 0.38, 0.13) : toLch(hexToRgb(accentFill)))
+  const darkInk = hex({ l: 0.18, c: Math.min(bgBase.c * 0.3, 0.03), h: bgBase.h })
+  const paleInk = hex({ l: 0.97, c: Math.min(bgBase.c * 0.15, 0.01), h: bgBase.h })
+  const lightText = contrast(hex(bgBase), paleInk) >= contrast(hex(bgBase), darkInk)
+  const text = lightText ? paleInk : darkInk
+  const away: -1 | 1 = lightText ? -1 : 1 // backgrounds move this way to gain contrast with the text
+  const toward: -1 | 1 = lightText ? 1 : -1 // quieter text moves this way
+  const bg = separate(bgBase, [text], 7, away)
+  const raisedL = bg.l < 0.4 ? bg.l + 0.08 : bg.l > 0.85 ? Math.min(0.99, bg.l + 0.05) : bg.l + away * 0.07
+  const raised = separate({ ...bg, l: raisedL }, [text], 4.6, away)
+  const hover = separate({ ...bg, l: (bg.l + raised.l) / 2 }, [text], 4.6, away)
+  const surfaces = [hex(bg), hex(raised), hex(hover)]
+  const quiet = (mix: number) => hex(separate({ l: bg.l + (toLch(hexToRgb(text)).l - bg.l) * mix, c: bg.c * 0.4, h: bg.h }, surfaces, 4.6, toward))
+  const border = shift(bg, toward * 0.1)
+  // Accent inside the sidebar: the brand accent where it reads, the text color on an accent sidebar.
+  let sideAccent = style === 'accent' ? toLch(hexToRgb(text)) : separate(dark ? at(accent, Math.max(accent.l, 0.75), 0.17) : accent, surfaces, 4.6, toward)
+  const onCandidates = [paleInk, darkInk, hex(bg)]
+  let onAccent = style === 'accent' ? hex(bg) : onCandidates.reduce((a, b) => contrast(hex(sideAccent), b) > contrast(hex(sideAccent), a) ? b : a)
+  if (contrast(hex(sideAccent), onAccent) < 4.6) {
+    sideAccent = separate(sideAccent, [onAccent], 4.6, onAccent === paleInk ? -1 : 1)
+    if (surfaces.some(surface => contrast(hex(sideAccent), surface) < 4.6)) { sideAccent = toLch(hexToRgb(text)); onAccent = hex(bg) }
+  }
+  return {
+    '--bbb-color-sidebar': hex(bg),
+    '--bbb-color-sidebar-text': text,
+    '--bbb-color-sidebar-text-secondary': quiet(0.8),
+    '--bbb-color-sidebar-text-muted': quiet(0.68),
+    '--bbb-color-sidebar-raised': hex(raised),
+    '--bbb-color-sidebar-hover': hex(hover),
+    '--bbb-color-sidebar-field': hex(hover),
+    '--bbb-color-sidebar-border': hex(border),
+    '--bbb-color-sidebar-accent': hex(sideAccent),
+    '--bbb-color-sidebar-on-accent': onAccent,
+    '--bbb-color-sidebar-focus': hex(sideAccent),
   }
 }
 

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { brandPresets } from '../../foundations/brands'
 import type { BrandPreset } from '../../foundations/brands'
 import { defaultSeeds, themeFonts } from '../../foundations/themeSeeds'
-import type { FontId, NeutralTone, ThemeSeeds } from '../../foundations/themeSeeds'
+import type { FontId, NeutralTone, SidebarStyle, ThemeSeeds } from '../../foundations/themeSeeds'
 import { useThemeAttributes } from '../../components/ThemeProvider/theme'
 import { ThemeProvider } from '../../components/ThemeProvider/ThemeProvider'
 import { Button } from '../../components/Button/Button'
@@ -45,9 +45,11 @@ function Section({ id, title, description, children }: { id: string; title: stri
   </section>
 }
 
-/** A miniature of the theme: its paper, heading font, a button in its shape, a chip, and its outcome colors. */
+/** A miniature of the theme: its sidebar, paper, heading font, a button in its shape, a chip, and its outcome colors. */
 function ThemeThumbnail({ preset, mode }: { preset: BrandPreset; mode: 'light' | 'dark' }) {
   return <ThemeProvider brand={preset} mode={mode} className="theme-thumb" aria-hidden="true">
+    <span className="theme-thumb__sidebar bbb-sidebar-region"><i data-current /><i /><i /></span>
+    <span className="theme-thumb__main">
     <span className="theme-thumb__surface">
       <span className="theme-thumb__heading">Aa</span>
       <span className="theme-thumb__lines"><i /><i /></span>
@@ -56,6 +58,7 @@ function ThemeThumbnail({ preset, mode }: { preset: BrandPreset; mode: 'light' |
       <span className="theme-thumb__button">Save</span>
       <span className="theme-thumb__chip">Today</span>
       <span className="theme-thumb__dots"><i data-tone="support" /><i data-tone="success" /><i data-tone="warning" /><i data-tone="danger" /></span>
+    </span>
     </span>
   </ThemeProvider>
 }
@@ -206,7 +209,7 @@ export default function Themes({ appearance, onAppearance }: { appearance: Appea
           </>}
         </div>
 
-        <Section id="theme-colors" title="Colors" description="Five seeds, a grey, and how colored the paper is. Hover, pressed, subtle, and dark-mode shades are worked out for you, then nudged until text stays readable.">
+        <Section id="theme-colors" title="Colors" description="Five seeds, a grey, how colored the paper is, and how the sidebar stands apart. Hover, pressed, subtle, and dark-mode shades are worked out for you, then nudged until text stays readable.">
           {theme ? <div className="theme-seeds">
             <SeedColorField label="Accent" hint="Primary buttons, selection, focus." value={theme.seeds.accent} onChange={accent => setSeeds({ accent })} />
             <SeedColorField label="Supporting" hint="Information and current navigation." value={theme.seeds.support} onChange={support => setSeeds({ support })} />
@@ -220,6 +223,9 @@ export default function Themes({ appearance, onAppearance }: { appearance: Appea
               disabled={theme.seeds.neutral === 'pure'}
               hint={theme.seeds.neutral === 'pure' ? 'Pure greys have no tint. Choose Cool, Warm, or Tinted.' : 'From nearly grey to clearly colored paper. Text contrast is kept either way.'}
               onChange={tint => setSeeds({ tint: tint as number })} />
+            <SegmentedControl label="Sidebar" value={theme.seeds.sidebar} onChange={sidebar => setSeeds({ sidebar: sidebar as SidebarStyle })} options={[
+              { value: 'match', label: 'Match' }, { value: 'tinted', label: 'Tinted' }, { value: 'dark', label: 'Dark' }, { value: 'accent', label: 'Accent' },
+            ]} />
           </div> : <p className="theme-note">Duplicate {builtIn!.name} to choose its colors.</p>}
         </Section>
 

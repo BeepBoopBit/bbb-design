@@ -282,9 +282,9 @@ composes the shared password and code inputs.
 See the [foundations guide](docs/FOUNDATIONS.md) for shared behavior and
 accessibility conventions.
 
-The **theme studio** (`/themes`) builds a theme from five seed colors, a grey,
-corner roundness, and fonts, with every token editable by hand. It checks 38
-contrast pairings in both modes, saves any number of themes in the browser,
+The **theme studio** (`/themes`) builds a theme from five seed colors, a grey and
+its tint, a sidebar style, corner roundness, and fonts, with every token editable
+by hand. It checks 54 contrast pairings across both modes, saves any number of themes in the browser,
 applies one across the whole site, and exports JSON presets or scoped CSS.
 Presets go directly into ThemeProvider without component changes.
 
