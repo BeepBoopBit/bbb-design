@@ -1,17 +1,17 @@
+import { findExample, sectionSearch } from './gallery'
 import { expect, test, type Page } from '@playwright/test'
 
 async function example(page: Page, name: string) {
-  await page.getByRole('searchbox', { name: 'Search gallery' }).fill(name)
-  const card = page.getByRole('article', { name, exact: true })
+  const card = await findExample(page, name)
   await card.scrollIntoViewIfNeeded()
-  await page.getByRole('searchbox', { name: 'Search gallery' }).blur()
+  await sectionSearch(page).blur()
   await page.evaluate(() => document.fonts.ready)
   return card.locator('.gallery-card__preview')
 }
 test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-09-22T12:00:00Z'))
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/gallery')
+  await page.goto('/components')
 })
 
 for (const [mode, width] of [['light', 1440], ['dark', 390]] as const) {
@@ -64,8 +64,8 @@ for (const mode of ['light', 'dark'] as const) {
     await page.reload()
     const preview = await example(page, 'Field styles')
     await preview.getByRole('radiogroup', { name: 'Field style' }).getByText(variant, { exact: false }).click()
-    await page.getByRole('searchbox', { name: 'Search gallery' }).focus()
-    await page.getByRole('searchbox', { name: 'Search gallery' }).blur()
+    await sectionSearch(page).focus()
+    await sectionSearch(page).blur()
     await page.mouse.move(0, 0)
     await expect(preview).toHaveScreenshot(`field-styles-${variant}-${mode}.png`)
     await page.setViewportSize({ width: 390, height: 1000 })

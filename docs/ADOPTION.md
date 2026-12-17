@@ -3,7 +3,7 @@
 Add BBB to your React app, wrap it in ThemeProvider, and use your first component.
 You own the copied TypeScript and CSS files and can edit them in your project.
 
-The [Gallery](https://ui.beepboopbit.com/gallery),
+The [component library](https://ui.beepboopbit.com/components),
 [source registry](https://ui.beepboopbit.com/r/manifest.json), and
 [npm installer](https://www.npmjs.com/package/@beepboopbit/ui) are live.
 Run the installer with `npx` inside your app, or [copy a downloaded bundle](#copy-a-downloaded-bundle).
@@ -15,7 +15,7 @@ React Aria, Lucide, and date utilities automatically.
 
 ## How the deployed site fits in
 
-- **Browse:** use [Gallery](https://ui.beepboopbit.com/gallery) to try a component.
+- **Browse:** use the [component library](https://ui.beepboopbit.com/components) to try a component.
   Open **View code** for its actual files, dependencies, and source bundle download.
 - **Install:** the CLI reads `https://ui.beepboopbit.com/r/` and copies the selected
   release into your app's `src/bbb/` directory. You do not need to build or host a registry.
@@ -243,10 +243,10 @@ a major version bump. Compatible additions use minor versions; fixes use patches
 
 You can also install source from the deployed Gallery without cloning the repository:
 
-1. Open [Button](https://ui.beepboopbit.com/gallery?item=button), choose **View code**,
+1. Open [Button](https://ui.beepboopbit.com/components?item=button), choose **View code**,
    then **Download source bundle**. This downloads JSON containing the actual
    files, supporting source, CSS, dependencies, and notices.
-2. Download [ThemeProvider](https://ui.beepboopbit.com/gallery?item=themes) the same
+2. Download [ThemeProvider](https://ui.beepboopbit.com/foundations?item=themes) the same
    way. Keep bundles on the same `meta.bbb.release` version.
 3. For each entry in the bundle's `files` array, write its `content` to its
    `target` relative to your app's root, removing the leading `~/`. For example,

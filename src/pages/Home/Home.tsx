@@ -14,7 +14,7 @@ import { SegmentedControl } from '../../components/SegmentedControl/SegmentedCon
 import { CodeBlock } from '../../components/CodeBlock/CodeBlock'
 import { Link } from '../../components/Link/Link'
 import { SiteFooter } from '../Site/SiteFooter'
-import { examplePath, sitePath } from '../Gallery/useGalleryLocation'
+import { examplePath, sectionPath, sitePath } from '../Gallery/useGalleryLocation'
 import './Home.css'
 
 const members = [
@@ -139,7 +139,7 @@ export function Home() {
       <p>Editable React components, design foundations, and patterns.<br className="home-desktop-break" /> Copy the source into your app and make it your own.</p>
       <div className="home-hero__actions">
         <a className="bbb-button bbb-button--primary site-button-link" href={sitePath('getting-started')}>Get started <Icon name="arrow-right" /></a>
-        <a className="bbb-button bbb-button--secondary site-button-link" href={`${sitePath('gallery')}?category=components`}>Explore components</a>
+        <a className="bbb-button bbb-button--secondary site-button-link" href={sectionPath('components')}>Explore components</a>
       </div>
       <div className="home-hero__details"><span>React + TypeScript</span><span>Plain CSS</span><span>Yours to customize</span></div>
     </section>
@@ -148,7 +148,7 @@ export function Home() {
       <div className="home-showcase__column"><ProjectExample /><ActionsExample /></div>
       <div className="home-showcase__column"><ProfileExample /></div>
       <div className="home-showcase__column"><PreferencesExample />
-        <div className="home-showcase-note"><span className="site-eyebrow">Made of the same pieces</span><p>Try a switch.<br />Add a task.<br />Make a small change.</p><Link href={`${sitePath('gallery')}?category=patterns`}>Explore all patterns <Icon name="arrow-right" /></Link></div>
+        <div className="home-showcase-note"><span className="site-eyebrow">Made of the same pieces</span><p>Try a switch.<br />Add a task.<br />Make a small change.</p><Link href={sectionPath('patterns')}>Explore all patterns <Icon name="arrow-right" /></Link></div>
       </div>
     </section>
     <p className="home-showcase-caption"><Icon name="mouse-pointer" /> Real components. Local examples. Go ahead and try them.</p>

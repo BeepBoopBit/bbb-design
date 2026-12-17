@@ -18,7 +18,7 @@ export function GallerySection({ id, title, description, icon, items }: GalleryS
     <section className="gallery-section" aria-labelledby={`${id}-title`}>
       <div className="gallery-section__heading">
         <div>
-          <h2 id={`${id}-title`}>
+          <h2 id={`${id}-title`} tabIndex={-1}>
             <Icon name={icon} />
             {title}
             <span>{String(items.length).padStart(2, '0')}</span>

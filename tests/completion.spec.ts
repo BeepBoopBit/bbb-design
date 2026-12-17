@@ -1,15 +1,13 @@
+import { findExample, sectionSearch } from './gallery'
 import { expect, test, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
-async function example(page: Page, name: string) {
-  await page.getByRole('searchbox', { name: 'Search gallery' }).fill(name)
-  return page.getByRole('article', { name, exact: true })
-}
+const example = (page: Page, name: string) => findExample(page, name)
 async function choose(page: Page, label: string, option: string) {
   await page.getByRole('button', { name: new RegExp(label) }).click()
   await page.getByRole('option', { name: option, exact: true }).click()
 }
-test.beforeEach(async ({ page }) => { await page.goto('/gallery') })
+test.beforeEach(async ({ page }) => { await page.goto('/components') })
 
 test('toast actions support keyboard Undo and fit enlarged narrow layouts', async ({ page }) => {
   const card = await example(page, 'Toast')

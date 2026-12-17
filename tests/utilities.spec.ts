@@ -1,3 +1,4 @@
+import { sectionSearch } from './gallery'
 import { expect, test, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { galleryCounts } from './galleryCounts'
@@ -64,28 +65,29 @@ for (const mode of ['light', 'dark'] as const) test(`theme switcher example uses
   await expect(page.locator('#root > [data-bbb-theme]')).toHaveAttribute('data-bbb-mode', mode)
 })
 
-test('Gallery restores URLs and history, isolates examples, loads source, and resets local state', async ({ page }) => {
+test('sections restore URLs and history, isolate examples, load source, and reset local state', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' })
-  await page.goto('/gallery')
-  const navigation = page.getByRole('navigation', { name: 'Main navigation', exact: true })
-  await navigation.getByRole('link', { name: `Components ${galleryCounts.components}` }).click()
-  await expect(page).toHaveURL(/category=components/)
+  await page.goto('/foundations')
+  const top = page.locator('.site-header').getByRole('navigation', { name: 'Site navigation', exact: true })
+  await top.getByRole('link', { name: 'Components', exact: true }).click()
+  await expect(page).toHaveURL(/\/components$/)
   await page.reload()
   await expect(page.getByRole('article')).toHaveCount(galleryCounts.components)
-  await navigation.getByRole('link', { name: `Patterns ${galleryCounts.patterns}` }).click()
-  await expect(page).toHaveURL(/category=patterns/)
+  await top.getByRole('link', { name: 'Patterns', exact: true }).click()
+  await expect(page).toHaveURL(/\/patterns$/)
   await expect(page.getByRole('article')).toHaveCount(galleryCounts.patterns)
   await expect(page.getByRole('main')).toBeFocused()
   await page.goBack()
-  await expect(page).toHaveURL(/category=components/)
+  await expect(page).toHaveURL(/\/components$/)
   await expect(page.getByRole('article')).toHaveCount(galleryCounts.components)
   await expect(page.getByRole('main')).toBeFocused()
-  await page.getByRole('searchbox', { name: 'Search gallery' }).fill('theme switcher')
+  await sectionSearch(page).fill('theme switcher')
   await expect(page.getByRole('article')).toHaveCount(1)
   await page.reload()
-  await expect(page.getByRole('searchbox', { name: 'Search gallery' })).toHaveValue('theme switcher')
+  await expect(sectionSearch(page)).toHaveValue('theme switcher')
   await page.getByRole('link', { name: 'Open example', exact: true }).click()
-  await expect(page).toHaveURL(/item=theme-switcher/)
+  await expect(page).toHaveURL(/\/components\?item=theme-switcher$/)
+  await expect(page.getByRole('navigation', { name: 'Section navigation', exact: true }).getByRole('link', { name: 'Theme switcher', exact: true })).toHaveAttribute('aria-current', 'page')
   const card = page.getByRole('article')
   await card.getByRole('button', { name: 'Color mode: Light', exact: true }).click()
   await expect(card.getByRole('button', { name: 'Color mode: Dark', exact: true })).toBeFocused()
@@ -94,8 +96,8 @@ test('Gallery restores URLs and history, isolates examples, loads source, and re
   await expect(card.getByRole('button', { name: 'Reset example' })).toBeFocused()
   await card.getByRole('button', { name: 'View code' }).click()
   await expect(card.getByRole('region', { name: 'Example source' })).toContainText('ThemeSwitcher')
-  await page.getByRole('button', { name: 'Back to full Gallery' }).click()
-  await expect(page.getByRole('article')).toHaveCount(galleryCounts.all)
+  await page.getByRole('button', { name: 'Back to Components' }).click()
+  await expect(page.getByRole('article')).toHaveCount(galleryCounts.components)
 })
 
 test('copy feedback handles clipboard success and failure without losing the action', async ({ page }) => {
@@ -294,12 +296,12 @@ test('command menus search action hints and navigate through native links', asyn
   await page.keyboard.press('Enter')
   await expect(card.getByRole('status')).toContainText('new document was created')
   await card.getByRole('button', { name: 'Find a command' }).click()
-  const link = dialog.getByRole('menuitem', { name: /Open Gallery/ })
-  await expect(link).toHaveAttribute('href', '/gallery')
+  const link = dialog.getByRole('menuitem', { name: /Open components/ })
+  await expect(link).toHaveAttribute('href', '/components')
   await link.click()
   // The native link replaces the document; its URL changes before scripts load.
-  await page.waitForURL(/\/gallery$/, { waitUntil: 'load' })
-  await expect(page.getByRole('article')).toHaveCount(galleryCounts.all)
+  await page.waitForURL(/\/components$/, { waitUntil: 'load' })
+  await expect(page.getByRole('article')).toHaveCount(galleryCounts.components)
 })
 
 

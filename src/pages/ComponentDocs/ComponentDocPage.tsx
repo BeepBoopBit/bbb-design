@@ -7,7 +7,8 @@ import { Link } from '../../components/Link/Link'
 import { galleryItems } from '../Gallery/galleryItems'
 import { usageExamples } from '../Gallery/usageExamples'
 import { SourceBundleDetails } from '../Gallery/components/SourceBundleDetails'
-import { sitePath } from '../Gallery/useGalleryLocation'
+import { sectionPath, sitePath } from '../Gallery/useGalleryLocation'
+import { DocsBreadcrumb } from './DocsBreadcrumb'
 import { SiteFooter } from '../Site/SiteFooter'
 import type { ComponentPage } from './componentRoutes'
 import './ComponentDocs.css'
@@ -29,7 +30,7 @@ export function ComponentDocPage({ id, info, children }: { id: ComponentPage; in
   return <>
     <div className="component-docs">
       <article className="component-docs__article" aria-labelledby="component-title">
-        <div className="component-docs__breadcrumb"><a href={`${sitePath('gallery')}?category=components`}>Components</a><Icon name="chevron-right" /><span>{item.name}</span></div>
+        <DocsBreadcrumb id={item.id} name={item.name} />
         <header className="component-docs__header"><h1 id="component-title">{item.name}</h1><p>{item.description}</p></header>
         <section id="preview" className="component-docs__section" aria-label={`${item.name} preview`} tabIndex={-1}>
           <Tabs className="component-docs__tabs" label={`${item.name} example`} items={[
@@ -51,7 +52,7 @@ export function ComponentDocPage({ id, info, children }: { id: ComponentPage; in
         <section className="component-docs__section" aria-labelledby="api"><h2 id="api" tabIndex={-1}>API reference</h2>
           <div className="component-docs__table" role="region" aria-label={`${item.name} properties`} tabIndex={0}><table><thead><tr><th scope="col">Prop</th><th scope="col">Type</th><th scope="col">Default / notes</th></tr></thead><tbody>{info.api.map(([prop, type, note]) => <tr key={prop}><th scope="row">{prop}</th><td>{type}</td><td>{note}</td></tr>)}</tbody></table></div>
         </section>
-        <div className="component-docs__next"><span>Make it your own.</span><Link href={`${sitePath('gallery')}?category=components`}>Explore all components <Icon name="arrow-right" /></Link></div>
+        <div className="component-docs__next"><span>Make it your own.</span><Link href={sectionPath('components')}>Explore all components <Icon name="arrow-right" /></Link></div>
       </article>
       <nav className="component-docs__contents" aria-label="On this page"><span>On this page</span>{sections.map(section => <a key={section} href={`#${section}`}>{section === 'api' ? 'API reference' : section === 'states' ? 'Variants and states' : section[0].toUpperCase() + section.slice(1)}</a>)}</nav>
     </div>

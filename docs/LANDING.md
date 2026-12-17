@@ -9,7 +9,7 @@ Publication follows the normal release process.
 
 ## Browse and copy
 
-Open `/gallery?item=ID` in the running Gallery. Each example offers live behavior,
+Open `/patterns?item=ID` in the running docs site. Each example offers live behavior,
 design notes, source inspection, and a complete registry bundle. Select an example
 for the relationship it explains, then adapt it to the actual content and identity.
 

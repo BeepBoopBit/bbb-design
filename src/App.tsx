@@ -5,6 +5,8 @@ import { GalleryAppearance } from './pages/Gallery/components/GalleryAppearance'
 import type { Appearance } from './pages/Gallery/components/GalleryAppearance'
 import { GalleryShell } from './pages/Gallery/components/GalleryShell'
 import { useGalleryLocation } from './pages/Gallery/useGalleryLocation'
+import { galleryItems } from './pages/Gallery/galleryItems'
+import { sections } from './pages/Gallery/sections'
 import { LoadingIndicator } from './components/LoadingIndicator/LoadingIndicator'
 import { Home } from './pages/Home/Home'
 import { componentPages, isComponentPage, isCompositionPage } from './pages/ComponentDocs/componentRoutes'
@@ -38,7 +40,8 @@ function App() {
   const { page, category, item, navigate } = location
   useEffect(() => {
     const title = page === 'home' ? 'Thoughtful interfaces, built with BBB' : page === 'getting-started' ? 'Get started'
-      : isComponentPage(page) ? componentPages[page] : category === 'all' ? 'Gallery' : category[0].toUpperCase() + category.slice(1)
+      : isComponentPage(page) ? componentPages[page]
+      : item ? galleryItems.find(entry => entry.id === item)?.name ?? sections[category].label : sections[category].label
     document.title = `${title} · BBB design system`
     document.querySelector('meta[name="description"]')?.setAttribute('content', page === 'home'
       ? 'Editable React components, design foundations, and patterns. Copy the source into your app, customize it, and make it your own.'
@@ -46,7 +49,7 @@ function App() {
       ? 'Copy BBB components into your React app. Set up the CLI, add components, and make the source your own.'
       : isComponentPage(page) ? `Use the BBB ${componentPages[page]} component: interactive examples, installation, variants, accessibility, and API reference.`
       : 'Shared design foundations and reusable components for BBB products.')
-  }, [page, category])
+  }, [page, category, item])
   function changeAppearance(next: Appearance) {
     setAppearance(next)
     try {
@@ -70,8 +73,10 @@ function App() {
         page={page}
         onPageNavigate={page => navigate({ page })}
         category={category}
+        item={page === 'gallery' ? item : undefined}
         isolated={Boolean(item) && page === 'gallery'}
-        onCategoryChange={(category, clearSearch) => navigate({ page: 'gallery', category, item: undefined, ...(clearSearch ? { query: '' } : {}) })}
+        onSection={category => navigate({ page: 'gallery', category, item: undefined, query: '' })}
+        onItem={id => navigate({ page: 'gallery', category: galleryItems.find(entry => entry.id === id)?.category ?? category, item: id, query: '' })}
         appearance={
           <GalleryAppearance
             value={appearance}

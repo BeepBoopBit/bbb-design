@@ -1,18 +1,22 @@
+import { sectionSearch } from './gallery'
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { galleryCounts } from './galleryCounts'
 
-test('Gallery destinations, legacy links, help downloads, and header focus work', async ({ page }) => {
+test('section destinations, legacy links, help downloads, and header focus work', async ({ page }) => {
+  // An old link to a category that no longer exists lands on the components overview.
   await page.goto('/gallery?category=products&product=notes-product&item=notes-product')
-  const navigation = page.getByRole('navigation', { name: 'Main navigation', exact: true })
-  await expect(page.getByRole('article')).toHaveCount(galleryCounts.all)
-  await expect(navigation.getByRole('link', { name: 'Gallery', exact: true })).toHaveAttribute('aria-current', 'page')
-  await navigation.getByRole('link', { name: `Patterns ${galleryCounts.patterns}` }).click()
+  await expect(page).toHaveURL(/\/components$/)
+  const navigation = page.getByRole('navigation', { name: 'Section navigation', exact: true })
+  const top = page.locator('.site-header').getByRole('navigation', { name: 'Site navigation', exact: true })
+  await expect(page.getByRole('article')).toHaveCount(galleryCounts.components)
+  await expect(navigation.getByRole('link', { name: 'Overview', exact: true })).toHaveAttribute('aria-current', 'page')
+  await top.getByRole('link', { name: 'Patterns', exact: true }).click()
   await expect(page.getByRole('article')).toHaveCount(galleryCounts.patterns)
-  await expect(page).toHaveURL(/\/gallery\?category=patterns$/)
+  await expect(page).toHaveURL(/\/patterns$/)
   await expect(page.getByRole('main')).toBeFocused()
   await page.goBack()
-  await expect(page.getByRole('article')).toHaveCount(galleryCounts.all)
+  await expect(page.getByRole('article')).toHaveCount(galleryCounts.components)
   const help = page.locator('.gallery-sidebar').getByRole('button', { name: 'Help & resources' })
   await help.click()
   const download = page.waitForEvent('download')
@@ -23,8 +27,8 @@ test('Gallery destinations, legacy links, help downloads, and header focus work'
 })
 
 test('workspace account switches context, edits settings, and restores a demo session', async ({ page }) => {
-  await page.goto('/gallery')
-  await page.getByRole('searchbox', { name: 'Search gallery' }).fill('Workspace shell')
+  await page.goto('/patterns')
+  await sectionSearch(page).fill('Workspace shell')
   const shell = page.getByRole('group', { name: 'Workspace shell example', exact: true })
   const account = shell.getByRole('button', { name: 'Studio, account and workspaces', exact: true })
   await account.focus()
@@ -49,10 +53,10 @@ test('workspace account switches context, edits settings, and restores a demo se
 })
 
 for (const mode of ['light', 'dark']) test(`shell reflows at narrow widths with enlarged text in ${mode}`, async ({ page }) => {
-  await page.goto('/gallery')
+  await page.goto('/patterns')
   await page.evaluate(mode => localStorage.setItem('bbb-gallery-appearance', JSON.stringify({ brand: 'bbb', mode, density: 'comfortable' })), mode)
   await page.reload()
-  await page.getByRole('searchbox', { name: 'Search gallery' }).fill('Workspace shell')
+  await sectionSearch(page).fill('Workspace shell')
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 1000 })
@@ -78,9 +82,9 @@ for (const mode of ['light', 'dark']) test(`shell reflows at narrow widths with 
 })
 
 test('branded shell is the default and document layout preserves each workspace state', async ({ page }) => {
-  await page.goto('/gallery')
+  await page.goto('/patterns')
   await expect(page.locator('.gallery-sidebar .site-logo .bbb-brand-logo')).toBeVisible()
-  await page.getByRole('searchbox', { name: 'Search gallery' }).fill('Workspace shell')
+  await sectionSearch(page).fill('Workspace shell')
   const shell = page.getByRole('group', { name: 'Workspace shell example', exact: true })
   await expect(shell.locator('.workspace-shell__desktop-toggle .bbb-brand-logo')).toBeVisible()
   await shell.getByRole('navigation', { name: 'Studio desktop navigation' }).getByRole('link', { name: 'Projects 3' }).click()

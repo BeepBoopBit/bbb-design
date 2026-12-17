@@ -7,16 +7,14 @@ import { Sheet } from '../../../components/Sheet/Sheet'
 import { SidebarToggle } from '../../../components/SidebarNavigation/SidebarToggle'
 import { useSidebarToggle } from '../../../components/SidebarNavigation/useSidebarToggle'
 import type { GalleryCategory } from '../galleryItems'
-import { GalleryNavigation } from './GalleryNavigation'
 import { BrandLogo } from '../../../components/BrandLogo/BrandLogo'
 import { bbbBrand } from '../../../foundations/brands'
 import type { SitePage } from '../useGalleryLocation'
 import { sitePath } from '../useGalleryLocation'
 import { SiteNavigation, followSiteLink } from '../../Site/SiteNavigation'
 import { SiteSearch } from '../../Site/SiteSearch'
-import { ComponentNavigation } from '../../Site/ComponentNavigation'
+import { SectionNavigation } from '../../Site/SectionNavigation'
 import { repositoryUrl } from '../../Site/SiteFooter'
-import { isComponentPage } from '../../ComponentDocs/componentRoutes'
 
 type GalleryShellProps = {
   page: SitePage
@@ -25,10 +23,13 @@ type GalleryShellProps = {
   appearance?: ReactNode
   children: ReactNode
   category: GalleryCategory
-  onCategoryChange: (category: GalleryCategory, clearSearch?: boolean) => void
+  /** The example open on its own, if any. */
+  item?: string
+  onSection: (section: GalleryCategory) => void
+  onItem: (id: string) => void
 }
 
-export function GalleryShell({ isolated, children, appearance, category, onCategoryChange, page, onPageNavigate }: GalleryShellProps) {
+export function GalleryShell({ isolated, children, appearance, category, item, onSection, onItem, page, onPageNavigate }: GalleryShellProps) {
   const shellRef = useRef<HTMLDivElement>(null)
   const headerRef = useRef<HTMLElement>(null)
   const sidebarId = useId()
@@ -37,7 +38,9 @@ export function GalleryShell({ isolated, children, appearance, category, onCateg
   const mainRef = useRef<HTMLElement>(null)
   const menuRef = useRef<HTMLButtonElement>(null)
   const menuContentRef = useRef<HTMLDivElement>(null)
-  const pendingFocus = useRef<'content' | 'menu' | null>(null)
+  // After navigating, focus moves to the content, back to the menu button, or to a group's heading.
+  const pendingFocus = useRef<'content' | 'menu' | { group: string } | null>(null)
+  const [focusRequest, setFocusRequest] = useState(0)
   // Slide the sidebar in only when arriving from the sidebar-less home page, not on a direct load.
   const previousPage = useRef(page)
   const sidebarEntering = previousPage.current === 'home' && page !== 'home'
@@ -64,38 +67,34 @@ export function GalleryShell({ isolated, children, appearance, category, onCateg
         return
       }
       frame = requestAnimationFrame(() => {
-        const target =
-          pendingFocus.current === 'menu' && menuRef.current?.getClientRects().length
-            ? menuRef.current
-            : mainRef.current
-        target?.focus()
+        const pending = pendingFocus.current
+        const heading = typeof pending === 'object' && pending ? document.getElementById(`${pending.group}-title`) : null
+        const target = heading
+          ?? (pending === 'menu' && menuRef.current?.getClientRects().length ? menuRef.current : mainRef.current)
+        // Navigation already set the scroll position; focusing must not move it under the sticky header.
+        target?.focus({ preventScroll: true })
+        heading?.scrollIntoView({ block: 'start' })
         pendingFocus.current = null
       })
     }
     frame = requestAnimationFrame(restoreFocus)
     return () => cancelAnimationFrame(frame)
-  }, [menuOpen, category, page])
+  }, [menuOpen, category, page, item, focusRequest])
 
-  function navigatePage(next: SitePage) {
-    pendingFocus.current = 'content'
-    if (next === 'gallery') onCategoryChange('all')
-    else onPageNavigate(next)
+  /** Run a navigation, close the menu, and move focus once the new content renders. */
+  function go(navigate: () => void, focus: 'content' | { group: string } = 'content') {
+    pendingFocus.current = focus
+    navigate()
     setMenuOpen(false)
-    if (next === page && !menuOpen) {
-      mainRef.current?.focus()
-      pendingFocus.current = null
-    }
+    setFocusRequest(request => request + 1)
   }
-
-  function navigate(next: GalleryCategory, clearSearch = false) {
-    pendingFocus.current = 'content'
-    onCategoryChange(next, clearSearch)
-    setMenuOpen(false)
-    if (next === category && !menuOpen) {
-      mainRef.current?.focus()
-      pendingFocus.current = null
-    }
-  }
+  const navigatePage = (next: SitePage) => go(() => onPageNavigate(next))
+  const navigateSection = (section: GalleryCategory) => go(() => onSection(section))
+  const navigation = (label: string, compact?: boolean) => <SectionNavigation
+    page={page} category={category} item={item} label={label} compact={compact}
+    onPageNavigate={navigatePage} onSection={navigateSection} onItem={id => go(() => onItem(id))}
+    onGroup={(section, group) => go(() => onSection(section), { group })} />
+  const siteNavigation = <SiteNavigation page={page} category={category} item={item} onPageNavigate={navigatePage} onSection={navigateSection} />
 
   return (
     <div ref={shellRef} className="gallery-shell site-shell" data-page={page} data-sidebar-collapsed={collapsed || undefined}
@@ -124,21 +123,16 @@ export function GalleryShell({ isolated, children, appearance, category, onCateg
             }
           >
             <div ref={menuContentRef} className="gallery-navigation-sheet">
-              <a className="site-mobile-home" href={sitePath('home')} onClick={event => followSiteLink(event, () => navigatePage('home'))}>Home</a>
-              {isComponentPage(page) ? <ComponentNavigation currentId={page} /> : <GalleryNavigation
-                page={page} onPageNavigate={navigatePage}
-                label="Gallery mobile navigation"
-                category={category}
-                onNavigate={navigate}
-              />}
+              {siteNavigation}
+              {navigation('Section mobile navigation')}
               <HelpResources getStartedHref={sitePath('getting-started')} />
             </div>
           </Sheet>
         </div>
         <a className="site-logo site-logo--mobile" href={sitePath('home')} aria-label="BBB home"
           onClick={event => followSiteLink(event, () => navigatePage('home'))}><BrandLogo brand={bbbBrand} decorative /></a>
-        {/* Home has no sidebar, so it carries the site links; elsewhere the sidebar is the navigation. */}
-        {page === 'home' && <div className="site-header__navigation"><SiteNavigation page={page} category={category} onPageNavigate={navigatePage} onCategoryChange={category => navigate(category, true)} /></div>}
+        {/* The top bar lists the sections; the sidebar lists the current section's contents. */}
+        <div className="site-header__navigation">{siteNavigation}</div>
         <div className="site-header__tools">
           <SiteSearch />
           <a href={repositoryUrl} className="site-github" aria-label="BBB on GitHub">GitHub</a>
@@ -155,7 +149,7 @@ export function GalleryShell({ isolated, children, appearance, category, onCateg
             tabIndex={collapsed ? -1 : undefined} aria-hidden={collapsed || undefined}
             onClick={event => followSiteLink(event, () => navigatePage('home'))}><BrandLogo brand={bbbBrand} decorative /></a>
           <SidebarToggle collapsed={collapsed} controls={sidebarId} onToggle={toggle} buttonRef={buttonRef} /></div>
-        {isComponentPage(page) && !collapsed ? <ComponentNavigation currentId={page} /> : <GalleryNavigation page={page} onPageNavigate={navigatePage} label="Main navigation" category={category} onNavigate={navigate} compact={collapsed} />}
+        {navigation('Section navigation', collapsed)}
         <div className="gallery-sidebar__help"><HelpResources compact={collapsed} getStartedHref={sitePath('getting-started')} /></div>
       </aside>
       <div className="gallery-workspace">

@@ -122,12 +122,13 @@ import {
   ToastPreview,
 } from './previews/FeedbackPreviews'
 
-export type GalleryCategory = 'all' | 'foundations' | 'components' | 'patterns'
+/** A gallery item's top-level section; its group within the section lives in sections.ts. */
+export type GalleryCategory = 'foundations' | 'components' | 'patterns'
 
 export type GalleryItem = {
   id: string
   name: string
-  category: Exclude<GalleryCategory, 'all'>
+  category: GalleryCategory
   description: string
   detail: string
   keywords: string[]

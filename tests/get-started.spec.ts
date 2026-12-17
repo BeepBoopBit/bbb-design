@@ -1,3 +1,4 @@
+import { sectionSearch } from './gallery'
 import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
@@ -26,7 +27,8 @@ test('the guide renders canonical Markdown with copyable examples and a matching
     .toBe('npx @beepboopbit/ui@latest init --dry-run\nnpx @beepboopbit/ui@latest init')
   await expect(guide.getByRole('region', { name: 'React example' }).filter({ hasText: 'export default function App()' })).toContainText('ThemeProvider')
   const ids = await guide.locator('h2').evaluateAll(headings => headings.map(heading => `#${heading.id}`))
-  expect(await page.getByRole('navigation', { name: 'On this page' }).getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(ids)
+  // On wide screens the sidebar lists the guide's chapters.
+  expect(await page.getByRole('navigation', { name: 'Section navigation' }).getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(ids)
   const [download] = await Promise.all([
     page.waitForEvent('download'),
     page.getByRole('link', { name: 'Download guide', exact: true }).click(),
@@ -47,13 +49,13 @@ test('the guide renders canonical Markdown with copyable examples and a matching
   }
 })
 
-test('sidebar route changes preserve the shell, appearance, and browser history', async ({ page }) => {
-  await page.goto('/gallery?category=components&q=button')
+test('section route changes preserve the shell, appearance, and browser history', async ({ page }) => {
+  await page.goto('/components?q=button')
   await page.locator('.gallery-appearance-controls').getByRole('button', { name: /Color mode/ }).click()
   const mode = await page.locator('#root > [data-bbb-theme]').getAttribute('data-bbb-mode')
-  const navigation = page.getByRole('navigation', { name: 'Main navigation', exact: true })
+  const top = page.locator('.site-header').getByRole('navigation', { name: 'Site navigation', exact: true })
   await page.getByRole('button', { name: 'Collapse sidebar', exact: true }).click()
-  const guideLink = navigation.getByRole('link', { name: 'Get started', exact: true })
+  const guideLink = top.getByRole('link', { name: 'Get started', exact: true })
   await guideLink.focus()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\/getting-started$/)
@@ -63,13 +65,13 @@ test('sidebar route changes preserve the shell, appearance, and browser history'
   await expect(page.locator('.gallery-shell')).toHaveAttribute('data-sidebar-collapsed', 'true')
   await expect(page.locator('#root > [data-bbb-theme]')).toHaveAttribute('data-bbb-mode', mode!)
   await page.goBack()
-  await expect(page.getByRole('searchbox', { name: 'Search gallery' })).toHaveValue('button')
-  await expect(page).toHaveURL(/category=components&q=button/)
+  await expect(sectionSearch(page)).toHaveValue('button')
+  await expect(page).toHaveURL(/\/components\?q=button$/)
   await page.goForward()
   await expect(page.getByRole('article', { name: 'Get started guide' })).toBeVisible()
-  await navigation.getByRole('link', { name: /Components/ }).click()
-  await expect(page).toHaveURL(/\/gallery\?category=components/)
-  await expect(page.getByRole('searchbox', { name: 'Search gallery' })).toBeVisible()
+  await top.getByRole('link', { name: 'Components', exact: true }).click()
+  await expect(page).toHaveURL(/\/components$/)
+  await expect(sectionSearch(page)).toBeVisible()
   await expect(page.getByRole('main')).toBeFocused()
 })
 
@@ -80,7 +82,7 @@ test('section bookmarks survive reloads and remain below the sticky header', asy
   await expect(target).toBeInViewport()
   await page.reload()
   await expect(target).toBeInViewport()
-  const contents = page.getByRole('navigation', { name: 'On this page' })
+  const contents = page.getByRole('navigation', { name: 'Section navigation' })
   await contents.getByRole('link', { name: 'Create an app', exact: true }).click()
   await expect(page).toHaveURL(/#create-an-app$/)
   const heading = page.getByRole('heading', { name: 'Create an app', exact: true })
@@ -121,8 +123,9 @@ for (const mode of ['light', 'dark']) test(`the guide reflows at 200% text in ${
     await page.setViewportSize({ width, height: 1000 })
     await page.evaluate(width => { document.documentElement.style.fontSize = width === 1440 ? '' : '200%' }, width)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-    const contents = page.getByRole('navigation', { name: 'On this page' })
-    if (await contents.locator('details').getAttribute('open') === null) await contents.locator('summary').click()
+    // Wide screens list chapters in the sidebar; narrow ones in the page's own disclosure.
+    const contents = page.getByRole('navigation', { name: width === 1440 ? 'Section navigation' : 'On this page' })
+    if (width !== 1440 && await contents.locator('details').getAttribute('open') === null) await contents.locator('summary').click()
     await contents.getByRole('link', { name: 'Initialize BBB', exact: true }).focus()
     await page.keyboard.press('Enter')
     const heading = page.getByRole('heading', { name: 'Initialize BBB', exact: true })

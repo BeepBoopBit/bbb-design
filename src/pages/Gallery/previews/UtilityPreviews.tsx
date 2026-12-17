@@ -167,7 +167,7 @@ export function MediaPreviewExample() {
 export function CommandMenuPreview() {
   const [message, setMessage] = useState('Choose a destination or an action.')
   return <div className="utility-preview"><CommandPalette title="Workspace commands" trigger={<Button variant="secondary">Find a command</Button>}
-    items={[{ id: 'gallery', label: 'Open Gallery', group: 'Navigate', href: '/gallery', description: 'Browse the complete library.' }, { id: 'new', label: 'New document', group: 'Actions', shortcut: ['⌘', 'N'] }, { id: 'export', label: 'Export collection', group: 'Actions', disabled: true }]}
+    items={[{ id: 'components', label: 'Open components', group: 'Navigate', href: '/components', description: 'Browse every component.' }, { id: 'new', label: 'New document', group: 'Actions', shortcut: ['⌘', 'N'] }, { id: 'export', label: 'Export collection', group: 'Actions', disabled: true }]}
     onAction={id => setMessage(id === 'new' ? 'A new document was created in this preview.' : 'Opening Gallery.')} />
     <p role="status">{message}</p><Link href="#overlays">Explore the command palette</Link></div>
 }

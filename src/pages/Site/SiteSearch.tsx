@@ -2,11 +2,14 @@ import { Button } from '../../components/Button/Button'
 import { Icon } from '../../components/Icon/Icon'
 import { CommandPalette } from '../../components/CommandPalette/CommandPalette'
 import { galleryItems } from '../Gallery/galleryItems'
-import { examplePath, sitePath } from '../Gallery/useGalleryLocation'
+import { examplePath, sectionPath, sitePath } from '../Gallery/useGalleryLocation'
+import { sectionOrder, sections } from '../Gallery/sections'
 
 const items = [
   { id: 'home', label: 'Home', group: 'Start here', href: sitePath('home'), keywords: ['overview', 'design system'] },
   { id: 'getting-started', label: 'Get started', group: 'Start here', href: sitePath('getting-started'), keywords: ['install', 'setup', 'docs', 'CLI'] },
+  ...sectionOrder.map(id => ({ id: `section-${id}`, label: sections[id].label, group: 'Start here', href: sectionPath(id),
+    description: sections[id].description, keywords: sections[id].groups.map(group => group.label) })),
   ...galleryItems.map(item => ({ id: item.id, label: item.name,
     group: item.category[0].toUpperCase() + item.category.slice(1), description: item.description,
     keywords: item.keywords, href: examplePath(item.id) })),

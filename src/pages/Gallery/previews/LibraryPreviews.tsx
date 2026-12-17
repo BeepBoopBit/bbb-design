@@ -26,11 +26,11 @@ export function NavigationMenuPreview() {
       { id: 'explore', label: 'Explore', groups: [
         { label: 'Build with BBB', links: [
           { id: 'start', label: 'Get started', href: '/getting-started', description: 'Bring BBB into your project.' },
-          { id: 'components', label: 'Components', href: '/gallery?category=components', description: 'Small pieces for everyday interfaces.' },
+          { id: 'components', label: 'Components', href: '/components', description: 'Small pieces for everyday interfaces.' },
         ] },
         { label: 'Learn the system', links: [
-          { id: 'foundations', label: 'Foundations', href: '/gallery?category=foundations', description: 'Color, type, spacing, and more.' },
-          { id: 'patterns', label: 'Patterns', href: '/gallery?category=patterns', description: 'See the pieces working together.' },
+          { id: 'foundations', label: 'Foundations', href: '/foundations', description: 'Color, type, spacing, and more.' },
+          { id: 'patterns', label: 'Patterns', href: '/patterns', description: 'See the pieces working together.' },
         ] },
       ] },
       { id: 'about', label: 'Our approach', href: '/#approach' },
@@ -43,7 +43,7 @@ export function SeparatorPreview() {
   return <div className="library-preview">
     <div><strong>A little breathing room</strong><p className="preview-note">Separate related sections without adding another surface.</p></div>
     <Separator />
-    <div className="library-preview__row"><Link href="/getting-started">Get started</Link><Separator orientation="vertical" decorative /><Link href="/gallery">Explore components</Link></div>
+    <div className="library-preview__row"><Link href="/getting-started">Get started</Link><Separator orientation="vertical" decorative /><Link href="/components">Explore components</Link></div>
   </div>
 }
 

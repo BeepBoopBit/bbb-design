@@ -1,11 +1,12 @@
+import { sectionSearch } from './gallery'
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
 for (const mode of ['light', 'dark']) test(`document pattern supports library navigation, account access, and mobile focus in ${mode}`, async ({ page }) => {
-  await page.goto('/gallery')
+  await page.goto('/patterns')
   await page.evaluate(mode => localStorage.setItem('bbb-gallery-appearance', JSON.stringify({ brand: 'bbb', mode, density: 'comfortable' })), mode)
   await page.reload()
-  await page.getByRole('searchbox', { name: 'Search gallery' }).fill('Workspace shell')
+  await sectionSearch(page).fill('Workspace shell')
   const variants = page.getByRole('radiogroup', { name: 'Workspace layout' })
   await variants.getByRole('radio', { name: 'Branded', exact: true }).focus()
   await page.keyboard.press('ArrowRight')

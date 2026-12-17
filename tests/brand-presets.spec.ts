@@ -1,9 +1,10 @@
+import { sectionSearch } from './gallery'
 import { expect, test, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
 async function workspace(page: Page) {
-  await page.goto('/gallery')
-  await page.getByRole('searchbox', { name: 'Search gallery' }).fill('Brand workspace')
+  await page.goto('/foundations')
+  await sectionSearch(page).fill('Brand workspace')
   return page.getByRole('article', { name: 'Brand workspace', exact: true })
 }
 async function choose(page: Page, label: string, option: string) {
@@ -13,7 +14,7 @@ async function choose(page: Page, label: string, option: string) {
 }
 
 test('brand contracts reject incomplete, misspelled, circular and unsafe values; exports retain references', async ({ page }) => {
-  await page.goto('/gallery')
+  await page.goto('/foundations')
   const result = await page.evaluate(async () => {
     // Vite serves the same public helpers that the library exports.
     const { bbbBrand, softBrand, createBrand } = await import('/src/foundations/brands.ts')
@@ -111,7 +112,7 @@ test('workspace blocks failing contrast, persists a preset, and round-trips JSON
   expect(css).toContain('[data-bbb-mode="light"]')
   expect(css).toContain('[data-bbb-mode="dark"]')
   await page.reload()
-  await page.getByRole('searchbox', { name: 'Search gallery' }).fill('Brand workspace')
+  await sectionSearch(page).fill('Brand workspace')
   await expect(card.getByRole('textbox', { name: 'Brand name', exact: true })).toHaveValue('My studio')
   await choose(page, 'Starter brand', 'Soft')
   await card.getByRole('tab', { name: 'Import', exact: true }).click()

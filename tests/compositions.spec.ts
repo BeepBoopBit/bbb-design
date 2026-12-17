@@ -195,7 +195,7 @@ for (const id of ['button-group', 'toggle', 'toggle-group', 'input-group', 'coll
   test(`${id} documentation has usable examples, source, and no accessibility or narrow layout violations`, async ({ page }) => {
     await page.goto(`/components/${id}`)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-    await expect(page.locator('.component-navigation [aria-current="page"]')).toHaveAttribute('href', `/components/${id}`)
+    await expect(page.getByRole('navigation', { name: 'Section navigation' }).locator('[aria-current="page"]')).toHaveAttribute('href', `/components/${id}`)
     await page.getByRole('tab', { name: 'Code', exact: true }).click()
     await expect(page.getByRole('tabpanel')).toContainText('import')
     await page.getByRole('tab', { name: 'Preview', exact: true }).click()

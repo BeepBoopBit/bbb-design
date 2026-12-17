@@ -1,14 +1,16 @@
 import type { MouseEvent } from 'react'
 import type { SitePage } from '../Gallery/useGalleryLocation'
-import { sitePath } from '../Gallery/useGalleryLocation'
+import { pageSection, sectionPath, sitePath } from '../Gallery/useGalleryLocation'
+import { sectionOrder, sections } from '../Gallery/sections'
 import type { GalleryCategory } from '../Gallery/galleryItems'
-import { isComponentPage } from '../ComponentDocs/componentRoutes'
 
 export type SiteNavigationProps = {
   page: SitePage
   category: GalleryCategory
+  /** An example open on its own, which makes its section the current location rather than the page. */
+  item?: string
   onPageNavigate: (page: SitePage) => void
-  onCategoryChange: (category: GalleryCategory) => void
+  onSection: (section: GalleryCategory) => void
 }
 
 export function followSiteLink(event: MouseEvent<HTMLAnchorElement>, navigate: () => void) {
@@ -17,15 +19,19 @@ export function followSiteLink(event: MouseEvent<HTMLAnchorElement>, navigate: (
   navigate()
 }
 
-export function SiteNavigation({ page, category, onPageNavigate, onCategoryChange }: SiteNavigationProps) {
+/** The top bar: the site's sections. The sidebar lists the current section's contents. */
+export function SiteNavigation({ page, category, item, onPageNavigate, onSection }: SiteNavigationProps) {
+  const current = pageSection(page, category)
   return <nav className="site-navigation" aria-label="Site navigation">
-    <a href={sitePath('getting-started')} aria-current={page === 'getting-started' ? 'page' : undefined}
-      onClick={event => followSiteLink(event, () => onPageNavigate('getting-started'))}>Docs</a>
-    {(['components', 'patterns', 'foundations'] as const).map(id => <a key={id}
-      href={`${sitePath('gallery')}?category=${id}`}
-      aria-current={(page === 'gallery' && category === id) || (isComponentPage(page) && id === 'components') ? 'page' : undefined}
-      onClick={event => followSiteLink(event, () => onCategoryChange(id))}>
-      {id[0].toUpperCase() + id.slice(1)}
+    <a href={sitePath('home')} aria-current={page === 'home' ? 'page' : undefined}
+      onClick={event => followSiteLink(event, () => onPageNavigate('home'))}>Home</a>
+    <a href={sitePath('getting-started')} aria-current={current === 'getting-started' ? 'page' : undefined}
+      onClick={event => followSiteLink(event, () => onPageNavigate('getting-started'))}>Get started</a>
+    {sectionOrder.map(id => <a key={id} href={sectionPath(id)}
+      // A section's overview is the page; inside it, the section is the current location.
+      aria-current={current === id ? (page === 'gallery' && !item ? 'page' : 'location') : undefined}
+      onClick={event => followSiteLink(event, () => onSection(id))}>
+      {sections[id].label}
     </a>)}
   </nav>
 }

@@ -126,7 +126,7 @@ Custom Domain `ui.beepboopbit.com`, with `workers.dev` and preview URLs disabled
 Cloudflare creates the DNS record and HTTPS certificate. Review any conflicting
 record for `ui` before the first deployment.
 
-The build creates HTML entrypoints for `/`, `/gallery`, and `/getting-started`.
+The build creates HTML entrypoints for `/`, `/foundations`, `/components`, `/patterns`, `/getting-started`, and the legacy `/gallery`.
 Missing registry files, assets, and unknown pages return HTTP 404.
 `public/_headers` gives fingerprinted assets and versioned `/r/<version>/` files
 year-long immutable caching; `/r/manifest.json` and HTML revalidate. Every candidate

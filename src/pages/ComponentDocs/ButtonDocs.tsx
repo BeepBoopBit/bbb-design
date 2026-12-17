@@ -5,7 +5,8 @@ import { Tabs } from '../../components/Tabs/Tabs'
 import { CodeBlock } from '../../components/CodeBlock/CodeBlock'
 import { Link } from '../../components/Link/Link'
 import { SourceBundleDetails } from '../Gallery/components/SourceBundleDetails'
-import { sitePath } from '../Gallery/useGalleryLocation'
+import { sectionPath, sitePath } from '../Gallery/useGalleryLocation'
+import { DocsBreadcrumb } from './DocsBreadcrumb'
 import { SiteFooter } from '../Site/SiteFooter'
 import './ComponentDocs.css'
 
@@ -49,7 +50,7 @@ export default function ButtonDocs() {
   return <>
     <div className="component-docs">
       <article className="component-docs__article" aria-labelledby="button-title">
-        <div className="component-docs__breadcrumb"><a href={`${sitePath('gallery')}?category=components`}>Components</a><Icon name="chevron-right" /><span>Button</span></div>
+        <DocsBreadcrumb id="button" name="Button" />
         <header className="component-docs__header"><h1 id="button-title">Button</h1><p>A clear next step. Trigger an action, submit a form, or move a task forward.</p></header>
 
         <section id="preview" className="component-docs__section" aria-label="Button preview" tabIndex={-1}>
@@ -118,7 +119,7 @@ import { Icon } from './bbb/components/Icon/Icon'
           <h2 id="api" tabIndex={-1}>API reference</h2><p>Button uses React Aria’s press behavior and renders a native <code>button</code>. It also accepts supported button and ARIA attributes.</p>
           <div className="component-docs__table" role="region" aria-label="Button properties" tabIndex={0}><table><thead><tr><th scope="col">Prop</th><th scope="col">Type</th><th scope="col">Default</th></tr></thead><tbody>{api.map(([prop, type, fallback]) => <tr key={prop}><th scope="row"><code>{prop}</code></th><td><code>{type}</code></td><td><code>{fallback}</code></td></tr>)}</tbody></table></div>
         </section>
-        <div className="component-docs__next"><span>Keep exploring</span><Link href={`${sitePath('gallery')}?category=components`}>All components <Icon name="arrow-right" /></Link></div>
+        <div className="component-docs__next"><span>Keep exploring</span><Link href={sectionPath('components')}>All components <Icon name="arrow-right" /></Link></div>
       </article>
       <nav className="component-docs__contents" aria-label="On this page"><span>On this page</span>{sections.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
     </div>

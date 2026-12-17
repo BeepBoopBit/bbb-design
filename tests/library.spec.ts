@@ -139,7 +139,7 @@ test('separators expose only meaningful orientation and stay outside Tab order',
 for (const id of ['hover-card', 'navigation-menu', 'separator', 'native-select', 'select', 'dialog', 'table', 'calendar', 'file-upload']) {
   test(`${id} docs include source, adoption code, accessible examples, and narrow reflow`, async ({ page }) => {
     await page.goto(`/components/${id}`)
-    await expect(page.locator('.component-navigation [aria-current="page"]')).toHaveAttribute('href', `/components/${id}`)
+    await expect(page.getByRole('navigation', { name: 'Section navigation' }).locator('[aria-current="page"]')).toHaveAttribute('href', `/components/${id}`)
     await page.getByRole('tab', { name: 'Code', exact: true }).click()
     await expect(page.getByRole('tabpanel')).toContainText('import')
     await page.getByRole('tab', { name: 'Preview', exact: true }).click()
@@ -159,7 +159,7 @@ test('navigation examples keep every destination clickable beyond the preview bo
     const nav = page.getByRole('navigation', { name: 'Example site', exact: true })
     await nav.getByRole('button', { name: 'Explore', exact: true }).click()
     await nav.getByRole('link', { name: /^Patterns/ }).click()
-    await expect(page).toHaveURL(/\/gallery\?category=patterns$/)
+    await expect(page).toHaveURL(/\/patterns$/)
   }
 })
 

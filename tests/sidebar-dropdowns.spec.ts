@@ -1,3 +1,4 @@
+import { sectionSearch } from './gallery'
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
@@ -7,8 +8,8 @@ for (const mode of ['light', 'dark']) {
       localStorage.setItem('bbb-gallery-appearance', JSON.stringify({ brand: 'bbb', mode, density: 'comfortable' }))
     }, mode)
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.goto('/gallery')
-    const search = page.getByRole('searchbox', { name: 'Search gallery' })
+    await page.goto('/patterns')
+    const search = sectionSearch(page)
     await search.fill('Sidebar dropdowns')
     await page.getByRole('radio', { name: 'Pages', exact: true }).focus()
     await page.keyboard.press('ArrowRight')
@@ -57,8 +58,8 @@ for (const width of [320, 390]) {
   test(`sidebar dropdowns fit at ${width}px with enlarged text`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.goto('/gallery')
-    await page.getByRole('searchbox', { name: 'Search gallery' }).fill('Sidebar dropdowns')
+    await page.goto('/patterns')
+    await sectionSearch(page).fill('Sidebar dropdowns')
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
     const pattern = page.getByRole('group', { name: 'Sidebar dropdowns example', exact: true })
     expect(await pattern.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
@@ -77,8 +78,8 @@ for (const mode of ['light', 'dark']) {
       localStorage.setItem('bbb-gallery-appearance', JSON.stringify({ brand: 'bbb', mode, density: 'comfortable' }))
     }, mode)
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.goto('/gallery')
-    await page.getByRole('searchbox', { name: 'Search gallery' }).fill('Sidebar dropdowns')
+    await page.goto('/patterns')
+    await sectionSearch(page).fill('Sidebar dropdowns')
     const pattern = page.getByRole('group', { name: 'Sidebar dropdowns example', exact: true })
     const nav = pattern.getByRole('navigation', { name: 'Studio desktop navigation' })
     await expect(nav.getByRole('button', { name: 'Workspace', exact: true })).toHaveCount(0)

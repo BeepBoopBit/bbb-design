@@ -1,3 +1,4 @@
+import { findExample, sectionSearch } from './gallery'
 import { galleryCounts } from './galleryCounts'
 import { expect, test, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
@@ -8,60 +9,32 @@ async function choose(page: Page, label: string, option: string) {
   await expect(page.getByRole('listbox')).not.toBeVisible()
 }
 
-async function expectIntactCategoryLabels(page: Page) {
-  const labels = await page
-    .getByRole('group', { name: 'Filter gallery', exact: true })
-    .getByRole('button')
-    .evaluateAll(buttons =>
-      buttons.map(button => {
-        const text = [...button.childNodes].find(
-          node => node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
-        )
-        if (!text) return { label: '', intact: false }
-        const range = document.createRange()
-        range.selectNodeContents(text)
-        const rects = [...range.getClientRects()]
-        const bounds = button.getBoundingClientRect()
-        return {
-          label: text.textContent,
-          intact:
-            rects.length === 1 && rects[0].left >= bounds.left && rects[0].right <= bounds.right,
-        }
-      }),
-    )
-  expect(labels.filter(label => !label.intact)).toEqual([])
-}
 
 // User-visible contracts: selection, dismissal, focus, validation, and feedback.
 test.beforeEach(async ({ page }) => {
-  await page.goto('/gallery')
-  await expect(page.getByRole('article')).toHaveCount(galleryCounts.all)
+  await page.goto('/components')
+  await expect(page.getByRole('article')).toHaveCount(galleryCounts.components)
 })
 
-test('catalog search, filters, empty state, and reset focus', async ({ page }) => {
-  const filters = page.getByRole('group', { name: 'Filter gallery', exact: true })
-  await filters.getByRole('button', { name: `Components ${galleryCounts.components}` }).click()
-  await expect(page.getByRole('article')).toHaveCount(galleryCounts.components)
-  await filters.getByRole('button', { name: `Patterns ${galleryCounts.patterns}` }).click()
+test('section pages search their own groups, recover from empty results, and keep focus', async ({ page }) => {
+  const top = page.locator('.site-header').getByRole('navigation', { name: 'Site navigation', exact: true })
+  await top.getByRole('link', { name: 'Patterns', exact: true }).click()
   await expect(page.getByRole('article')).toHaveCount(galleryCounts.patterns)
-  await expect(page.getByRole('article', { name: 'Profile form', exact: true })).toBeVisible()
-  await expect(page.getByRole('article', { name: 'Settings', exact: true })).toBeVisible()
-  await expect(page.getByRole('article', { name: 'Collection', exact: true })).toBeVisible()
-  await expect(page.getByRole('article', { name: 'Workspace shell', exact: true })).toBeVisible()
-  await page
-    .getByRole('navigation', { name: 'Main navigation', exact: true })
-    .getByRole('link', { name: `Components ${galleryCounts.components}` })
-    .click()
+  for (const name of ['Profile form', 'Settings', 'Collection', 'Workspace shell']) {
+    await expect(page.getByRole('article', { name, exact: true })).toBeVisible()
+  }
+  await top.getByRole('link', { name: 'Components', exact: true }).click()
   await expect(page.getByRole('article')).toHaveCount(galleryCounts.components)
-  const search = page.getByRole('searchbox', { name: 'Search gallery' })
+  const search = sectionSearch(page)
   await search.fill('dropdown')
+  // Results keep the sidebar's group order: Actions, Inputs & forms, then Navigation.
   await expect(page.getByRole('article').getByRole('heading', { level: 3 })).toHaveText([
-    'Navigation menu', 'Multi-select', 'Select', 'Combobox', 'Dropdown menu',
+    'Dropdown menu', 'Select', 'Combobox', 'Multi-select', 'Navigation menu',
   ])
   await search.fill('nothing-matches-this')
   await expect(page.getByText('No matches this time.')).toBeVisible()
-  await page.getByRole('button', { name: 'Reset filters' }).click()
-  await expect(page.getByRole('article')).toHaveCount(galleryCounts.all)
+  await page.getByRole('button', { name: 'Show all components' }).click()
+  await expect(page.getByRole('article')).toHaveCount(galleryCounts.components)
   await expect(search).toBeFocused()
   await search.fill('  INDeterminate  ')
   await expect(page.getByRole('article')).toHaveCount(2)
@@ -146,7 +119,7 @@ test('combobox releases background content when tabbing in either direction', as
     expect(
       await page.evaluate(() => document.activeElement?.closest('[aria-hidden="true"], [inert]')),
     ).toBeNull()
-    await expect(page.getByRole('searchbox', { name: 'Search gallery' })).toBeAttached()
+    await expect(sectionSearch(page)).toBeAttached()
   }
 })
 
@@ -278,15 +251,19 @@ test('feedback, progress, skeleton, and notification dismissal work', async ({ p
 test('wide and narrow views have no overflow or automated accessibility violations', async ({
   page,
 }) => {
-  for (const width of [1440, 768, 390, 320]) {
-    await page.setViewportSize({ width, height: 1000 })
-    await expectIntactCategoryLabels(page)
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-    if (width === 1440 || width === 390) {
-      const results = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
-        .analyze()
-      expect(results.violations).toEqual([])
+  test.setTimeout(180_000)
+  // Every section, so the whole catalog is scanned.
+  for (const section of ['components', 'foundations', 'patterns']) {
+    if (section !== 'components') await page.goto(`/${section}`)
+    for (const width of [1440, 768, 390, 320]) {
+      await page.setViewportSize({ width, height: 1000 })
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${section} at ${width}`).toBe(true)
+      if (width === 1440 || width === 390) {
+        const results = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+          .analyze()
+        expect(results.violations, `${section} at ${width}`).toEqual([])
+      }
     }
   }
 })
@@ -353,11 +330,6 @@ test('new controls share brand tokens and respect reduced motion', async ({ page
     )
     .toBe('rgb(147, 70, 39)')
   expect(
-    await page
-      .locator('[title="--bbb-brand-accent"] .color-preview__swatch')
-      .evaluate(el => getComputedStyle(el).backgroundColor),
-  ).toBe('rgb(147, 70, 39)')
-  expect(
     await page.locator('.bbb-button__spinner').first().evaluate(el => getComputedStyle(el).animationName),
   ).toBe('none')
   expect(
@@ -369,6 +341,16 @@ test('new controls share brand tokens and respect reduced motion', async ({ page
   const loadingButton = page.getByRole('button', { name: 'Loading', exact: true })
   await expect(loadingButton).toBeDisabled()
   await expect(loadingButton).toHaveAttribute('aria-busy', 'true')
+  // The color foundation's swatches read the same brand token.
+  await page.goto('/foundations')
+  await page.evaluate(() =>
+    document.querySelector<HTMLElement>('#root > [data-bbb-theme]')!.style.setProperty('--bbb-brand-accent', '#934627'),
+  )
+  expect(
+    await page
+      .locator('[title="--bbb-brand-accent"] .color-preview__swatch')
+      .evaluate(el => getComputedStyle(el).backgroundColor),
+  ).toBe('rgb(147, 70, 39)')
 })
 
 test('select supports keyboard choices, disabled options, focus return, and form values', async ({
@@ -476,6 +458,7 @@ test('tabs animate between positions, handle rapid changes, and respect reduced 
 })
 
 test('complete form validates, saves selections, and discards later edits', async ({ page }) => {
+  await page.goto('/patterns')
   const form = page.getByRole('form', { name: 'Personal details' })
   const name = form.getByRole('textbox', { name: 'Full name' })
   const email = form.getByRole('textbox', { name: 'Email address' })
@@ -513,6 +496,7 @@ test('complete form validates, saves selections, and discards later edits', asyn
 test('field padding activates controls and dropdowns align with the whole surface', async ({
   page,
 }) => {
+  await page.goto('/patterns')
   await page.setViewportSize({ width: 390, height: 844 })
   const form = page.getByRole('form', { name: 'Personal details' })
   const name = form.getByRole('textbox', { name: 'Full name' })
@@ -535,6 +519,7 @@ test('field padding activates controls and dropdowns align with the whole surfac
   expect(popupBounds!.width).toBeCloseTo(fieldBounds!.width, 0)
   await page.keyboard.press('Escape')
   await expect(region).toBeFocused()
+  await page.goto('/components')
   const disabled = page.getByRole('article', { name: 'Select', exact: true }).getByRole('button', { name: /Access level/ })
   await page
     .getByRole('article', { name: 'Select', exact: true })
@@ -548,7 +533,8 @@ test('field padding activates controls and dropdowns align with the whole surfac
 test('filled fields preserve contrast preferences and scale without label overlap', async ({
   page,
 }) => {
-  await page.getByRole('searchbox', { name: 'Search gallery' }).fill('profile form')
+  await page.goto('/patterns')
+  await sectionSearch(page).fill('profile form')
   const form = page.getByRole('form', { name: 'Personal details' })
   const name = form.getByRole('textbox', { name: 'Full name' })
   const surface = form
@@ -628,10 +614,7 @@ test('list rows activate by keyboard and empty states recover with useful focus'
 })
 
 test('settings pattern composes preferences and local invitations', async ({ page }) => {
-  await page
-    .getByRole('group', { name: 'Filter gallery', exact: true })
-    .getByRole('button', { name: `Patterns ${galleryCounts.patterns}` })
-    .click()
+  await page.goto('/patterns')
   const settings = page.getByRole('group', { name: 'Workspace settings example' })
   await settings.getByRole('switch', { name: 'Weekly digest' }).check()
   await expect(settings.getByRole('status')).toHaveText('Weekly digest enabled.')
@@ -773,6 +756,7 @@ test('table sorting and mixed selection preserve row identity and skip unavailab
 test('collection selection spans pages and bulk archive can be restored per row', async ({
   page,
 }) => {
+  await page.goto('/patterns')
   const collection = page.getByRole('group', { name: 'Project collection example' })
   const table = collection.getByRole('table', { name: 'Projects', exact: true })
   const pagination = collection.getByRole('navigation', { name: 'Project pages' })
@@ -803,6 +787,7 @@ test('collection selection spans pages and bulk archive can be restored per row'
 test('collection filters, empty recovery, detail dialogs, row removal, and loading stay usable', async ({
   page,
 }) => {
+  await page.goto('/patterns')
   const collection = page.getByRole('group', { name: 'Project collection example' })
   const search = collection.getByRole('searchbox', { name: 'Search projects' })
   const table = collection.getByRole('table', { name: 'Projects', exact: true })
@@ -945,6 +930,7 @@ test('sheets trap focus, validate, save, cancel, and dismiss back to their trigg
 test('workspace navigation and editing work on desktop and in the mobile sheet', async ({
   page,
 }) => {
+  await page.goto('/patterns')
   const workspace = page.getByRole('group', { name: 'Workspace shell example' })
   const navigation = workspace.getByRole('navigation', { name: 'Studio desktop navigation' })
   await navigation.getByRole('link', { name: 'Projects 3' }).click()
@@ -1008,17 +994,14 @@ test('workspace navigation and editing work on desktop and in the mobile sheet',
   await expect(workspace.getByRole('button', { name: 'Details for Brand refresh' })).toBeFocused()
 })
 
-test('gallery reflows at enlarged text and sheets keep actions reachable on small screens', async ({
+test('sections reflow at enlarged text and sheets keep actions reachable on small screens', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.evaluate(() => {
-    document.documentElement.style.fontSize = '200%'
-  })
-  for (const width of [1440, 1024, 768, 390, 320]) {
+  const enlarge = () => page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
+  const expectReflow = async (width: number) => {
     await page.setViewportSize({ width, height: 844 })
-    await expectIntactCategoryLabels(page)
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `page at ${width}`).toBe(true)
     expect(
       await page
         .locator('.gallery-card__preview')
@@ -1026,9 +1009,9 @@ test('gallery reflows at enlarged text and sheets keep actions reachable on smal
           elements.filter(el => el.scrollWidth > el.clientWidth).map(el => el.className),
         ),
     ).toEqual([])
-    const workspace = page.getByRole('group', { name: 'Workspace shell example' })
-    expect(await workspace.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
   }
+  await enlarge()
+  for (const width of [1440, 1024, 768, 390, 320]) await expectReflow(width)
   const trigger = page
     .getByRole('article', { name: 'Sheet', exact: true })
     .getByRole('button', { name: 'Edit collection' })
@@ -1044,11 +1027,19 @@ test('gallery reflows at enlarged text and sheets keep actions reachable on smal
   await dialog.getByRole('textbox', { name: 'Collection name' }).fill('Larger text')
   await save.click()
   await expect(trigger).toBeFocused()
+  await page.goto('/patterns')
+  await enlarge()
+  for (const width of [1440, 1024, 768, 390, 320]) {
+    await expectReflow(width)
+    const workspace = page.getByRole('group', { name: 'Workspace shell example' })
+    expect(await workspace.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+  }
 })
 
 test('workspace icon rail stays navigable and keeps its state through mobile navigation', async ({
   page,
 }) => {
+  await page.goto('/patterns')
   const workspace = page.getByRole('group', { name: 'Workspace shell example' })
   const navigation = workspace.getByRole('navigation', { name: 'Studio desktop navigation' })
   const collapse = workspace.getByRole('button', { name: 'Collapse sidebar', exact: true })
@@ -1129,22 +1120,22 @@ test('workspace icon rail stays navigable and keeps its state through mobile nav
   await expect(collapse).toBeFocused()
 })
 
-test('Gallery icon rail preserves navigation, category sync, search, and mobile focus return', async ({
+test('section rail jumps to groups, keeps the section current, and mobile menus return focus', async ({
   page,
 }) => {
-  const navigation = page.getByRole('navigation', { name: 'Main navigation', exact: true })
+  const navigation = page.getByRole('navigation', { name: 'Section navigation', exact: true })
   const topbar = page.locator('.gallery-topbar')
+  const top = topbar.getByRole('navigation', { name: 'Site navigation', exact: true })
   const collapse = page.locator('.gallery-sidebar').getByRole('button', { name: 'Collapse sidebar', exact: true })
   const expand = page.locator('.gallery-sidebar').getByRole('button', { name: 'Expand sidebar', exact: true })
   const main = page.getByRole('main')
-  const filters = page.getByRole('group', { name: 'Filter gallery', exact: true })
-  const search = page.getByRole('searchbox', { name: 'Search gallery' })
+  const search = sectionSearch(page)
 
-  await navigation.getByRole('link', { name: `Foundations ${galleryCounts.foundations}` }).focus()
+  await top.getByRole('link', { name: 'Foundations', exact: true }).focus()
   await page.keyboard.press('Enter')
   await expect(main).toBeFocused()
   await expect(page.getByRole('article')).toHaveCount(galleryCounts.foundations)
-  await expect(filters.getByRole('button', { name: `Foundations ${galleryCounts.foundations}` })).toHaveAttribute('aria-pressed', 'true')
+  await expect(top.getByRole('link', { name: 'Foundations', exact: true })).toHaveAttribute('aria-current', 'page')
   await search.fill('BBB palette')
   await expect(page.getByRole('article')).toHaveCount(1)
   const workspace = page.locator('.gallery-workspace')
@@ -1156,29 +1147,28 @@ test('Gallery icon rail preserves navigation, category sync, search, and mobile 
   await expect(navigation).toBeVisible()
   await expect.poll(async () => (await workspace.boundingBox())!.width).toBeGreaterThan(previousWidth)
   await page.keyboard.press('Tab')
-  await expect(navigation.getByRole('link', { name: 'Get started', exact: true })).toBeFocused()
-  await expect(page.getByRole('tooltip', { name: 'Get started', exact: true })).toBeVisible()
+  await expect(navigation.getByRole('link', { name: 'Foundations overview', exact: true })).toBeFocused()
+  await expect(page.getByRole('tooltip', { name: 'Foundations overview', exact: true })).toBeVisible()
   await page.keyboard.press('Escape')
   await page.keyboard.press('Tab')
-  await expect(navigation.getByRole('link', { name: 'Gallery', exact: true })).toBeFocused()
-  await expect(page.getByRole('tooltip', { name: 'Gallery', exact: true })).toBeVisible()
+  await expect(navigation.getByRole('link', { name: 'Essentials', exact: true })).toBeFocused()
+  await expect(page.getByRole('tooltip', { name: 'Essentials', exact: true })).toBeVisible()
   await page.keyboard.press('Escape')
+  await page.keyboard.press('Tab')
   await page.keyboard.press('Enter')
-  await expect(main).toBeFocused()
-  await navigation.getByRole('link', { name: `Foundations ${galleryCounts.foundations}` }).click()
-  await expect(main).toBeFocused()
-  await expect(search).toHaveValue('BBB palette')
-  await expect(page.getByRole('article')).toHaveCount(1)
+  // A group icon opens the whole section at that group, so the search no longer applies.
+  const theming = page.getByRole('heading', { name: /^Theming/, level: 2 })
+  await expect(theming).toBeFocused()
+  await expect(theming).toBeInViewport()
+  await expect(search).toHaveValue('')
+  await expect(page.getByRole('article')).toHaveCount(galleryCounts.foundations)
   const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
   expect(scan.violations).toEqual([])
   await expand.focus()
   await page.keyboard.press('Enter')
   await expect(collapse).toBeFocused()
-  await expect(navigation.getByRole('link', { name: `Foundations ${galleryCounts.foundations}` })).toHaveAttribute('aria-current', 'page')
+  await expect(navigation.getByRole('link', { name: 'Overview', exact: true })).toHaveAttribute('aria-current', 'page')
   await expect.poll(async () => Math.abs((await workspace.boundingBox())!.width - previousWidth)).toBeLessThan(1)
-  await page.getByRole('button', { name: 'Clear search', exact: true }).click()
-  await filters.getByRole('button', { name: `Components ${galleryCounts.components}`, exact: true }).click()
-  await expect(navigation.getByRole('link', { name: `Components ${galleryCounts.components}` })).toHaveAttribute('aria-current', 'page')
 
   await collapse.click()
   await page.setViewportSize({ width: 390, height: 844 })
@@ -1186,12 +1176,14 @@ test('Gallery icon rail preserves navigation, category sync, search, and mobile 
   const menu = topbar.getByRole('button', { name: 'Open navigation' })
   await menu.click()
   const sheet = page.getByRole('dialog', { name: 'Browse BBB', exact: true })
-  await expect(sheet.getByRole('link', { name: `Components ${galleryCounts.components}` })).toHaveAttribute('aria-current', 'page')
+  const sheetSections = sheet.getByRole('navigation', { name: 'Site navigation', exact: true })
+  await expect(sheetSections.getByRole('link', { name: 'Foundations', exact: true })).toHaveAttribute('aria-current', 'page')
+  await expect(sheet.getByRole('link', { name: 'Color', exact: true })).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(sheet).not.toBeVisible()
   await expect(menu).toBeFocused()
   await menu.click()
-  await sheet.getByRole('link', { name: `Patterns ${galleryCounts.patterns}` }).click()
+  await sheetSections.getByRole('link', { name: 'Patterns', exact: true }).click()
   await expect(sheet).not.toBeVisible()
   await expect(main).toBeFocused()
   await expect(page.getByRole('article')).toHaveCount(galleryCounts.patterns)
@@ -1202,12 +1194,12 @@ test('Gallery icon rail preserves navigation, category sync, search, and mobile 
   await expect(expand).toBeVisible()
   await expand.click()
   await expect(collapse).toBeFocused()
-  await expect(navigation.getByRole('link', { name: `Patterns ${galleryCounts.patterns}` })).toHaveAttribute('aria-current', 'page')
+  await expect(top.getByRole('link', { name: 'Patterns', exact: true })).toHaveAttribute('aria-current', 'page')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   expect(await workspace.evaluate(el => getComputedStyle(el).transitionDuration)).toBe('0s')
 })
 
-test('Gallery navigation fits narrow screens with enlarged text', async ({ page }) => {
+test('site and section menus fit narrow screens with enlarged text', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
   for (const width of [390, 320]) {
@@ -1226,23 +1218,24 @@ test('Gallery navigation fits narrow screens with enlarged text', async ({ page 
     expect(wrappedLabels).toEqual([])
     const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
     expect(scan.violations).toEqual([])
-    await sheet.getByRole('link', { name: `Patterns ${galleryCounts.patterns}` }).click()
+    await sheet.getByRole('navigation', { name: 'Site navigation', exact: true }).getByRole('link', { name: 'Patterns', exact: true }).click()
     await expect(sheet).not.toBeVisible()
     await expect(page.getByRole('main')).toBeFocused()
     await expect(page.getByRole('article')).toHaveCount(galleryCounts.patterns)
-    await expectIntactCategoryLabels(page)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   }
 })
 
 test('sidebar expansion keeps icons and text geometry stable through reveals and reversals', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
+  // The docs sidebar swaps its full list for group icons, so the workspace sidebars carry this check.
+  await page.goto('/patterns')
   // Slow the shared timing, then inspect actual CSS transitions at exact frames.
   await page.evaluate(() => {
     document.querySelector<HTMLElement>('#root > [data-bbb-theme]')!.style.setProperty('--bbb-duration-medium', '1000ms')
     document.querySelector<HTMLElement>('#root > [data-bbb-theme]')!.style.setProperty('--bbb-duration-fast', '600ms')
   })
-  for (const selector of ['.gallery-sidebar', '.workspace-shell:not(:has([data-dropdown])) .workspace-shell__sidebar', '.workspace-shell:has([data-dropdown]) .workspace-shell__sidebar']) {
+  for (const selector of ['.workspace-shell:not(:has([data-dropdown])) .workspace-shell__sidebar', '.workspace-shell:has([data-dropdown]) .workspace-shell__sidebar']) {
     const sidebar = page.locator(selector)
     const toggle = selector === '.gallery-sidebar' ? page.locator('.gallery-sidebar .bbb-sidebar-toggle') : sidebar.locator('xpath=ancestor::*[contains(@class, "workspace-shell") and not(contains(@class, "__"))]').locator('.bbb-sidebar-toggle')
     const originalLink = await sidebar.getByRole('link').filter({ has: page.locator('svg') }).first().elementHandle()

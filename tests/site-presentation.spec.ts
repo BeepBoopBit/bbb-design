@@ -1,3 +1,4 @@
+import { sectionSearch } from './gallery'
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
@@ -23,11 +24,11 @@ test('the homepage demonstrates editable, interactive BBB interfaces', async ({ 
   await expect(page.locator('#root > [data-bbb-theme]')).toHaveAttribute('data-bbb-brand', 'bbb')
 })
 
-test('site navigation and search connect the introduction, gallery, and documentation', async ({ page }) => {
+test('site navigation and search connect the introduction, sections, and documentation', async ({ page }) => {
   await page.goto('/')
   await page.locator('.home-hero').getByRole('link', { name: 'Explore components' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Components')
-  await page.getByRole('searchbox', { name: 'Search gallery' }).fill('button')
+  await sectionSearch(page).fill('button')
   await page.getByRole('article', { name: 'Button', exact: true }).getByRole('link', { name: 'View documentation' }).click()
   await expect(page).toHaveURL(/\/components\/button$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Button')
@@ -43,8 +44,10 @@ test('site navigation and search connect the introduction, gallery, and document
   await page.goto('/')
   await page.getByRole('navigation', { name: 'Site navigation' }).getByRole('link', { name: 'Patterns', exact: true }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Patterns')
-  // With the sidebar on screen, it is the only navigation; the header keeps just the tools.
-  await expect(page.getByRole('navigation', { name: 'Site navigation' })).toHaveCount(0)
+  // The top bar stays the same everywhere and marks the current section.
+  await expect(page.locator('.site-header').getByRole('link', { name: 'Patterns', exact: true })).toHaveAttribute('aria-current', 'page')
+  await page.locator('.site-header').getByRole('link', { name: 'Home', exact: true }).click()
+  await expect(page).toHaveURL(/\/$/)
 })
 
 test('Button documentation supports keyboard previews, copy, source downloads, and section bookmarks', async ({ page }) => {

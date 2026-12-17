@@ -1,3 +1,4 @@
+import { sectionSearch } from './gallery'
 import { expect, test, type Locator } from '@playwright/test'
 
 async function expectBalancedTrack(slider: Locator) {
@@ -30,11 +31,11 @@ async function expectBalancedTrack(slider: Locator) {
 for (const width of [1440, 390, 320]) {
   test(`calendar columns stay compact at ${width}px, including enlarged text`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 })
-    await page.goto('/gallery')
+    await page.goto('/components')
     for (const fontSize of ['100%', '200%']) {
       await page.evaluate(size => { document.documentElement.style.fontSize = size }, fontSize)
       for (const name of ['Date picker', 'Date range picker']) {
-        await page.getByRole('searchbox', { name: 'Search gallery' }).fill(name)
+        await sectionSearch(page).fill(name)
         const card = page.getByRole('article', { name, exact: true })
         const trigger = card.getByRole('button', { name: /^Calendar / })
         // Focus alone does not wait for scrolling after the text-size change.
@@ -77,8 +78,8 @@ for (const width of [1440, 390, 320]) {
 for (const width of [1440, 390, 320]) {
   test(`slider fills follow their handles when dragged or customized at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 })
-    await page.goto('/gallery')
-    await page.getByRole('searchbox', { name: 'Search gallery' }).fill('Slider')
+    await page.goto('/components')
+    await sectionSearch(page).fill('Slider')
     const card = page.getByRole('article', { name: 'Slider', exact: true })
     const slider = card.locator('.bbb-slider').first()
     const input = slider.getByRole('slider')
@@ -142,10 +143,10 @@ for (const width of [1440, 390, 320]) {
 
 for (const mode of ['light', 'dark']) {
   test(`slider lift settles and respects reduced motion in ${mode}`, async ({ page }) => {
-    await page.goto('/gallery')
+    await page.goto('/components')
     await page.evaluate(mode => localStorage.setItem('bbb-gallery-appearance', JSON.stringify({ mode })), mode)
     await page.reload()
-    await page.getByRole('searchbox', { name: 'Search gallery' }).fill('Slider')
+    await sectionSearch(page).fill('Slider')
     const slider = page.getByRole('article', { name: 'Slider', exact: true }).locator('.bbb-slider').first()
     const thumb = slider.locator('.bbb-slider__thumb')
     const restingShadow = await thumb.evaluate(element => getComputedStyle(element).boxShadow)

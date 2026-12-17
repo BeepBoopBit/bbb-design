@@ -1,18 +1,16 @@
+import { findExample, sectionSearch } from './gallery'
 import { galleryCounts } from './galleryCounts'
 import { expect, test, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-async function example(page: Page, query: string, name = query) {
-  await page.getByRole('searchbox', { name: 'Search gallery' }).fill(query)
-  return page.getByRole('article', { name, exact: true })
-}
+const example = (page: Page, query: string, name = query) => findExample(page, query, name)
 async function choose(page: Page, label: string, option: string) {
   const scope = label === 'Color mode' || label === 'Interface density' ? page.getByRole('dialog', { name: 'Site appearance' }) : page
   await scope.getByRole('button', { name: new RegExp(label) }).click()
   await page.getByRole('option', { name: option, exact: true }).click()
 }
 test.beforeEach(async ({ page }) => {
-  await page.goto('/gallery')
-  await expect(page.getByRole('article')).toHaveCount(galleryCounts.all)
+  await page.goto('/components')
+  await expect(page.getByRole('article')).toHaveCount(galleryCounts.components)
 })
 
 test('appearance persists, scoped brands reach portals, and CSS exports contain the active theme', async ({
@@ -56,7 +54,7 @@ for (const brand of ['bbb', 'soft'])
     test(`${brand} ${mode} passes live contrast and page accessibility checks`, async ({
       page,
     }) => {
-      test.setTimeout(60000)
+      test.setTimeout(150_000)
       await page.evaluate(
         ({ brand, mode }) =>
           localStorage.setItem(
@@ -65,16 +63,20 @@ for (const brand of ['bbb', 'soft'])
           ),
         { brand, mode },
       )
-      await page.reload()
-      await expect(page.locator('.system-contrast [data-pass]')).toHaveCount(8)
-      // Lazy examples mount late; let entrance animations settle before sampling colors.
-      await page.evaluate(() => Promise.all(document.getAnimations()
-        .filter(animation => animation.effect?.getTiming().iterations !== Infinity)
-        .map(animation => animation.finished.catch(() => undefined))))
-      const result = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
-        .analyze()
-      expect(result.violations).toEqual([])
+      // Every section, so the whole catalog is checked in this theme.
+      for (const section of ['foundations', 'components', 'patterns']) {
+        await page.goto(`/${section}`)
+        if (section === 'foundations') await expect(page.locator('.system-contrast [data-pass]')).toHaveCount(8)
+        // Lazy examples mount late: wait for all of them, then let entrance animations settle.
+        await expect(page.getByText('Loading example…')).toHaveCount(0)
+        await page.evaluate(() => Promise.all(document.getAnimations()
+          .filter(animation => animation.effect?.getTiming().iterations !== Infinity)
+          .map(animation => animation.finished.catch(() => undefined))))
+        const result = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+          .analyze()
+        expect(result.violations, section).toEqual([])
+      }
     })
   }
 
@@ -307,7 +309,7 @@ test('new examples reflow at 200% text and narrow widths with reduced motion', a
     expect(bounds!.x).toBeGreaterThanOrEqual(0)
     expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width)
     await page.keyboard.press('Escape')
-    await page.getByRole('searchbox', { name: 'Search gallery' }).fill('')
+    await sectionSearch(page).fill('')
   }
 })
 
