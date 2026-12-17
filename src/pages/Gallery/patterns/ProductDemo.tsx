@@ -210,7 +210,7 @@ export function ProductDemoPreview() {
           <AppearanceSettings mode={mode} onModeChange={setMode} density={density} onDensityChange={setDensity} />
           <div className="pd-setting-row">
             <div><p className="pd-setting-row__title">Brand</p><p className="pd-muted">Swap the whole identity with one preset.</p></div>
-            <SegmentedControl label="Brand" value={brand} onChange={(v) => setBrand(v as typeof brand)} options={[{ value: 'site', label: 'Site theme' }, { value: 'default', label: 'Default' }, { value: 'soft', label: 'Soft' }]} />
+            <SegmentedControl label="Brand" value={brand} onChange={(v) => setBrand(v as typeof brand)} options={[{ value: 'site', label: 'Site theme' }, { value: 'default', label: 'Standard' }, { value: 'soft', label: 'Soft' }]} />
           </div>
         </SettingsSection>
         <SettingsSection title="Notifications" headingLevel={4}>
@@ -296,7 +296,7 @@ export function ProductDemoPreview() {
                   { id: 'today', label: 'Today', icon: 'sun', href: '#today', badge: String(tasks.filter((t) => t.today && t.status !== 'done').length) },
                   { id: 'notes', label: 'Notes', icon: 'file-text', href: '#notes' },
                 ] },
-                { id: 'projects', label: 'Projects', items: [
+                { id: 'projects', label: 'Projects', icon: 'folder', collapsible: true, items: [
                   { id: 'web', label: 'Website relaunch', icon: 'folder', href: '#web' },
                   { id: 'q1', label: 'Q1 planning', icon: 'folder', href: '#q1' },
                 ] },

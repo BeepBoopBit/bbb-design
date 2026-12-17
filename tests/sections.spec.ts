@@ -43,13 +43,20 @@ test('the top bar lists sections and the sidebar lists the current section', asy
   await expect(page).toHaveURL(/\/$/)
 })
 
-test('the icon rail jumps to a group and older gallery links resolve to their section', async ({ page }) => {
+test('the icon rail opens a group’s pages beside it and older gallery links resolve to their section', async ({ page }) => {
   await page.goto('/components')
   await page.locator('.gallery-sidebar').getByRole('button', { name: 'Collapse sidebar', exact: true }).click()
-  await page.getByRole('navigation', { name: 'Section navigation' }).getByRole('link', { name: 'Feedback', exact: true }).click()
-  const heading = page.getByRole('heading', { name: /^Feedback/, level: 2 })
-  await expect(heading).toBeFocused()
-  await expect(heading).toBeInViewport()
+  const feedback = page.getByRole('navigation', { name: 'Section navigation' }).getByRole('button', { name: 'Feedback', exact: true })
+  await feedback.click()
+  const flyout = page.getByRole('menu', { name: 'Feedback' })
+  const first = flyout.getByRole('menuitem').first()
+  const name = (await first.textContent())!.trim()
+  const box = (await flyout.boundingBox())!
+  expect(box.x).toBeGreaterThanOrEqual((await feedback.boundingBox())!.x + (await feedback.boundingBox())!.width)
+  await first.click()
+  await expect(flyout).toBeHidden()
+  await expect(page.getByRole('heading', { name, level: 1 })).toBeVisible()
+  await expect(feedback).toHaveAttribute('data-current', 'true')
   await page.locator('.gallery-sidebar').getByRole('button', { name: 'Expand sidebar', exact: true }).click()
   await page.goto('/gallery?category=foundations')
   await expect(page).toHaveURL(/\/foundations$/)

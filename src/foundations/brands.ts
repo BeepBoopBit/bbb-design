@@ -30,7 +30,7 @@ const common = Object.fromEntries(Object.entries(foundationTokens).filter(([key]
 ))
 
 export const bbbBrand: BrandPreset = {
-  schemaVersion: 1, id: 'bbb', name: 'BBB',
+  schemaVersion: 1, id: 'bbb', name: 'Standard',
   logo: { type: 'wordmark', text: 'bbb', suffix: '.', label: 'BBB' },
   tokens: common,
   modes: { light: palette(foundationTokens), dark: { ...palette(foundationTokens), ...dark } },

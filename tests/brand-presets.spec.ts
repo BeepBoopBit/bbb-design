@@ -75,7 +75,7 @@ test('the studio sample reaches navigation, fields, tables, menus and modals in 
   await studio(page)
   await page.getByRole('button', { name: 'Create a theme from Forest' }).click()
   const id = await page.evaluate(() => JSON.parse(localStorage.getItem('bbb-themes-v1')!)[0].id)
-  for (const [card, brand, logo] of [['BBB', 'bbb', 'BBB'], ['Soft', 'soft', 'Soft'], ['Forest', id, 'BBB']]) {
+  for (const [card, brand, logo] of [['Standard', 'bbb', 'BBB'], ['Soft', 'soft', 'Soft'], ['Forest', id, 'BBB']]) {
     await page.getByRole('list', { name: 'Saved themes' }).getByRole('button', { name: new RegExp(`^${card}`) }).click()
     for (const mode of ['Light', 'Dark']) {
       await page.getByRole('radiogroup', { name: 'Preview mode' }).getByRole('radio', { name: mode, exact: true }).check({ force: true })
@@ -101,7 +101,7 @@ test('the studio sample reaches navigation, fields, tables, menus and modals in 
   }
 })
 
-test('a theme applies across the site, persists, and returns the site to BBB when deleted', async ({ page }) => {
+test('a theme applies across the site, persists, and returns the site to Standard when deleted', async ({ page }) => {
   await studio(page)
   await page.getByRole('button', { name: 'Create a theme from Ember' }).click()
   await expect(page.getByRole('status').filter({ hasText: 'Ember is ready to edit.' })).toBeVisible()
@@ -126,7 +126,7 @@ test('a theme applies across the site, persists, and returns the site to BBB whe
   await expect(page.getByRole('textbox', { name: 'Theme name' })).toHaveValue('Launch')
 
   await page.getByRole('button', { name: 'Delete' }).click()
-  await expect(page.getByRole('status').filter({ hasText: 'Launch was deleted. The site is back on BBB.' })).toBeVisible()
+  await expect(page.getByRole('status').filter({ hasText: 'Launch was deleted. The site is back on Standard.' })).toBeVisible()
   await expect(site(page)).toHaveAttribute('data-bbb-brand', 'bbb')
   await page.getByRole('button', { name: 'Undo' }).click()
   await expect(site(page)).toHaveAttribute('data-bbb-brand', id)

@@ -2,7 +2,8 @@ import { useMessages } from '../LocaleProvider/locale'
 import type { HTMLAttributes, ReactNode } from 'react'
 import { useId, useState } from 'react'
 import { Button } from '../Button/Button'
-import { Focusable } from 'react-aria-components'
+import { Focusable, Header, Menu, MenuItem, MenuSection, MenuTrigger, RouterProvider } from 'react-aria-components'
+import { DropdownSurface } from '../DropdownSurface/DropdownSurface'
 import { Icon } from '../Icon/Icon'
 import type { IconName } from '../Icon/Icon'
 import { Link } from '../Link/Link'
@@ -184,7 +185,7 @@ function containsCurrent(items: SidebarNavigationItem[], currentId?: string): bo
   return items.some(item => item.children ? containsCurrent(item.children, currentId) : item.id === currentId)
 }
 
-function NavigationDisclosure({ label, leading, badge, disabled, defaultExpanded, items, currentId, compact, onNavigate }: {
+type DisclosureProps = {
   label: string
   leading: ReactNode
   badge?: string
@@ -194,9 +195,83 @@ function NavigationDisclosure({ label, leading, badge, disabled, defaultExpanded
   currentId?: string
   compact?: boolean
   onNavigate?: (id: string) => void
-}) {
+}
+
+/** Expanded: an inline disclosure. On the icon rail: one icon that opens its pages beside the rail. */
+function NavigationDisclosure(props: DisclosureProps) {
+  return props.compact ? <NavigationFlyout {...props} /> : <InlineDisclosure {...props} />
+}
+
+type FlyoutLink = { id: string; label: string; href: string; badge?: string; disabled?: boolean }
+function flyoutSections(label: string, items: SidebarNavigationItem[]) {
+  const sections: { id: string; label: string; links: FlyoutLink[] }[] = [{ id: 'items', label, links: [] }]
+  const add = (list: SidebarNavigationItem[], into: FlyoutLink[]) => {
+    for (const item of list) {
+      if (item.children) {
+        const section = { id: item.id, label: item.label, links: [] as FlyoutLink[] }
+        sections.push(section)
+        add(item.children, section.links)
+      } else into.push({ id: item.id, label: item.label, href: item.href, badge: item.badge, disabled: item.disabled })
+    }
+  }
+  add(items, sections[0].links)
+  return sections.filter(section => section.links.length)
+}
+
+function NavigationFlyout({ label, leading, badge, disabled, items, currentId, onNavigate }: DisclosureProps) {
+  const { t } = useMessages()
+  const [open, setOpen] = useState(false)
+  const sections = flyoutSections(label, items)
+  const links = sections.flatMap(section => section.links)
+  const current = containsCurrent(items, currentId)
+  const menu = (
+    <Menu
+      aria-label={label}
+      className="bbb-option-list bbb-sidebar-flyout__list"
+      disabledKeys={links.filter(link => link.disabled).map(link => link.id)}
+    >
+      {sections.map((section, index) => (
+        <MenuSection key={section.id} id={section.id} className="bbb-sidebar-flyout__section">
+          <Header className="bbb-sidebar-flyout__title" data-first={index === 0 || undefined}>{section.label}</Header>
+          {section.links.map(link => (
+            <MenuItem key={link.id} id={link.id} href={link.href} textValue={link.label}
+              aria-label={[link.label, link.id === currentId ? t('currentPage') : undefined, link.badge].filter(Boolean).join(', ')}
+              className="bbb-option bbb-sidebar-flyout__item" data-current={link.id === currentId || undefined}>
+              <span className="bbb-option__content">{link.label}</span>
+              {link.badge && <span className="bbb-sidebar-navigation__badge">{link.badge}</span>}
+            </MenuItem>
+          ))}
+        </MenuSection>
+      ))}
+    </Menu>
+  )
+  return (
+    <MenuTrigger isOpen={open} onOpenChange={setOpen}>
+      <Tooltip disabled={disabled || open} placement="right" content={[label, badge].filter(Boolean).join(' · ')}>
+        <Button
+          variant="ghost"
+          className="bbb-sidebar-navigation__item bbb-sidebar-navigation__disclosure bbb-sidebar-navigation__flyout-trigger"
+          aria-label={label}
+          disabled={disabled}
+          data-current={current || undefined}
+        >
+          {leading}
+        </Button>
+      </Tooltip>
+      <DropdownSurface placement="end top" offset={12} className="bbb-sidebar-flyout">
+        {/* With onNavigate, plain clicks route in the app; modified clicks still open a new tab. */}
+        {onNavigate
+          ? <RouterProvider navigate={href => { const link = links.find(entry => entry.href === href); if (link) onNavigate(link.id) }}>{menu}</RouterProvider>
+          : menu}
+      </DropdownSurface>
+    </MenuTrigger>
+  )
+}
+
+function InlineDisclosure({ label, leading, badge, disabled, defaultExpanded, items, currentId, compact, onNavigate }: DisclosureProps) {
   const prefix = useId()
-  const [expanded, setExpanded] = useState(defaultExpanded ?? true)
+  // Coming back from the rail, the section holding the current page opens.
+  const [expanded, setExpanded] = useState(() => (defaultExpanded ?? true) || containsCurrent(items, currentId))
   const open = expanded && !disabled
   return (
     <>

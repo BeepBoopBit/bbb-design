@@ -28,7 +28,7 @@ function readAppearance(): Appearance {
   try {
     const saved = JSON.parse(localStorage.getItem('bbb-gallery-appearance') ?? '{}')
     return {
-      // A built-in brand or a studio theme's ID; a deleted theme falls back to BBB when resolved.
+      // A built-in brand or a studio theme's ID; a deleted theme falls back to Standard when resolved.
       brand: typeof saved.brand === 'string' ? saved.brand : 'bbb',
       mode: ['light', 'dark', 'system'].includes(saved.mode) ? saved.mode : 'system',
       density: saved.density === 'compact' ? 'compact' : 'comfortable',

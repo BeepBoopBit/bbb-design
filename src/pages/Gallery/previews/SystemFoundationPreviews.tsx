@@ -14,7 +14,7 @@ import { Card } from '../../../components/Card/Card'
 import './SystemFoundationPreviews.css'
 function ThemeSample({ brand, rounded }: { brand: Brand; rounded: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
-  const label = brand === 'bbb' ? 'BBB' : 'Soft'
+  const label = brand === 'bbb' ? 'Standard' : 'Soft'
   return (
     <ThemeProvider
       brand={brand}

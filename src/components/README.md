@@ -739,9 +739,14 @@ and its nested link list. For example:
 
 Each disclosure keeps its own expansion state. Enter and Space toggle it; Tab
 reaches the visible native links. A closed section retains a supporting-color
-label when it contains the current destination. In compact mode, section buttons
-and visible links retain icons and tooltips; expanding the sidebar preserves
-section state. The **Sidebar dropdowns** Gallery pattern demonstrates desktop,
+label when it contains the current destination. In compact mode, each collapsible
+section or item with children becomes one icon. Pressing it opens a menu beside the
+rail (to the right, or the left in RTL) that lists that section's pages, with
+nested branches as captioned groups. The menu uses arrow keys, Enter and Escape;
+the current page is announced, and the icon shows the raised current style while
+it holds the current page. With `onNavigate`, plain choices route in the app and
+modified clicks keep native link behavior. Expanding the sidebar opens the section
+that holds the current page. The **Sidebar dropdowns** Gallery pattern demonstrates desktop,
 icon rail, and mobile Sheet navigation using the Workspace shell composition.
 
 ## Content, internationalization, and additional controls
@@ -814,7 +819,7 @@ expandable section headers. Each example has local navigation state.
 Sidebar dropdowns distinguish section captions, semibold parent controls, and
 indented child links. `--bbb-sidebar-nest-indent` controls
 the additional child-label inset. Expanded children use text;
-their icons remain mounted and appear in the compact rail. Selected child fills
+on the compact rail they are listed in the section's menu instead. Selected child fills
 stay inside the branch. Both page and section dropdowns share this treatment.
 
 ## Brand presets and logos

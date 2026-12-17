@@ -147,7 +147,7 @@ BBB or Soft, then:
    type, shape, and motion. Hand-set values win over the seeds; invalid values are
    refused and keep the previous one. Clear a value to return to the generated one.
 3. **Use on site** applies the theme to every page, including the demo product. It
-   is also listed in the appearance menu, next to BBB and Soft.
+   is also listed in the appearance menu, next to Standard and Soft.
 4. Export JSON (a preset for `ThemeProvider` or `createBrand()`) or scoped CSS once
    the contrast checks pass, or copy a share link. Studio exports also carry
    `studio.seeds`, which ThemeProvider ignores, so importing one restores its seeds

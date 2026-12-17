@@ -115,10 +115,10 @@ export function themePreset(theme: StudioTheme): BrandPreset {
   return preset
 }
 export const builtInThemes = [
-  { id: 'bbb', name: 'BBB', description: 'Neutral ink on white.' },
+  { id: 'bbb', name: 'Standard', description: 'Neutral ink on white.' },
   { id: 'soft', name: 'Soft', description: 'Periwinkle on cool mist.' },
 ] as const
-/** The appearance menu stores a built-in brand ID or a studio theme ID; unknown IDs fall back to BBB. */
+/** The appearance menu stores a built-in brand ID or a studio theme ID; unknown IDs fall back to Standard. */
 export function resolveBrand(id: string, saved: StudioTheme[]): BrandPreset {
   if (id === 'soft') return brandPresets.soft
   const theme = saved.find(entry => entry.id === id)
@@ -208,7 +208,7 @@ export function themeFromPreset(preset: StudioPreset): StudioTheme {
 export function useBrandOptions() {
   const themes = useThemes()
   return [
-    ...builtInThemes.map(theme => ({ id: theme.id, label: theme.id === 'bbb' ? 'BBB · neutral' : 'Soft · periwinkle' })),
+    ...builtInThemes.map(theme => ({ id: theme.id, label: theme.id === 'bbb' ? 'Standard · neutral' : 'Soft · periwinkle' })),
     ...themes.map(theme => ({ id: theme.id, label: `${theme.name} · yours` })),
   ]
 }

@@ -252,6 +252,8 @@ test('wide and narrow views have no overflow or automated accessibility violatio
   page,
 }) => {
   test.setTimeout(180_000)
+  // Scan settled colors, not panels caught mid fade-in.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   // Every section, so the whole catalog is scanned.
   for (const section of ['components', 'foundations', 'patterns']) {
     if (section !== 'components') await page.goto(`/${section}`)
@@ -1120,7 +1122,7 @@ test('workspace icon rail stays navigable and keeps its state through mobile nav
   await expect(collapse).toBeFocused()
 })
 
-test('section rail jumps to groups, keeps the section current, and mobile menus return focus', async ({
+test('section rail opens group pages, keeps the group current, and mobile menus return focus', async ({
   page,
 }) => {
   const navigation = page.getByRole('navigation', { name: 'Section navigation', exact: true })
@@ -1151,23 +1153,31 @@ test('section rail jumps to groups, keeps the section current, and mobile menus 
   await expect(page.getByRole('tooltip', { name: 'Foundations overview', exact: true })).toBeVisible()
   await page.keyboard.press('Escape')
   await page.keyboard.press('Tab')
-  await expect(navigation.getByRole('link', { name: 'Essentials', exact: true })).toBeFocused()
+  const essentials = navigation.getByRole('button', { name: 'Essentials', exact: true })
+  await expect(essentials).toBeFocused()
   await expect(page.getByRole('tooltip', { name: 'Essentials', exact: true })).toBeVisible()
   await page.keyboard.press('Escape')
   await page.keyboard.press('Tab')
+  // A group icon opens that group's pages beside the rail.
   await page.keyboard.press('Enter')
-  // A group icon opens the whole section at that group, so the search no longer applies.
-  const theming = page.getByRole('heading', { name: /^Theming/, level: 2 })
-  await expect(theming).toBeFocused()
-  await expect(theming).toBeInViewport()
-  await expect(search).toHaveValue('')
-  await expect(page.getByRole('article')).toHaveCount(galleryCounts.foundations)
+  const flyout = page.getByRole('menu', { name: 'Theming' })
+  const first = flyout.getByRole('menuitem').first()
+  await expect(first).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(flyout).toBeHidden()
+  await expect(navigation.getByRole('button', { name: 'Theming', exact: true })).toBeFocused()
+  await page.keyboard.press('Enter')
+  const name = (await first.textContent())!.trim()
+  await page.keyboard.press('Enter')
+  await expect(flyout).toBeHidden()
+  await expect(page.getByRole('heading', { name, level: 1 })).toBeVisible()
+  await expect(navigation.getByRole('button', { name: 'Theming', exact: true })).toHaveAttribute('data-current', 'true')
   const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
   expect(scan.violations).toEqual([])
   await expand.focus()
   await page.keyboard.press('Enter')
   await expect(collapse).toBeFocused()
-  await expect(navigation.getByRole('link', { name: 'Overview', exact: true })).toHaveAttribute('aria-current', 'page')
+  await expect(navigation.getByRole('link', { name, exact: true })).toHaveAttribute('aria-current', 'page')
   await expect.poll(async () => Math.abs((await workspace.boundingBox())!.width - previousWidth)).toBeLessThan(1)
 
   await collapse.click()
@@ -1177,7 +1187,8 @@ test('section rail jumps to groups, keeps the section current, and mobile menus 
   await menu.click()
   const sheet = page.getByRole('dialog', { name: 'Browse BBB', exact: true })
   const sheetSections = sheet.getByRole('navigation', { name: 'Site navigation', exact: true })
-  await expect(sheetSections.getByRole('link', { name: 'Foundations', exact: true })).toHaveAttribute('aria-current', 'page')
+  // A page inside Foundations is open, so the section is the current location.
+  await expect(sheetSections.getByRole('link', { name: 'Foundations', exact: true })).toHaveAttribute('aria-current', 'location')
   await expect(sheet.getByRole('link', { name: 'Color', exact: true })).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(sheet).not.toBeVisible()
@@ -1235,7 +1246,8 @@ test('sidebar expansion keeps icons and text geometry stable through reveals and
     document.querySelector<HTMLElement>('#root > [data-bbb-theme]')!.style.setProperty('--bbb-duration-medium', '1000ms')
     document.querySelector<HTMLElement>('#root > [data-bbb-theme]')!.style.setProperty('--bbb-duration-fast', '600ms')
   })
-  for (const selector of ['.workspace-shell:not(:has([data-dropdown])) .workspace-shell__sidebar', '.workspace-shell:has([data-dropdown]) .workspace-shell__sidebar']) {
+  // Sidebars with dropdowns swap each section for one flyout icon on the rail, so the plain sidebar carries this check.
+  for (const selector of ['.workspace-shell:not(:has([data-dropdown])) .workspace-shell__sidebar']) {
     const sidebar = page.locator(selector)
     const toggle = selector === '.gallery-sidebar' ? page.locator('.gallery-sidebar .bbb-sidebar-toggle') : sidebar.locator('xpath=ancestor::*[contains(@class, "workspace-shell") and not(contains(@class, "__"))]').locator('.bbb-sidebar-toggle')
     const originalLink = await sidebar.getByRole('link').filter({ has: page.locator('svg') }).first().elementHandle()

@@ -92,8 +92,7 @@ export function GalleryShell({ isolated, children, appearance, category, item, o
   const navigateSection = (section: GalleryCategory) => go(() => onSection(section))
   const navigation = (label: string, compact?: boolean) => <SectionNavigation
     page={page} category={category} item={item} label={label} compact={compact}
-    onPageNavigate={navigatePage} onSection={navigateSection} onItem={id => go(() => onItem(id))}
-    onGroup={(section, group) => go(() => onSection(section), { group })} />
+    onPageNavigate={navigatePage} onSection={navigateSection} onItem={id => go(() => onItem(id))} />
   const siteNavigation = <SiteNavigation page={page} category={category} item={item} onPageNavigate={navigatePage} onSection={navigateSection} />
 
   return (

@@ -84,7 +84,7 @@ export default function Themes({ appearance, onAppearance }: { appearance: Appea
   const builtIn = builtInThemes.find(entry => entry.id === selectedId) ?? (theme ? undefined : builtInThemes[0])
   const preset = theme ? themePreset(theme) : brandPresets[builtIn!.id]
   const current = theme?.id ?? builtIn!.id
-  // A deleted theme's ID resolves to BBB, so BBB is then the one on the site.
+  // A deleted theme's ID resolves to Standard, so Standard is then the one on the site.
   const siteBrand = appearance.brand === 'soft' || themes.some(entry => entry.id === appearance.brand) ? appearance.brand : 'bbb'
   const onSite = siteBrand === current
   const ready = review?.brand === preset && review.ready
@@ -125,7 +125,7 @@ export default function Themes({ appearance, onAppearance }: { appearance: Appea
     if (wasOnSite) onAppearance({ ...appearance, brand: 'bbb' })
     setRemoved({ theme, index, onSite: wasOnSite })
     setSelectedId(themes[index + 1]?.id ?? themes[index - 1]?.id ?? 'bbb')
-    setStatus(`${theme.name} was deleted.${wasOnSite ? ' The site is back on BBB.' : ''}`)
+    setStatus(`${theme.name} was deleted.${wasOnSite ? ' The site is back on Standard.' : ''}`)
   }
   function undo() {
     if (!removed) return
@@ -232,7 +232,7 @@ export default function Themes({ appearance, onAppearance }: { appearance: Appea
         <Section id="theme-shape" title="Shape & type" description="How round corners are, and the fonts for headings and everything else.">
           {theme ? <div className="theme-shape">
             <Slider label="Corner roundness" minValue={0} maxValue={2} step={0.05} value={theme.seeds.roundness}
-              formatOptions={{ style: 'percent' }} hint="100% is BBB’s default. 0% is square."
+              formatOptions={{ style: 'percent' }} hint="100% matches the Standard theme. 0% is square."
               onChange={roundness => setSeeds({ roundness: roundness as number })} />
             <Select label="Heading font" value={theme.seeds.headingFont} options={fontOptions} onChange={id => setSeeds({ headingFont: id as FontId })} />
             <Select label="Body font" value={theme.seeds.bodyFont} options={fontOptions} onChange={id => setSeeds({ bodyFont: id as FontId })} />
