@@ -18,14 +18,14 @@ export const starters: Starter[] = [
   starter('forest', 'Forest', 'Deep green on cream, with a bookish serif.', {
     accent: '#2f6b4f', support: '#8a5a1f', neutral: 'warm', tint: 0.6, sidebar: 'dark', success: '#4d7c0f', warning: '#b7791f', danger: '#b4432f',
     roundness: 0.6, headingFont: 'fraunces', bodyFont: 'literata' }),
-  starter('ember', 'Ember', 'Vermilion and slate on warm sand.', {
-    accent: '#e4572e', support: '#3d405b', neutral: 'warm', tint: 0.45, sidebar: 'match', success: '#2a9d8f', warning: '#e9a23b', danger: '#9b2226',
+  starter('ember', 'Ember', 'Vermilion pop on cool slate greys.', {
+    accent: '#e4572e', support: '#3d405b', neutral: 'cool', tint: 0.12, sidebar: 'match', success: '#2a9d8f', warning: '#e9a23b', danger: '#9b2226',
     roundness: 1.3, headingFont: 'bricolage', bodyFont: 'dm-sans' }),
   starter('ocean', 'Ocean', 'Cobalt and teal on icy blue.', {
     accent: '#0369a1', support: '#0d9488', neutral: 'cool', tint: 0.55, sidebar: 'accent', success: '#059669', warning: '#d97706', danger: '#e11d48',
     roundness: 0.9, headingFont: 'space-grotesk', bodyFont: 'dm-sans' }),
-  starter('grape', 'Grape', 'Violet with a pink spark, very soft.', {
-    accent: '#7c3aed', support: '#db2777', neutral: 'tinted', tint: 0.5, sidebar: 'tinted', success: '#16a34a', warning: '#ca8a04', danger: '#be123c',
+  starter('grape', 'Grape', 'Deep plum panel, crisp white, a pink spark.', {
+    accent: '#7c3aed', support: '#db2777', neutral: 'pure', tint: 0, sidebar: 'accent', success: '#16a34a', warning: '#ca8a04', danger: '#be123c',
     roundness: 1.5, headingFont: 'parkinsans', bodyFont: 'dm-sans' }),
   starter('rose', 'Rose', 'Blush paper, pill shapes, a soft serif.', {
     accent: '#e11d74', support: '#7c3aed', neutral: 'tinted', tint: 0.75, sidebar: 'match', success: '#0d9488', warning: '#ea580c', danger: '#b91c1c',
@@ -33,11 +33,11 @@ export const starters: Starter[] = [
   starter('citrus', 'Citrus', 'Sharp yellow and navy, set in mono.', {
     accent: '#facc15', support: '#1e3a8a', neutral: 'cool', tint: 0.1, sidebar: 'dark', success: '#65a30d', warning: '#f97316', danger: '#dc2626',
     roundness: 0.2, headingFont: 'martian-mono', bodyFont: 'space-grotesk' }),
-  starter('mint', 'Mint', 'Fresh green and indigo, round and airy.', {
-    accent: '#10b981', support: '#6366f1', neutral: 'cool', tint: 0.4, sidebar: 'accent', success: '#0f766e', warning: '#d97706', danger: '#e11d48',
+  starter('mint', 'Mint', 'Seafoam wash, teal ink, round and airy.', {
+    accent: '#0d8a6f', support: '#6366f1', neutral: 'tinted', tint: 0.45, sidebar: 'tinted', success: '#15803d', warning: '#c2410c', danger: '#e11d48',
     roundness: 1.7, headingFont: 'bricolage', bodyFont: 'onest' }),
   starter('sand', 'Sand', 'Ochre on parchment, quiet and classic.', {
-    accent: '#a16207', support: '#0f766e', neutral: 'warm', tint: 0.95, sidebar: 'tinted', success: '#3f6212', warning: '#c2410c', danger: '#991b1b',
+    accent: '#a16207', support: '#0f766e', neutral: 'warm', tint: 0.7, sidebar: 'tinted', success: '#3f6212', warning: '#c2410c', danger: '#991b1b',
     roundness: 0.45, headingFont: 'georgia', bodyFont: 'dm-sans' }),
   starter('graphite', 'Graphite', 'Square, monochrome, editorial.', {
     accent: '#18181b', support: '#2563eb', neutral: 'pure', tint: 0, sidebar: 'match', success: '#3f6212', warning: '#92400e', danger: '#991b1b',

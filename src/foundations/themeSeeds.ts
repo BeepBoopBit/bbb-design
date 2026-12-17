@@ -238,11 +238,14 @@ function palette(seeds: ThemeSeeds, mode: 'light' | 'dark'): ThemeTokens {
 function sidebarFamily(style: SidebarStyle, mode: 'light' | 'dark', accent: Lch, tone: { h: number; c: number }, accentFill: string): ThemeTokens {
   if (style === 'match') return {}
   const dark = mode === 'dark'
+  // Oranges and yellows read far more saturated than blues at the same chroma: wash them out further.
+  const warmth = accent.h > 30 && accent.h < 115 ? 0.55 : 1
   const bgBase: Lch = style === 'tinted'
-    ? (dark ? at(accent, 0.24, Math.min(accent.c * 0.45, 0.07)) : at(accent, 0.92, Math.min(accent.c * 0.35, 0.06)))
+    ? (dark ? at(accent, 0.24, Math.min(accent.c * 0.45, 0.07) * warmth) : at(accent, 0.92, Math.min(accent.c * 0.35, 0.06) * warmth))
     : style === 'dark'
     ? { l: dark ? 0.12 : 0.21, c: Math.min(tone.c * 1.5, 0.03), h: tone.h }
-    : (dark ? at(accent, 0.38, 0.13) : toLch(hexToRgb(accentFill)))
+    // A deep shade of the accent: a bright accent as a whole panel reads as neon, and pale text needs depth.
+    : (dark ? at(accent, 0.36, Math.min(accent.c, 0.12)) : at(accent, Math.min(toLch(hexToRgb(accentFill)).l, 0.44), Math.min(accent.c, 0.13)))
   const darkInk = hex({ l: 0.18, c: Math.min(bgBase.c * 0.3, 0.03), h: bgBase.h })
   const paleInk = hex({ l: 0.97, c: Math.min(bgBase.c * 0.15, 0.01), h: bgBase.h })
   const lightText = contrast(hex(bgBase), paleInk) >= contrast(hex(bgBase), darkInk)
