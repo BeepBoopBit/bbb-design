@@ -50,7 +50,7 @@ test('brand contracts reject incomplete, misspelled, circular and unsafe values;
     const seeded = [...starters.map(starter => starter.seeds), ...Array.from({ length: 40 }, (_, i) => {
       const hex = (n: number) => `#${((n * 2654435761) >>> 8 & 0xffffff).toString(16).padStart(6, '0')}`
       return { ...defaultSeeds, accent: hex(i * 5 + 1), support: hex(i * 5 + 2), success: hex(i * 5 + 3), warning: hex(i * 5 + 4), danger: hex(i * 5 + 5),
-        neutral: (['pure', 'cool', 'warm', 'tinted'] as const)[i % 4], roundness: (i % 5) / 2 }
+        neutral: (['pure', 'cool', 'warm', 'tinted'] as const)[i % 4], tint: (i % 5) / 4, roundness: (i % 5) / 2 }
     })].map((seeds, i) => brandFromSeeds({ id: `seeded-${i}`, name: 'Seeded', seeds }))
     return {
       defaults: [bbbBrand, softBrand, custom, fieldnotes].map(brand => validateBrand(brand)),

@@ -9,24 +9,39 @@ import { validateBrand } from '../../foundations/brandValidation'
 export type StudioTheme = { id: string; name: string; seeds: ThemeSeeds; overrides: ThemeOverrides }
 
 export type Starter = { id: string; name: string; description: string; seeds: ThemeSeeds }
-const outcomes = { success: '#15803d', warning: '#a16207', danger: '#cf2626' }
+const starter = (id: string, name: string, description: string, seeds: ThemeSeeds): Starter => ({ id, name, description, seeds })
+// Each starter differs in every dimension: accent family, greys, paper, outcomes, shape, and type.
 export const starters: Starter[] = [
-  { id: 'periwinkle', name: 'Periwinkle', description: 'Calm violet-blue on cool mist.',
-    seeds: { ...defaultSeeds, ...outcomes, accent: '#555de3', support: '#007785', neutral: 'tinted', roundness: 1.15 } },
-  { id: 'forest', name: 'Forest', description: 'Deep green, warm paper, a bookish serif.',
-    seeds: { ...defaultSeeds, ...outcomes, accent: '#2f6b4f', support: '#2b6cb0', neutral: 'warm', roundness: 0.8, headingFont: 'fraunces', bodyFont: 'dm-sans' } },
-  { id: 'ember', name: 'Ember', description: 'Bright vermilion with warm greys.',
-    seeds: { ...defaultSeeds, ...outcomes, accent: '#e4572e', support: '#1d6fa3', neutral: 'warm', roundness: 1.25, headingFont: 'bricolage', bodyFont: 'onest' } },
-  { id: 'ocean', name: 'Ocean', description: 'Teal and indigo, crisp and cool.',
-    seeds: { ...defaultSeeds, ...outcomes, accent: '#0e7490', support: '#4f46e5', neutral: 'cool', roundness: 0.9, headingFont: 'space-grotesk', bodyFont: 'dm-sans' } },
-  { id: 'grape', name: 'Grape', description: 'Rich violet with tinted neutrals.',
-    seeds: { ...defaultSeeds, ...outcomes, accent: '#7c3aed', support: '#0891b2', neutral: 'tinted', roundness: 1.4 } },
-  { id: 'rose', name: 'Rose', description: 'Playful pink, very round.',
-    seeds: { ...defaultSeeds, ...outcomes, accent: '#db2777', support: '#2563eb', neutral: 'warm', roundness: 1.8, headingFont: 'bricolage', bodyFont: 'dm-sans' } },
-  { id: 'citrus', name: 'Citrus', description: 'Sunny yellow with dark text on its buttons.',
-    seeds: { ...defaultSeeds, ...outcomes, accent: '#f5c518', support: '#0f766e', neutral: 'warm', roundness: 1, headingFont: 'space-grotesk', bodyFont: 'onest' } },
-  { id: 'graphite', name: 'Graphite', description: 'Square, monochrome, editorial.',
-    seeds: { ...defaultSeeds, ...outcomes, accent: '#27272a', support: '#2563eb', neutral: 'pure', roundness: 0.3, headingFont: 'literata', bodyFont: 'system' } },
+  starter('periwinkle', 'Periwinkle', 'Calm violet-blue on cool mist.', {
+    accent: '#555de3', support: '#0e7490', neutral: 'tinted', tint: 0.35, success: '#15803d', warning: '#b45309', danger: '#dc2626',
+    roundness: 1.15, headingFont: 'parkinsans', bodyFont: 'onest' }),
+  starter('forest', 'Forest', 'Deep green on cream, with a bookish serif.', {
+    accent: '#2f6b4f', support: '#8a5a1f', neutral: 'warm', tint: 0.6, success: '#4d7c0f', warning: '#b7791f', danger: '#b4432f',
+    roundness: 0.6, headingFont: 'fraunces', bodyFont: 'literata' }),
+  starter('ember', 'Ember', 'Vermilion and slate on warm sand.', {
+    accent: '#e4572e', support: '#3d405b', neutral: 'warm', tint: 0.45, success: '#2a9d8f', warning: '#e9a23b', danger: '#9b2226',
+    roundness: 1.3, headingFont: 'bricolage', bodyFont: 'dm-sans' }),
+  starter('ocean', 'Ocean', 'Cobalt and teal on icy blue.', {
+    accent: '#0369a1', support: '#0d9488', neutral: 'cool', tint: 0.55, success: '#059669', warning: '#d97706', danger: '#e11d48',
+    roundness: 0.9, headingFont: 'space-grotesk', bodyFont: 'dm-sans' }),
+  starter('grape', 'Grape', 'Violet with a pink spark, very soft.', {
+    accent: '#7c3aed', support: '#db2777', neutral: 'tinted', tint: 0.5, success: '#16a34a', warning: '#ca8a04', danger: '#be123c',
+    roundness: 1.5, headingFont: 'parkinsans', bodyFont: 'dm-sans' }),
+  starter('rose', 'Rose', 'Blush paper, pill shapes, a soft serif.', {
+    accent: '#e11d74', support: '#7c3aed', neutral: 'tinted', tint: 0.75, success: '#0d9488', warning: '#ea580c', danger: '#b91c1c',
+    roundness: 2, headingFont: 'fraunces', bodyFont: 'onest' }),
+  starter('citrus', 'Citrus', 'Sharp yellow and navy, set in mono.', {
+    accent: '#facc15', support: '#1e3a8a', neutral: 'cool', tint: 0.1, success: '#65a30d', warning: '#f97316', danger: '#dc2626',
+    roundness: 0.2, headingFont: 'martian-mono', bodyFont: 'space-grotesk' }),
+  starter('mint', 'Mint', 'Fresh green and indigo, round and airy.', {
+    accent: '#10b981', support: '#6366f1', neutral: 'cool', tint: 0.4, success: '#0f766e', warning: '#d97706', danger: '#e11d48',
+    roundness: 1.7, headingFont: 'bricolage', bodyFont: 'onest' }),
+  starter('sand', 'Sand', 'Ochre on parchment, quiet and classic.', {
+    accent: '#a16207', support: '#0f766e', neutral: 'warm', tint: 0.95, success: '#3f6212', warning: '#c2410c', danger: '#991b1b',
+    roundness: 0.45, headingFont: 'georgia', bodyFont: 'dm-sans' }),
+  starter('graphite', 'Graphite', 'Square, monochrome, editorial.', {
+    accent: '#18181b', support: '#2563eb', neutral: 'pure', tint: 0, success: '#3f6212', warning: '#92400e', danger: '#991b1b',
+    roundness: 0, headingFont: 'literata', bodyFont: 'system' }),
 ]
 
 /* ---------- storage ---------- */
@@ -49,6 +64,7 @@ export function readTheme(value: unknown): StudioTheme | null {
     seeds: {
       accent: color('accent'), support: color('support'), success: color('success'), warning: color('warning'), danger: color('danger'),
       neutral: ['pure', 'cool', 'warm', 'tinted'].includes(seeds.neutral as string) ? seeds.neutral as ThemeSeeds['neutral'] : 'pure',
+      tint: typeof seeds.tint === 'number' && Number.isFinite(seeds.tint) ? Math.min(1, Math.max(0, seeds.tint)) : defaultSeeds.tint,
       roundness: typeof seeds.roundness === 'number' && Number.isFinite(seeds.roundness) ? Math.min(2, Math.max(0, seeds.roundness)) : 1,
       headingFont: isFontId(seeds.headingFont) ? seeds.headingFont : defaultSeeds.headingFont,
       bodyFont: isFontId(seeds.bodyFont) ? seeds.bodyFont : defaultSeeds.bodyFont,
@@ -138,14 +154,16 @@ export function readShareCode(code: string): StudioTheme | null {
 /* ---------- moving presets in and out ---------- */
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').replace(/^(\d)/, 't-$1') || 'my-theme'
 /** The preset other apps import: named after the theme rather than its local ID. */
-export function exportPreset(theme: StudioTheme) {
-  return brandFromSeeds({ ...theme, id: slug(theme.name) })
+/** Studio exports also carry their seeds. ThemeProvider ignores them; importing restores them exactly. */
+export type StudioPreset = BrandPreset & { studio?: { seeds?: unknown } }
+export function exportPreset(theme: StudioTheme): StudioPreset {
+  return { ...brandFromSeeds({ ...theme, id: slug(theme.name) }), studio: { seeds: theme.seeds } }
 }
 /**
  * A preset from elsewhere becomes a studio theme. The seeds that reproduce it most closely are
  * worked out first; every token that still differs is kept as a hand-set value, so nothing is lost.
  */
-export function themeFromPreset(preset: BrandPreset): StudioTheme {
+export function themeFromPreset(preset: StudioPreset): StudioTheme {
   const light = brandTokens(preset, 'light')
   const pick = (token: keyof ThemeTokens, fallback: string) => {
     const value = light[token]
@@ -167,8 +185,11 @@ export function themeFromPreset(preset: BrandPreset): StudioTheme {
   }
   const differing = (from: ThemeTokens, to: ThemeTokens) =>
     Object.fromEntries(Object.entries(to).filter(([key, value]) => from[key as keyof ThemeTokens] !== value)) as ThemeTokens
-  const candidates = (['pure', 'cool', 'warm', 'tinted'] as const).map(neutral => {
-    const seeds = { ...base, neutral }
+  // Seeds saved with a studio export, when present and readable; otherwise the closest neutral and tint.
+  const saved = preset.studio?.seeds ? readTheme({ id: 'my-import', name: preset.name, seeds: preset.studio.seeds })?.seeds : undefined
+  const tries: ThemeSeeds[] = saved ? [saved] : (['pure', 'cool', 'warm', 'tinted'] as const)
+    .flatMap(neutral => Array.from({ length: 21 }, (_, i) => ({ ...base, neutral, tint: i / 20 })))
+  const candidates = tries.map(seeds => {
     const generated = brandFromSeeds({ id: 'import', name: preset.name, seeds })
     const overrides = {
       tokens: differing(generated.tokens, preset.tokens),

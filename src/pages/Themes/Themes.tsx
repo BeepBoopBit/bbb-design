@@ -45,11 +45,18 @@ function Section({ id, title, description, children }: { id: string; title: stri
   </section>
 }
 
-function Swatches({ preset, mode }: { preset: BrandPreset; mode: 'light' | 'dark' }) {
-  // Aliases resolve inside the theme's own boundary.
-  return <ThemeProvider brand={preset} mode={mode} className="theme-swatches" aria-hidden="true">
-    {(['--bbb-color-accent', '--bbb-color-accent-subtle', '--bbb-color-supporting', '--bbb-color-canvas', '--bbb-color-text', '--bbb-color-success', '--bbb-color-warning', '--bbb-color-danger'] as const)
-      .map(token => <i key={token} style={{ background: `var(${token})` }} />)}
+/** A miniature of the theme: its paper, heading font, a button in its shape, a chip, and its outcome colors. */
+function ThemeThumbnail({ preset, mode }: { preset: BrandPreset; mode: 'light' | 'dark' }) {
+  return <ThemeProvider brand={preset} mode={mode} className="theme-thumb" aria-hidden="true">
+    <span className="theme-thumb__surface">
+      <span className="theme-thumb__heading">Aa</span>
+      <span className="theme-thumb__lines"><i /><i /></span>
+    </span>
+    <span className="theme-thumb__row">
+      <span className="theme-thumb__button">Save</span>
+      <span className="theme-thumb__chip">Today</span>
+      <span className="theme-thumb__dots"><i data-tone="support" /><i data-tone="success" /><i data-tone="warning" /><i data-tone="danger" /></span>
+    </span>
   </ThemeProvider>
 }
 
@@ -86,10 +93,10 @@ export default function Themes({ appearance, onAppearance }: { appearance: Appea
     url.searchParams.delete('share')
     window.history.replaceState(window.history.state, '', url)
   }, [])
+  // Every card shows its theme's heading font, so the studio loads them all.
   useEffect(() => {
-    if (theme) loadThemeFonts(theme.seeds)
-    if (incoming) loadThemeFonts(incoming.seeds)
-  }, [theme, incoming])
+    for (const entry of [...starters, ...themes, ...(incoming ? [incoming] : [])]) loadThemeFonts(entry.seeds)
+  }, [themes, incoming])
 
   function update(patch: Partial<StudioTheme>) {
     if (!theme) return
@@ -132,7 +139,7 @@ export default function Themes({ appearance, onAppearance }: { appearance: Appea
     <li key={id}>
       <button type="button" className="theme-card" aria-pressed={current === id}
         onClick={() => { setSelectedId(id); setStatus('') }}>
-        <Swatches preset={cardPreset} mode={mode} />
+        <ThemeThumbnail preset={cardPreset} mode={mode} />
         <span className="theme-card__name">{name}</span>
         <span className="theme-card__detail">{detail}</span>
       </button>
@@ -147,7 +154,7 @@ export default function Themes({ appearance, onAppearance }: { appearance: Appea
 
     {incoming && <Banner tone="info" title={`Someone shared “${incoming.name}” with you`} onDismiss={() => setIncoming(null)} dismissLabel="Dismiss shared theme"
       actions={<Button size="sm" onPress={() => { add(incoming, '{name} was added to your themes.'); setIncoming(null) }}>Add to my themes</Button>}>
-      <Swatches preset={themePreset(incoming)} mode={mode} />
+      <ThemeThumbnail preset={themePreset(incoming)} mode={mode} />
     </Banner>}
 
     <Section id="theme-library" title="Your themes" description="Pick a theme to edit it. Using one on the site changes every page, including the demo product.">
@@ -164,7 +171,7 @@ export default function Themes({ appearance, onAppearance }: { appearance: Appea
           return <li key={starter.id}>
             <button type="button" className="theme-card theme-card--starter" aria-label={`Create a theme from ${starter.name}`}
               onClick={() => add({ id: newThemeId(), name: starter.name, seeds: starter.seeds, overrides: { tokens: {}, light: {}, dark: {} } }, '{name} is ready to edit.')}>
-              <Swatches preset={starterPreset} mode={mode} />
+              <ThemeThumbnail preset={starterPreset} mode={mode} />
               <span className="theme-card__name">{starter.name}<Icon name="plus" /></span>
               <span className="theme-card__detail">{starter.description}</span>
             </button>
@@ -199,7 +206,7 @@ export default function Themes({ appearance, onAppearance }: { appearance: Appea
           </>}
         </div>
 
-        <Section id="theme-colors" title="Colors" description="Five seeds and a grey. Hover, pressed, subtle, and dark-mode shades are worked out for you, then nudged until text stays readable.">
+        <Section id="theme-colors" title="Colors" description="Five seeds, a grey, and how colored the paper is. Hover, pressed, subtle, and dark-mode shades are worked out for you, then nudged until text stays readable.">
           {theme ? <div className="theme-seeds">
             <SeedColorField label="Accent" hint="Primary buttons, selection, focus." value={theme.seeds.accent} onChange={accent => setSeeds({ accent })} />
             <SeedColorField label="Supporting" hint="Information and current navigation." value={theme.seeds.support} onChange={support => setSeeds({ support })} />
@@ -209,6 +216,10 @@ export default function Themes({ appearance, onAppearance }: { appearance: Appea
             <SegmentedControl label="Greys" value={theme.seeds.neutral} onChange={neutral => setSeeds({ neutral: neutral as NeutralTone })} options={[
               { value: 'pure', label: 'Pure' }, { value: 'cool', label: 'Cool' }, { value: 'warm', label: 'Warm' }, { value: 'tinted', label: 'Tinted' },
             ]} />
+            <Slider label="Background tint" minValue={0} maxValue={1} step={0.05} value={theme.seeds.tint} formatOptions={{ style: 'percent' }}
+              disabled={theme.seeds.neutral === 'pure'}
+              hint={theme.seeds.neutral === 'pure' ? 'Pure greys have no tint. Choose Cool, Warm, or Tinted.' : 'From nearly grey to clearly colored paper. Text contrast is kept either way.'}
+              onChange={tint => setSeeds({ tint: tint as number })} />
           </div> : <p className="theme-note">Duplicate {builtIn!.name} to choose its colors.</p>}
         </Section>
 

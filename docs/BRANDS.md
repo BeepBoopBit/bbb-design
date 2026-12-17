@@ -129,8 +129,10 @@ BBB or Soft, then:
 3. **Use on site** applies the theme to every page, including the demo product. It
    is also listed in the appearance menu, next to BBB and Soft.
 4. Export JSON (a preset for `ThemeProvider` or `createBrand()`) or scoped CSS once
-   the contrast checks pass, or copy a share link. Importing a preset works out the
-   closest seeds and keeps every other token as a hand-set value.
+   the contrast checks pass, or copy a share link. Studio exports also carry
+   `studio.seeds`, which ThemeProvider ignores, so importing one restores its seeds
+   exactly. For other presets the studio works out the closest seeds and keeps every
+   other token as a hand-set value.
 
 Themes are kept in this browser's local storage (`bbb-themes-v1`), any number of
 them, and sync between open tabs. Deleting the theme the site uses returns it to

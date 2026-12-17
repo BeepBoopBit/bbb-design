@@ -10,6 +10,8 @@ export type ThemeSeeds = {
   accent: string
   support: string
   neutral: NeutralTone
+  /** How much the greys lean toward their tone, from 0 (nearly grey) to 1 (clearly colored paper). */
+  tint: number
   success: string
   warning: string
   danger: string
@@ -36,7 +38,7 @@ export const themeFonts = {
 export const isFontId = (value: unknown): value is FontId => typeof value === 'string' && value in themeFonts
 
 export const defaultSeeds: ThemeSeeds = {
-  accent: '#18181b', support: '#2563eb', neutral: 'pure',
+  accent: '#18181b', support: '#2563eb', neutral: 'pure', tint: 0.2,
   success: '#15803d', warning: '#a16207', danger: '#cf2626',
   roundness: 1, headingFont: 'parkinsans', bodyFont: 'onest',
 }
@@ -108,10 +110,11 @@ const shift = (color: Lch, l: number, c = color.c): Lch => ({ ...color, l: Math.
 const at = (color: Lch, l: number, chroma: number): Lch => ({ l, c: Math.min(color.c, chroma), h: color.h })
 
 /* ---------- palette ---------- */
-function neutralFor(tone: NeutralTone, accent: Lch) {
-  if (tone === 'cool') return { h: 255, c: 0.012 }
-  if (tone === 'warm') return { h: 70, c: 0.013 }
-  if (tone === 'tinted') return { h: accent.h, c: Math.min(accent.c * 0.14, 0.022) }
+function neutralFor(tone: NeutralTone, accent: Lch, tint: number) {
+  const c = 0.004 + Math.min(1, Math.max(0, tint)) * 0.04
+  if (tone === 'cool') return { h: 250, c }
+  if (tone === 'warm') return { h: 75, c }
+  if (tone === 'tinted') return { h: accent.h, c: Math.min(c, accent.c * 0.5) }
   return { h: 0, c: 0 }
 }
 
@@ -121,8 +124,8 @@ function palette(seeds: ThemeSeeds, mode: 'light' | 'dark'): ThemeTokens {
   const success = toLch(hexToRgb(seeds.success))
   const warning = toLch(hexToRgb(seeds.warning))
   const danger = toLch(hexToRgb(seeds.danger))
-  const tone = neutralFor(seeds.neutral, accent)
-  const n = (l: number, scale = 1) => hex({ l, c: tone.c * scale, h: tone.h })
+  const tone = neutralFor(seeds.neutral, accent, seeds.tint)
+  const n = (l: number, scale = 1) => hex({ l, c: Math.min(tone.c * scale, 0.05), h: tone.h })
   const dark = mode === 'dark'
   const away: -1 | 1 = dark ? 1 : -1 // foregrounds move this way to gain contrast
 
