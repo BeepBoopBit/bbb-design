@@ -158,7 +158,7 @@ try {
       await page.getByRole('textbox', { name: 'Release notes' }).fill('A copied-source update')
       await page.getByRole('button', { name: 'Build my log' }).click()
       await expect(page.getByRole('region', { name: 'Local project log' })).toContainText('A copied-source update')
-      await expect(page.getByRole('heading', { level: 1 })).toContainText('Small updates.')
+      await expect(page.getByRole('heading', { level: 1 })).toContainText('Release notes.')
       await page.goto(`${url}/?landing=artist`)
       const project = page.getByRole('button', { name: 'Explore the garden' })
       await project.click()
