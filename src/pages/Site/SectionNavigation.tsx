@@ -31,17 +31,17 @@ export type SectionNavigationProps = {
 export function SectionNavigation({ page, category, item, label, compact, onSection, onItem, onPageNavigate }: SectionNavigationProps) {
   const current = pageSection(page, category)
   if (!current) return null
+  // One structure in both states: each group is an icon-led section, so collapsing to the
+  // rail keeps every icon where it was and only folds the text away.
+  const className = compact ? undefined : 'site-section-navigation'
   if (current === 'getting-started') {
-    return compact
-      ? <SidebarNavigation label={label} compact groups={[{ id: 'guide', items: [{ ...guideGroups[0], label: 'Guide', children: guideGroups[0].items }] }]} />
-      : <SidebarNavigation label={label} groups={guideGroups} className="site-section-navigation" />
+    return <SidebarNavigation label={label} compact={compact} className={className}
+      groups={[{ id: 'guide', items: [{ id: 'guide', label: 'Guide', icon: 'file-text', children: guideGroups[0].items }] }]} />
   }
   if (current === 'themes') {
-    // The studio is one page: its parts link to their headings, the rail shows one icon for each.
-    const items = studioSections.map(part => ({ id: part.id, label: part.label, href: `#${part.id}`, ...(compact ? { icon: part.icon } : {}) }))
-    return compact
-      ? <SidebarNavigation label={label} compact groups={[{ id: 'studio', items }]} />
-      : <SidebarNavigation label={label} groups={[{ id: 'studio', label: 'Theme studio', items }]} className="site-section-navigation" />
+    // The studio is one page: its parts link to their headings.
+    const items = studioSections.map(part => ({ id: part.id, label: part.label, href: `#${part.id}`, icon: part.icon }))
+    return <SidebarNavigation label={label} compact={compact} className={className} groups={[{ id: 'studio', label: 'Theme studio', items }]} />
   }
   const section = sections[current]
   const currentItem = isComponentPage(page) ? page : item
@@ -50,25 +50,12 @@ export function SectionNavigation({ page, category, item, label, compact, onSect
     else if (isComponentPage(id)) onPageNavigate(id)
     else onItem(id)
   }
-  if (compact) {
-    // The rail: one icon per group, which opens that group's pages beside it.
-    return <SidebarNavigation label={label} compact currentId={currentItem ?? (page === 'gallery' ? 'overview' : undefined)}
-      groups={[{ id: 'groups', items: [
-        { id: 'overview', label: `${section.label} overview`, icon: 'layout-grid', href: sectionPath(section.id) },
-        ...section.groups.map(group => ({ id: group.id, label: group.label, icon: group.icon,
-          children: groupItems(group).map(entry => ({ id: entry.id, label: entry.name, href: examplePath(entry.id) })) })),
-      ] }]}
-      onNavigate={navigate} />
-  }
-  const groups: SidebarNavigationGroup[] = [
-    { id: 'overview', items: [{ id: 'overview', label: 'Overview', href: sectionPath(section.id) }] },
-    ...section.groups.map(group => ({
-      id: group.id,
-      label: group.label,
-      items: groupItems(group).map(entry => ({ id: entry.id, label: entry.name, href: examplePath(entry.id) })),
-    })),
-  ]
-  return <SidebarNavigation label={label} groups={groups} className="site-section-navigation"
+  return <SidebarNavigation label={label} compact={compact} className={className}
     currentId={currentItem ?? (page === 'gallery' ? 'overview' : undefined)}
+    groups={[
+      { id: 'overview', items: [{ id: 'overview', label: compact ? `${section.label} overview` : 'Overview', icon: 'layout-grid', href: sectionPath(section.id) }] },
+      { id: 'groups', items: section.groups.map(group => ({ id: group.id, label: group.label, icon: group.icon,
+        children: groupItems(group).map(entry => ({ id: entry.id, label: entry.name, href: examplePath(entry.id) })) })) },
+    ]}
     onNavigate={navigate} />
 }
