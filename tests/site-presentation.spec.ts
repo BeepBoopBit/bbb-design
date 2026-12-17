@@ -18,8 +18,8 @@ test('the homepage demonstrates editable, interactive BBB interfaces', async ({ 
   await expect(page.getByRole('status').filter({ hasText: 'Profile updated in this preview.' })).toBeVisible()
   await page.getByRole('switch', { name: 'Weekly digest' }).check()
   await expect(page.getByRole('switch', { name: 'Weekly digest' })).toBeChecked()
-  await page.getByRole('radiogroup', { name: 'Preview a brand' }).getByText('Studio · cool & precise', { exact: true }).click()
-  await expect(page.locator('.home-brand-preview')).toHaveAttribute('data-bbb-brand', 'studio')
+  await page.getByRole('radiogroup', { name: 'Preview a brand' }).getByText('Soft · periwinkle', { exact: true }).click()
+  await expect(page.locator('.home-brand-preview')).toHaveAttribute('data-bbb-brand', 'soft')
   await expect(page.locator('#root > [data-bbb-theme]')).toHaveAttribute('data-bbb-brand', 'bbb')
 })
 

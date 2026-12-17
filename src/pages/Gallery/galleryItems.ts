@@ -1,3 +1,9 @@
+import { FieldScenariosPreview } from './previews/FieldScenarios'
+import { NavigationScenariosPreview } from './previews/NavigationScenarios'
+import { DataScenariosPreview } from './previews/DataScenarios'
+import { ProductDemoPreview } from './previews/ProductDemo'
+import { AppShellPreview, PriorityCheckboxPreview, PriorityTaskRowPreview } from './previews/TodoPreviews'
+import { BrandLogoPreview, FilterGroupPreview, DocumentWorkspacePreview } from './previews/ExtraPreviews'
 import { ButtonGroupPreview, TogglePreview, ToggleGroupPreview, InputGroupPreview, CollapsiblePreview, DrawerPreview } from './previews/CompositionPreviews'
 import { MakerLandingPattern } from './patterns/MakerLandingPattern'
 import { ArtistPortfolioPattern } from './patterns/ArtistPortfolioPattern'
@@ -1122,5 +1128,69 @@ export const galleryItems: GalleryItem[] = [
     detail: 'Content placeholder',
     keywords: ['loading', 'placeholder', 'avatar'],
     Preview: SkeletonPreview, source: 'SkeletonPreview',
+  },
+  {
+    id: 'product-demo', name: 'A complete product', category: 'patterns',
+    description: 'Acme Tasks: a working app built only from BBB components. Open tasks, press ⌘K, switch theme and brand in Settings.',
+    detail: 'AppShell · command palette · inspector · toasts',
+    keywords: ['app', 'product', 'tasks', 'todo', 'shell', 'workspace', 'inspector', 'command', 'settings'],
+    Preview: ProductDemoPreview, source: 'ProductDemoPreview', wide: true,
+  },
+  {
+    id: 'field-styles-in-context', name: 'Field styles in context', category: 'patterns',
+    description: 'Each field style in the screen it is made for: a create form, a sign-in, a filter toolbar and inline editing.',
+    detail: 'Outlined · filled · subtle · plain',
+    keywords: ['form', 'field', 'sign in', 'filters', 'inline edit', 'outlined', 'filled', 'subtle', 'plain'],
+    Preview: FieldScenariosPreview, source: 'FieldScenariosPreview', wide: true,
+  },
+  {
+    id: 'navigation-in-context', name: 'Navigation in context', category: 'patterns',
+    description: 'Complete layouts: an app, a website, files, a setup wizard and a help center.',
+    detail: 'Sidebar · menu · breadcrumbs · tabs · tree · stepper',
+    keywords: ['navigation', 'sidebar', 'breadcrumbs', 'tabs', 'pagination', 'tree', 'toolbar', 'stepper', 'accordion'],
+    Preview: NavigationScenariosPreview, source: 'NavigationScenariosPreview', wide: true,
+  },
+  {
+    id: 'data-in-context', name: 'Data in context', category: 'patterns',
+    description: 'A Today list, a projects table with bulk actions, project details, and files.',
+    detail: 'Task rows · table · cards · media',
+    keywords: ['data', 'tasks', 'table', 'details', 'files', 'upload', 'bulk', 'cards'],
+    Preview: DataScenariosPreview, source: 'DataScenariosPreview', wide: true,
+  },
+  {
+    id: 'app-shell', name: 'App shell', category: 'components',
+    description: 'Sidebar on the chrome, an inset canvas, and an optional inspector.', detail: 'Collapsible rail · narrow sheet',
+    keywords: ['shell', 'layout', 'sidebar', 'inspector', 'canvas', 'app'],
+    Preview: AppShellPreview, source: 'AppShellPreview', wide: true,
+  },
+  {
+    id: 'checkbox-color', name: 'Colored checkbox', category: 'components',
+    description: 'Ring and fill from user data, such as task priority.', detail: 'Priority tokens',
+    keywords: ['checkbox', 'priority', 'color', 'task'],
+    Preview: PriorityCheckboxPreview, source: 'PriorityCheckboxPreview',
+  },
+  {
+    id: 'task-row-priority', name: 'Task row · priority', category: 'components',
+    description: 'Task cards with priority-colored checkboxes.', detail: 'Task row + colored checkbox',
+    keywords: ['task', 'priority', 'todo', 'row'],
+    Preview: PriorityTaskRowPreview, source: 'PriorityTaskRowPreview',
+  },
+  {
+    id: 'brand-logo', name: 'Brand logo', category: 'components',
+    description: 'The current brand wordmark.', detail: 'Wordmark · image logos',
+    keywords: ['logo', 'brand', 'wordmark'],
+    Preview: BrandLogoPreview, source: 'BrandLogoPreview',
+  },
+  {
+    id: 'filter-group', name: 'Filter group', category: 'components',
+    description: 'Quick views with counts.', detail: 'Pressed filters',
+    keywords: ['filter', 'views', 'counts'],
+    Preview: FilterGroupPreview, source: 'FilterGroupPreview',
+  },
+  {
+    id: 'document-workspace-component', name: 'Document workspace', category: 'components',
+    description: 'A library beside a document, with account access.', detail: 'Library · document · account',
+    keywords: ['document', 'library', 'workspace'],
+    Preview: DocumentWorkspacePreview, source: 'DocumentWorkspacePreview', wide: true,
   },
 ]

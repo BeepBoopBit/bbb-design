@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
-for (const brand of ['bbb', 'studio']) {
+for (const brand of ['bbb', 'soft']) {
   for (const mode of ['light', 'dark']) {
     test(`tooltips retain readable colors in ${brand} ${mode} regardless of stylesheet order`, async ({ page }) => {
       await page.addInitScript(appearance => {

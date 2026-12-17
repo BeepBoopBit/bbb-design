@@ -3,8 +3,8 @@ import { Alert } from '../../../components/Alert/Alert'
 import type { AlertTone } from '../../../components/Alert/Alert'
 import { Button } from '../../../components/Button/Button'
 import { Progress } from '../../../components/Progress/Progress'
-import { Select } from '../../../components/Select/Select'
 import { Skeleton } from '../../../components/Skeleton/Skeleton'
+import { Avatar } from '../../../components/Avatar/Avatar'
 import { ToastRegion } from '../../../components/Toast/ToastRegion'
 import { createToastQueue } from '../../../components/Toast/toastQueue'
 import './Previews.css'
@@ -17,23 +17,35 @@ const alerts: Record<AlertTone, { title: string; message: string }> = {
 }
 
 export function AlertPreview() {
-  const [tone, setTone] = useState<AlertTone>('info')
+  const [shown, setShown] = useState<{ id: number; tone: AlertTone }[]>([{ id: 0, tone: 'info' }])
+  const [next, setNext] = useState(1)
+  const show = (tone: AlertTone) => {
+    setShown(list => [{ id: next, tone }, ...list.filter(a => a.tone !== tone)])
+    setNext(n => n + 1)
+  }
+  const dismiss = (id: number) => setShown(list => list.filter(a => a.id !== id))
   return (
-    <div className="field-preview">
-      <Alert tone={tone} title={alerts[tone].title}>
-        {alerts[tone].message}
-      </Alert>
-      <Select
-        label="Message tone"
-        value={tone}
-        onChange={value => setTone(value as AlertTone)}
-        options={[
-          { id: 'info', label: 'Information' },
-          { id: 'success', label: 'Success' },
-          { id: 'warning', label: 'Warning' },
-          { id: 'danger', label: 'Error' },
-        ]}
-      />
+    <div className="alert-preview">
+      <div className="alert-preview__triggers" role="group" aria-label="Show an alert">
+        <Button size="sm" variant="secondary" onPress={() => show('info')}>Show info</Button>
+        <Button size="sm" variant="secondary" onPress={() => show('success')}>Show success</Button>
+        <Button size="sm" variant="secondary" onPress={() => show('warning')}>Show warning</Button>
+        <Button size="sm" variant="secondary" onPress={() => show('danger')}>Show error</Button>
+        {shown.length > 1 && <Button size="sm" variant="ghost" onPress={() => setShown([])}>Clear all</Button>}
+      </div>
+      <div className="alert-preview__page">
+        <p className="alert-preview__heading">Billing details</p>
+        <div className="alert-preview__messages">
+          {shown.map(a => (
+            <Alert key={a.id} tone={a.tone} title={alerts[a.tone].title} onDismiss={() => dismiss(a.id)}
+              actions={a.tone === 'danger' ? <Button size="sm" variant="secondary" onPress={() => show('success')}>Try again</Button> : undefined}>
+              {alerts[a.tone].message}
+            </Alert>
+          ))}
+          {!shown.length && <p className="preview-note">No messages. Use the buttons above to show one.</p>}
+        </div>
+        <div className="alert-preview__fake" aria-hidden="true"><span /><span /><span /></div>
+      </div>
     </div>
   )
 }
@@ -104,6 +116,12 @@ export function ProgressPreview() {
 
 export function SkeletonPreview() {
   const [loading, setLoading] = useState(true)
+  // Behave like a real request: placeholders while loading, then the content.
+  useEffect(() => {
+    if (!loading) return
+    const timer = setTimeout(() => setLoading(false), 2200)
+    return () => clearTimeout(timer)
+  }, [loading])
   return (
     <div className="field-preview">
       <div
@@ -122,14 +140,17 @@ export function SkeletonPreview() {
             </div>
           </>
         ) : (
-          <div className="preview-loaded-profile">
-            <strong>Alex Morgan</strong>
-            <span>A little more space for your next idea.</span>
-          </div>
+          <>
+            <Avatar name="Alex Morgan" size="lg" />
+            <div className="preview-loaded-profile">
+              <strong>Alex Morgan</strong>
+              <span>A little more space for your next idea.</span>
+            </div>
+          </>
         )}
       </div>
-      <Button variant="secondary" size="sm" onPress={() => setLoading(previous => !previous)}>
-        {loading ? 'Reveal content' : 'Show skeleton'}
+      <Button variant="secondary" size="sm" disabled={loading} onPress={() => setLoading(true)}>
+        {loading ? 'Loading…' : 'Reload profile'}
       </Button>
       <p className="preview-note" role="status">
         {loading ? 'Loading profile…' : 'Profile loaded.'}

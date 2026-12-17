@@ -109,7 +109,8 @@ for (const variant of ['outlined', 'subtle', 'plain'] as const) {
     await expect.poll(() => edge.evaluate(element => getComputedStyle(element).borderColor)).toBe(errorColor)
     expect((await edge.boundingBox())?.height).toBe(bounds?.height)
     expect((await edge.boundingBox())?.width).toBe(bounds?.width)
-    expect(await edge.evaluate(element => getComputedStyle(element).boxShadow)).toContain('inset')
+    // Focus keeps the same edge and adds an outer halo, so nothing inside moves.
+    expect(await edge.evaluate(element => getComputedStyle(element).boxShadow)).toContain('0px 0px 0px 3px')
     await input.fill('A considered detail')
     await expect(input).not.toHaveAttribute('aria-invalid', 'true')
   })
@@ -131,7 +132,7 @@ test('changing a complete form style keeps edits, validation, and saving intact'
   await expect(name).toHaveAttribute('aria-invalid', 'true')
 })
 
-for (const brand of ['bbb', 'studio']) for (const mode of ['light', 'dark']) {
+for (const brand of ['bbb', 'soft']) for (const mode of ['light', 'dark']) {
   test(`field variants and search reflow and pass accessibility checks in ${brand} ${mode}`, async ({ page }) => {
     test.setTimeout(120000)
     await page.addInitScript(({ brand, mode }) => localStorage.setItem('bbb-gallery-appearance', JSON.stringify({ brand, mode, density: 'comfortable' })), { brand, mode })
@@ -164,7 +165,7 @@ test('simple fields preserve long labels, RTL, translated clearing, and shared t
   const input = page.getByRole('searchbox', { name: 'Uncontrolled search' })
   const surface = input.locator('..').locator('..')
   expect((await surface.boundingBox())?.height).toBe(48)
-  expect(await surface.evaluate(element => getComputedStyle(element).borderRadius)).toBe('12px')
+  expect(await surface.evaluate(element => getComputedStyle(element).borderRadius)).toBe('14px') // --bbb-radius-md
   await page.getByRole('form').getByRole('button', { name: 'مسح البحث' }).click()
   await expect(input).toHaveValue('')
   await expect(input).toBeFocused()

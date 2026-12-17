@@ -86,7 +86,7 @@ export function BadgePreview() {
 }
 
 export function TextFieldPreview() {
-  const [variant, setVariant] = useState<FieldVariant>('filled')
+  const [variant, setVariant] = useState<FieldVariant>('outlined')
   const [value, setValue] = useState('')
   const [touched, setTouched] = useState(false)
   const error = touched && !value.trim() ? 'Enter a name to continue.' : undefined

@@ -5,7 +5,7 @@
 .utility-preview .bbb-segmented { flex-wrap: wrap; }
 
 .utility-preview__row > span { min-width: 0; overflow-wrap: anywhere; }
-.utility-preview .bbb-segmented .bbb-filters__option { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.utility-preview .bbb-segmented .bbb-segmented__option { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 .utility-preview .bbb-segmented__label { min-width: 0; }
 @container gallery-content (max-width: 36rem) {
   .utility-preview--surface { padding: var(--bbb-space-2); }

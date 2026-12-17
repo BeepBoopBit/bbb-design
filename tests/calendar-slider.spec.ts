@@ -151,7 +151,7 @@ for (const mode of ['light', 'dark']) {
     const restingShadow = await thumb.evaluate(element => getComputedStyle(element).boxShadow)
     await thumb.hover()
     await page.mouse.down()
-    await expect(thumb).toHaveCSS('scale', '1.08')
+    await expect(thumb).toHaveCSS('scale', '1.1')
     await expectBalancedTrack(slider)
     const dragShadow = await thumb.evaluate(element => {
       const probe = document.createElement('span')

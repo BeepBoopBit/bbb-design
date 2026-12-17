@@ -340,7 +340,7 @@ test('open overlays meet accessibility checks and fit a narrow viewport', async 
 test('new controls share brand tokens and respect reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.evaluate(() =>
-    document.querySelector<HTMLElement>('#root > [data-bbb-theme]')!.style.setProperty('--bbb-brand-ember', '#934627'),
+    document.querySelector<HTMLElement>('#root > [data-bbb-theme]')!.style.setProperty('--bbb-brand-accent', '#934627'),
   )
   await expect
     .poll(() =>
@@ -352,8 +352,7 @@ test('new controls share brand tokens and respect reduced motion', async ({ page
     .toBe('rgb(147, 70, 39)')
   expect(
     await page
-      .locator('.color-preview__swatch')
-      .last()
+      .locator('[title="--bbb-brand-accent"] .color-preview__swatch')
       .evaluate(el => getComputedStyle(el).backgroundColor),
   ).toBe('rgb(147, 70, 39)')
   expect(
@@ -408,32 +407,31 @@ test('field focus uses one edge and preserves validation color without moving th
   await expect(field).toHaveAttribute('aria-invalid', 'true')
   await field.focus()
   await field.hover()
+  // Invalid + focused: the danger edge stays, wrapped in a soft danger halo (no outline, no layout shift).
   await expect
     .poll(() => control.evaluate(el => getComputedStyle(el).borderColor))
-    .toBe('rgb(180, 64, 68)')
+    .toBe('rgb(207, 38, 38)')
   const style = await control.evaluate(el => ({
     outline: getComputedStyle(el).outlineStyle,
     shadow: getComputedStyle(el).boxShadow,
   }))
   expect(style.outline).toBe('none')
-  expect(style.shadow).toContain('inset')
-  await expect
-    .poll(() => control.evaluate(el => getComputedStyle(el).boxShadow))
-    .toContain('rgb(180, 64, 68)')
+  expect(style.shadow).toContain('0px 0px 0px 3px')
+  expect(style.shadow).not.toContain('inset')
   const focused = await control.boundingBox()
   expect(focused?.width).toBe(initial?.width)
   expect(focused?.height).toBe(initial?.height)
   await field.fill('A considered detail')
   await expect
     .poll(() => control.evaluate(el => getComputedStyle(el).borderColor))
-    .toBe('rgb(50, 116, 118)')
+    .toBe('rgb(24, 24, 27)')
   const textarea = page.getByRole('textbox', { name: 'A short note' })
   await textarea.focus()
   await page.keyboard.press('Tab')
   await textarea.focus()
   await expect
     .poll(() => textarea.locator('..').evaluate(el => getComputedStyle(el).borderColor))
-    .toBe('rgb(180, 64, 68)')
+    .toBe('rgb(207, 38, 38)')
   expect(await textarea.evaluate(el => getComputedStyle(el).outlineStyle)).toBe('none')
 })
 
@@ -559,7 +557,7 @@ test('filled fields preserve contrast preferences and scale without label overla
     .locator('.bbb-field__surface')
     .filter({ has: page.getByRole('textbox', { name: 'Full name' }) })
   await page.emulateMedia({ contrast: 'more', reducedMotion: 'reduce' })
-  expect(await surface.evaluate(el => getComputedStyle(el).borderColor)).toBe('rgb(139, 136, 129)')
+  expect(await surface.evaluate(el => getComputedStyle(el).borderColor)).toBe('rgb(138, 138, 147)')
   await name.focus()
   expect(await surface.evaluate(el => getComputedStyle(el).outlineStyle)).toBe('solid')
   await page.emulateMedia({ forcedColors: 'active' })

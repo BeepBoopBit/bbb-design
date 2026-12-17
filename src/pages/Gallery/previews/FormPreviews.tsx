@@ -9,7 +9,7 @@ import { FieldStylePicker } from '../components/FieldStylePicker'
 import './Previews.css'
 
 export function SelectPreview() {
-  const [variant, setVariant] = useState<FieldVariant>('filled')
+  const [variant, setVariant] = useState<FieldVariant>('outlined')
   const [priority, setPriority] = useState('normal')
   return (
     <form
@@ -104,7 +104,7 @@ export function RadioGroupPreview() {
 }
 
 export function TextareaPreview() {
-  const [variant, setVariant] = useState<FieldVariant>('filled')
+  const [variant, setVariant] = useState<FieldVariant>('outlined')
   const [note, setNote] = useState('')
   const [touched, setTouched] = useState(false)
   const [disabled, setDisabled] = useState(false)
@@ -137,7 +137,7 @@ const people = [
 ]
 
 export function ComboboxPreview() {
-  const [variant, setVariant] = useState<FieldVariant>('filled')
+  const [variant, setVariant] = useState<FieldVariant>('outlined')
   const [person, setPerson] = useState<string | null>(null)
   const [mode, setMode] = useState('default')
   return (

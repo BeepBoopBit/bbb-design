@@ -31,7 +31,7 @@ for (const [mode, width] of [['light', 1440], ['dark', 390]] as const) {
 
 for (const [brand, mode, density, width] of [
   ['bbb', 'light', 'comfortable', 1440], ['bbb', 'dark', 'compact', 390],
-  ['studio', 'light', 'compact', 1440], ['studio', 'dark', 'comfortable', 390],
+  ['soft', 'light', 'compact', 1440], ['soft', 'dark', 'comfortable', 390],
 ] as const) {
   test(`fields and sliders ${brand} ${mode} ${density} ${width}`, async ({ page }) => {
     await page.evaluate(preset => localStorage.setItem('bbb-gallery-appearance', JSON.stringify(preset)), { brand, mode, density })

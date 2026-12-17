@@ -158,7 +158,7 @@ export function MediaPreviewExample() {
   useLayoutEffect(() => {
     const style = getComputedStyle(ref.current!)
     const color = (token: string) => style.getPropertyValue(token).trim()
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><rect width="640" height="360" rx="32" fill="${color('--bbb-color-canvas')}"/><circle cx="220" cy="180" r="108" fill="${color('--bbb-brand-ember')}"/><path d="M330 72h170v216H330z" fill="${color('--bbb-brand-teal')}"/></svg>`
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><rect width="640" height="360" rx="32" fill="${color('--bbb-color-canvas')}"/><circle cx="220" cy="180" r="108" fill="${color('--bbb-brand-accent')}"/><path d="M330 72h170v216H330z" fill="${color('--bbb-brand-support')}"/></svg>`
     setArtwork(`data:image/svg+xml,${encodeURIComponent(svg)}`)
   }, [mode, brand, tokens])
   return <div ref={ref} className="utility-preview">{artwork && <MediaPreview src={failed ? '/missing-preview-image.png' : artwork} alt="BBB shapes in ember and teal" caption="A small study in balance." />}
@@ -169,5 +169,5 @@ export function CommandMenuPreview() {
   return <div className="utility-preview"><CommandPalette title="Workspace commands" trigger={<Button variant="secondary">Find a command</Button>}
     items={[{ id: 'gallery', label: 'Open Gallery', group: 'Navigate', href: '/gallery', description: 'Browse the complete library.' }, { id: 'new', label: 'New document', group: 'Actions', shortcut: ['⌘', 'N'] }, { id: 'export', label: 'Export collection', group: 'Actions', disabled: true }]}
     onAction={id => setMessage(id === 'new' ? 'A new document was created in this preview.' : 'Opening Gallery.')} />
-    <p role="status">{message}</p><Link href="/gallery?item=command-palette">Explore the command palette</Link></div>
+    <p role="status">{message}</p><Link href="#overlays">Explore the command palette</Link></div>
 }

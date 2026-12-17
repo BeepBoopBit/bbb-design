@@ -3,16 +3,16 @@ import { Icon } from '../../../components/Icon/Icon'
 import './Previews.css'
 
 const colors = [
-  { name: 'Ink', token: '--bbb-color-text' },
-  { name: 'Sand', token: '--bbb-color-surface-warm' },
-  { name: 'Pearl', token: '--bbb-color-canvas' },
-  { name: 'Teal', token: '--bbb-color-supporting' },
-  { name: 'Ember', token: '--bbb-color-accent' },
+  { name: 'Ink', token: '--bbb-brand-ink' },
+  { name: 'Accent', token: '--bbb-brand-accent' },
+  { name: 'Support', token: '--bbb-brand-support' },
+  { name: 'Tint', token: '--bbb-brand-tint' },
+  { name: 'Paper', token: '--bbb-brand-paper' },
 ]
 
 export function ColorPreview() {
   return (
-    <ul className="color-preview" aria-label="BBB brand colors: ink, sand, pearl, teal, and ember">
+    <ul className="color-preview" aria-label="Brand swatches: ink, accent, support, tint, and paper">
       {colors.map(({ name, token }) => (
         <li key={token} title={token}>
           <span

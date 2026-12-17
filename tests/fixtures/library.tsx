@@ -18,7 +18,7 @@ export function Fixture() {
   const [value, setValue] = useState('one')
   const select = useRef<HTMLSelectElement>(null)
   const variant = (params.get('variant') ?? 'filled') as FieldVariant
-  return <ThemeProvider mode={params.get('mode') === 'dark' ? 'dark' : 'light'} brand={params.get('brand') === 'studio' ? 'studio' : 'bbb'} density={params.get('density') === 'compact' ? 'compact' : 'comfortable'} locale={params.get('locale') ?? 'en-US'}>
+  return <ThemeProvider mode={params.get('mode') === 'dark' ? 'dark' : 'light'} brand={params.get('brand') === 'soft' ? 'soft' : 'bbb'} density={params.get('density') === 'compact' ? 'compact' : 'comfortable'} locale={params.get('locale') ?? 'en-US'}>
     <main style={{ display: 'grid', gap: 'var(--bbb-space-6)', padding: 'var(--bbb-space-4)', maxWidth: '42rem', margin: 'auto' }}>
       <h1>Library controls</h1>
       <Button variant="secondary">Before navigation</Button>

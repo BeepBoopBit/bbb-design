@@ -24,20 +24,20 @@ test('appearance persists, scoped brands reach portals, and CSS exports contain 
   await page.getByRole('button', { name: 'Close popover' }).click()
   await expect(page.locator('#root > [data-bbb-theme]')).toHaveAttribute('data-bbb-mode', 'dark')
   const themes = await example(page, 'Themes', 'Themes')
-  const studio = themes.getByRole('group', { name: 'Studio theme preview' })
-  await studio.getByRole('button', { name: 'New idea' }).click()
-  const dialog = page.getByRole('dialog', { name: 'Studio theme details' })
+  const soft = themes.getByRole('group', { name: 'Soft theme preview' })
+  await soft.getByRole('button', { name: 'New idea' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Soft theme details' })
   await expect(dialog).toBeVisible()
   const boundary = page.locator('.bbb-modal-overlay')
-  await expect(boundary).toHaveAttribute('data-bbb-brand', 'studio')
+  await expect(boundary).toHaveAttribute('data-bbb-brand', 'soft')
   await expect(boundary).toHaveAttribute('data-bbb-mode', 'dark')
   await expect(boundary).toHaveAttribute('data-bbb-density', 'compact')
   await page.keyboard.press('Escape')
-  await expect(studio.getByRole('button', { name: 'New idea' })).toBeFocused()
+  await expect(soft.getByRole('button', { name: 'New idea' })).toBeFocused()
   const downloadPromise = page.waitForEvent('download')
-  await studio.getByRole('button', { name: 'Export Studio CSS' }).click()
+  await soft.getByRole('button', { name: 'Export Soft CSS' }).click()
   const download = await downloadPromise
-  expect(download.suggestedFilename()).toBe('studio-theme.css')
+  expect(download.suggestedFilename()).toBe('soft-theme.css')
   const stream = await download.createReadStream()
   let css = ''
   for await (const chunk of stream!) css += chunk.toString()
@@ -51,7 +51,7 @@ test('appearance persists, scoped brands reach portals, and CSS exports contain 
   )
 })
 
-for (const brand of ['bbb', 'studio'])
+for (const brand of ['bbb', 'soft'])
   for (const mode of ['light', 'dark']) {
     test(`${brand} ${mode} passes live contrast and page accessibility checks`, async ({
       page,
@@ -202,7 +202,7 @@ test('sliders clamp values and segmented controls skip disabled options', async 
   await page.keyboard.press('End')
   await expect(minimum).toHaveValue('80')
   const segments = await example(page, 'Segmented control')
-  const unavailable = segments.locator('.bbb-filters__option').filter({ hasText: 'Year' })
+  const unavailable = segments.locator('.bbb-segmented__option').filter({ hasText: 'Year' })
   const resting = await unavailable.evaluate(element => getComputedStyle(element).backgroundColor)
   await unavailable.hover()
   await expect(unavailable).toHaveCSS('background-color', resting)
@@ -317,14 +317,14 @@ test('system mode responds to OS changes and token overrides reach a scoped dial
   await expect(page.locator('#root > [data-bbb-theme]')).toHaveAttribute('data-bbb-mode', 'light')
   const card = await example(page, 'Themes', 'Themes')
   await card.getByRole('switch', { name: 'Pill-shaped action buttons' }).check()
-  const studio = card.getByRole('group', { name: 'Studio theme preview' })
-  await studio.getByRole('button', { name: 'New idea' }).click()
+  const soft = card.getByRole('group', { name: 'Soft theme preview' })
+  await soft.getByRole('button', { name: 'New idea' }).click()
   const overlay = page.locator('.bbb-modal-overlay')
   expect(await overlay.evaluate(element => getComputedStyle(element).getPropertyValue('--bbb-button-radius').trim())).toBe('999px')
 })
 
 test('new calendars and multi-select retain contrast and keyboard dismissal in dark mobile overlays', async ({ page }) => {
-  await page.evaluate(() => localStorage.setItem('bbb-gallery-appearance', JSON.stringify({ brand: 'studio', mode: 'dark' })))
+  await page.evaluate(() => localStorage.setItem('bbb-gallery-appearance', JSON.stringify({ brand: 'soft', mode: 'dark' })))
   await page.reload()
   await page.setViewportSize({ width: 390, height: 844 })
   for (const name of ['Date picker', 'Date range picker', 'Multi-select']) {

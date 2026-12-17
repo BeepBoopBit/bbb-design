@@ -16,11 +16,11 @@ test('brand contracts reject incomplete, misspelled, circular and unsafe values;
   await page.goto('/gallery')
   const result = await page.evaluate(async () => {
     // Vite serves the same public helpers that the library exports.
-    const { bbbBrand, studioBrand, createBrand } = await import('/src/foundations/brands.ts')
+    const { bbbBrand, softBrand, createBrand } = await import('/src/foundations/brands.ts')
     const { validateBrand, serializeBrand, parseBrand, brandToCSS } = await import('/src/foundations/brandValidation.ts')
     const { exampleBrands } = await import('/src/pages/Gallery/branding/exampleBrands.ts')
     const { checkBrandContrast } = await import('/src/foundations/brandContrast.ts')
-    const custom = createBrand({ id: 'consumer', name: 'Consumer', extends: studioBrand, tokens: { '--bbb-button-radius': 'var(--bbb-radius-full)' } })
+    const custom = createBrand({ id: 'consumer', name: 'Consumer', extends: softBrand, tokens: { '--bbb-button-radius': 'var(--bbb-radius-full)' } })
     const cases = [
       { ...custom, schemaVersion: 2 },
       { ...custom, modes: { light: custom.modes.light } },
@@ -33,7 +33,7 @@ test('brand contracts reject incomplete, misspelled, circular and unsafe values;
       { ...custom, logo: { type: 'image', light: 'javascript:alert(1)', label: 'Unsafe' } },
     ]
     return {
-      defaults: [bbbBrand, studioBrand, custom].map(brand => validateBrand(brand)),
+      defaults: [bbbBrand, softBrand, custom].map(brand => validateBrand(brand)),
       rejected: cases.map(brand => validateBrand(brand).length > 0),
       roundtrip: parseBrand(serializeBrand(custom)), css: brandToCSS(custom),
       contrast: exampleBrands.map(brand => ({ id: brand.id, checks: checkBrandContrast(brand) })),
@@ -52,7 +52,7 @@ test('brand contracts reject incomplete, misspelled, circular and unsafe values;
 
 test('each brand reaches navigation, fields, tables, menus and modal logos in both modes', async ({ page }) => {
   const card = await workspace(page)
-  for (const [name, id] of [['BBB', 'bbb'], ['Studio', 'studio'], ['Fieldnotes', 'fieldnotes']]) {
+  for (const [name, id] of [['BBB', 'bbb'], ['Soft', 'soft'], ['Fieldnotes', 'fieldnotes']]) {
     await choose(page, 'Starter brand', name)
     await expect(card.getByRole('button', { name: 'Save preset', exact: true })).toBeEnabled()
     for (const mode of ['Light', 'Dark']) {
@@ -113,12 +113,12 @@ test('workspace blocks failing contrast, persists a preset, and round-trips JSON
   await page.reload()
   await page.getByRole('searchbox', { name: 'Search gallery' }).fill('Brand workspace')
   await expect(card.getByRole('textbox', { name: 'Brand name', exact: true })).toHaveValue('My studio')
-  await choose(page, 'Starter brand', 'Studio')
+  await choose(page, 'Starter brand', 'Soft')
   await card.getByRole('tab', { name: 'Import', exact: true }).click()
   await card.getByRole('textbox', { name: 'Import brand JSON' }).fill('{"schemaVersion":99}')
   await card.getByRole('button', { name: 'Import preset', exact: true }).click()
   await expect(card.getByRole('textbox', { name: 'Import brand JSON' })).toHaveAttribute('aria-invalid', 'true')
-  await expect(card.locator('.brand-sample')).toHaveAttribute('data-bbb-brand', 'studio')
+  await expect(card.locator('.brand-sample')).toHaveAttribute('data-bbb-brand', 'soft')
   await card.getByRole('textbox', { name: 'Import brand JSON' }).fill(json)
   await card.getByRole('button', { name: 'Import preset', exact: true }).click()
   await expect(card.locator('.brand-sample')).toHaveAttribute('data-bbb-brand', 'my-studio')
@@ -149,9 +149,9 @@ test('image logos follow the color mode and exported CSS works on a static bound
   await page.route('**/brand-test-*.svg', route => route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="30"><text y="24">Example</text></svg>' }))
   const card = await workspace(page)
   const json = await page.evaluate(async () => {
-    const { createBrand, studioBrand } = await import('/src/foundations/brands.ts')
+    const { createBrand, softBrand } = await import('/src/foundations/brands.ts')
     const { serializeBrand, brandToCSS } = await import('/src/foundations/brandValidation.ts')
-    const brand = createBrand({ id: 'asset-brand', name: 'Asset brand', extends: studioBrand,
+    const brand = createBrand({ id: 'asset-brand', name: 'Asset brand', extends: softBrand,
       logo: { type: 'image', light: '/brand-test-light.svg', dark: '/brand-test-dark.svg', label: 'Asset brand' } })
     const style = document.createElement('style'); style.textContent = brandToCSS(brand); document.head.append(style)
     const probe = document.createElement('div'); probe.className = 'bbb-theme'; probe.dataset.bbbTheme = ''; probe.dataset.bbbBrand = brand.id; probe.dataset.bbbMode = 'dark'; probe.id = 'exported-brand-check'; document.body.append(probe)

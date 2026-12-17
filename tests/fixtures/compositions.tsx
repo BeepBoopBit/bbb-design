@@ -24,7 +24,7 @@ export function Fixture() {
   const [result, setResult] = useState('')
   const input = useRef<HTMLInputElement>(null)
   const textarea = useRef<HTMLTextAreaElement>(null)
-  return <ThemeProvider mode={params.get('mode') === 'dark' ? 'dark' : 'light'} brand={params.get('brand') === 'studio' ? 'studio' : 'bbb'} density={params.get('density') === 'compact' ? 'compact' : 'comfortable'} locale={params.get('locale') ?? 'en-US'}>
+  return <ThemeProvider mode={params.get('mode') === 'dark' ? 'dark' : 'light'} brand={params.get('brand') === 'soft' ? 'soft' : 'bbb'} density={params.get('density') === 'compact' ? 'compact' : 'comfortable'} locale={params.get('locale') ?? 'en-US'}>
     <main style={{ display: 'grid', gap: 'var(--bbb-space-6)', padding: 'var(--bbb-space-4)', maxWidth: '42rem', margin: 'auto' }}>
       <h1>Composition controls</h1>
       <ButtonGroupPreview />

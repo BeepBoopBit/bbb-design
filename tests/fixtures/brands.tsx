@@ -4,9 +4,9 @@ import { ThemeProvider } from '../../src/components/ThemeProvider/ThemeProvider'
 import { BrandLogo } from '../../src/components/BrandLogo/BrandLogo'
 import { Button } from '../../src/components/Button/Button'
 import { Dialog } from '../../src/components/Dialog/Dialog'
-import { createBrand, studioBrand } from '../../src/foundations/brands'
+import { createBrand, softBrand } from '../../src/foundations/brands'
 
-const brand = createBrand({ id: 'consumer', name: 'Consumer', extends: studioBrand,
+const brand = createBrand({ id: 'consumer', name: 'Consumer', extends: softBrand,
   tokens: { '--bbb-duration-fast': 'var(--bbb-duration-spin)' } })
 createRoot(document.getElementById('root')!).render(
   <ThemeProvider brand={brand} mode="system" tokens={{ '--bbb-button-radius': 'var(--bbb-radius-full)' }} data-testid="parent">

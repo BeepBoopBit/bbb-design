@@ -1,0 +1,7 @@
+.todo-preview-frame { height: 34rem; border-radius: var(--bbb-radius-lg); overflow: hidden; box-shadow: 0 0 0 var(--bbb-border-width) var(--bbb-color-border); }
+.todo-preview-list { display: grid; gap: var(--bbb-space-2); width: 100%; }
+.todo-preview-list .bbb-task-row + .bbb-task-row { margin-top: 0; }
+.todo-preview-streak { margin: 0; padding: var(--bbb-space-3); border-radius: var(--bbb-radius-md); box-shadow: 0 0 0 var(--bbb-border-width) var(--bbb-color-border); font-size: var(--bbb-font-size-sm); font-weight: var(--bbb-font-weight-semibold); }
+.todo-preview-inspector { padding: var(--bbb-space-4) var(--bbb-space-5); }
+.todo-preview-inspector__bar { display: flex; align-items: center; justify-content: space-between; color: var(--bbb-color-text-muted); font-size: var(--bbb-font-size-sm); }
+.todo-preview-inspector h4 { margin: var(--bbb-space-4) 0 var(--bbb-space-5); font-family: var(--bbb-font-heading); font-size: var(--bbb-font-size-xl); font-weight: var(--bbb-font-weight-bold); letter-spacing: var(--bbb-letter-spacing-tight); line-height: var(--bbb-line-height-tight); }

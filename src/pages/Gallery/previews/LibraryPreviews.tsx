@@ -48,7 +48,7 @@ export function SeparatorPreview() {
 }
 
 export function NativeSelectPreview() {
-  const [variant, setVariant] = useState<FieldVariant>('filled')
+  const [variant, setVariant] = useState<FieldVariant>('outlined')
   const [result, setResult] = useState('')
   return <form className="library-preview" aria-label="Native select example" onReset={() => setResult('')}
     onSubmit={event => { event.preventDefault(); setResult(String(new FormData(event.currentTarget).get('region'))) }}>

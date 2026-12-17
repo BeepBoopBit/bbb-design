@@ -286,7 +286,9 @@
 }
 
 @media (prefers-contrast: more), (forced-colors: active) {
-  .bbb-field__surface {
+  /* Must outrank every field style (filled, subtle and plain set their own stroke). */
+  .bbb-field__surface,
+  .bbb-field__surface[data-variant] {
     --bbb-field-stroke: var(--bbb-color-border-strong);
   }
   .bbb-field__surface:focus-within,

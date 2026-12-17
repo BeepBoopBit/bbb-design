@@ -165,7 +165,7 @@ test('navigation examples keep every destination clickable beyond the preview bo
 
 test('dark compact RTL previews retain theme, fit narrow screens, and pass accessibility checks', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 })
-  await page.goto(`${fixture}?mode=dark&brand=studio&density=compact&locale=ar`)
+  await page.goto(`${fixture}?mode=dark&brand=soft&density=compact&locale=ar`)
   await page.getByRole('button', { name: 'Learn', exact: true }).click()
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   const panel = page.locator('.bbb-navigation-menu__panel:visible')
@@ -175,7 +175,7 @@ test('dark compact RTL previews retain theme, fit narrow screens, and pass acces
   await page.keyboard.press('Escape')
   await page.getByRole('link', { name: 'Project link', exact: true }).focus()
   await expect(page.locator('.bbb-hover-card')).toHaveAttribute('data-bbb-mode', 'dark')
-  await expect(page.locator('.bbb-hover-card')).toHaveAttribute('data-bbb-brand', 'studio')
+  await expect(page.locator('.bbb-hover-card')).toHaveAttribute('data-bbb-brand', 'soft')
   await expect(page.locator('.bbb-hover-card')).toHaveAttribute('dir', 'rtl')
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)

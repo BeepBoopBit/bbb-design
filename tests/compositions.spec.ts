@@ -121,14 +121,14 @@ test('collapsible supports a custom trigger, external state, hidden focus target
 
 test('drawer anchors to the bottom, contains focus, scrolls its body, and restores focus through nested overlays', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 700 })
-  await page.goto('/tests/fixtures/compositions.html?mode=dark&brand=studio&locale=ar&density=compact')
+  await page.goto('/tests/fixtures/compositions.html?mode=dark&brand=soft&locale=ar&density=compact')
   const trigger = page.getByRole('button', { name: 'Open controlled drawer' })
   await trigger.click()
   const dialog = page.getByRole('dialog', { name: 'Drawer settings' })
   await expect(page.getByRole('textbox', { name: 'Drawer name' })).toBeFocused()
   const modal = page.locator('.bbb-modal-overlay--bottom .bbb-modal')
   await expect.poll(async () => Math.round((await modal.boundingBox())!.y + (await modal.boundingBox())!.height)).toBe(700)
-  await expect(page.locator('.bbb-modal-overlay--bottom')).toHaveAttribute('data-bbb-brand', 'studio')
+  await expect(page.locator('.bbb-modal-overlay--bottom')).toHaveAttribute('data-bbb-brand', 'soft')
   await expect(page.locator('.bbb-modal-overlay--bottom')).toHaveAttribute('data-bbb-mode', 'dark')
   const body = dialog.locator('.bbb-dialog__body')
   expect(await body.evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true)
@@ -210,7 +210,7 @@ for (const id of ['button-group', 'toggle', 'toggle-group', 'input-group', 'coll
 
 test('dark compact RTL controls and an open drawer pass accessibility checks', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/tests/fixtures/compositions.html?mode=dark&brand=studio&locale=ar&density=compact')
+  await page.goto('/tests/fixtures/compositions.html?mode=dark&brand=soft&locale=ar&density=compact')
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   await page.getByRole('button', { name: 'Open controlled drawer' }).click()
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
