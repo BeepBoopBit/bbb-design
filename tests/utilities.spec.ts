@@ -239,8 +239,16 @@ for (const mode of ['light', 'dark']) test(`new examples reflow with enlarged te
   test.setTimeout(120000)
   await page.addInitScript(mode => localStorage.setItem('bbb-gallery-appearance', JSON.stringify({ mode, brand: 'bbb', density: 'comfortable' })), mode)
   const ids = ['theme-switcher', 'appearance-settings', 'account-menu', 'workspace-switcher', 'copy-button', 'code-block', 'keyboard-shortcut', 'loading-indicator', 'status-indicator', 'banner', 'bulk-action-bar', 'notification-center', 'split-pane', 'tree-view', 'context-menu', 'media-preview', 'command-menu']
+  await example(page, ids[0])
   for (const id of ids) {
-    const card = await example(page, id)
+    // Switch items in place: 17 full reloads of the unbundled dev server exhaust Chrome's request budget.
+    await page.evaluate(id => {
+      history.pushState(null, '', `/gallery?item=${id}`)
+      dispatchEvent(new PopStateEvent('popstate'))
+    }, id)
+    const card = page.locator(`article[aria-labelledby="${id}-title"]`)
+    await expect(card).toBeVisible()
+    await expect(page.getByRole('article')).toHaveCount(1)
     await page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
     for (const width of [1440, 390, 320]) {
       await page.setViewportSize({ width, height: 1000 })
