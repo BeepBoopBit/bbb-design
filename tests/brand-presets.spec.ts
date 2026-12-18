@@ -267,7 +267,8 @@ test('image logos follow the color mode, and nested modes resolve from the prese
 })
 
 for (const mode of ['light', 'dark'] as const) test(`the theme studio stays accessible at narrow widths and enlarged text in ${mode}`, async ({ page }) => {
-  await page.emulateMedia({ colorScheme: mode })
+  // Reduced motion settles theme color transitions, so axe measures final colors.
+  await page.emulateMedia({ colorScheme: mode, reducedMotion: 'reduce' })
   await studio(page)
   await page.getByRole('button', { name: 'Create a theme from Citrus' }).click()
   await expect(review(page)).toHaveText('54 contrast checks pass across light and dark.')
