@@ -188,8 +188,15 @@ test('advanced tokens win over seeds, reject invalid values, and gate exports on
   await expect(sample(page)).toHaveCSS('--bbb-radius-md', '0.25rem')
 })
 
-test('themes export as presets, import back, and travel as share links', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+test('themes export as presets, import back, and travel as share links', async ({ page }) => {
+  // Clipboard permissions are Chromium-only; a stub keeps the check the same in every engine.
+  await page.addInitScript(() => {
+    let copied = ''
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+      writeText: async (text: string) => { copied = text },
+      readText: async () => copied,
+    } })
+  })
   await studio(page)
   await page.getByRole('button', { name: 'Create a theme from Grape' }).click()
   await page.getByRole('textbox', { name: 'Theme name' }).fill('Night shift')

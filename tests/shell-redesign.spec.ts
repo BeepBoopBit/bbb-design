@@ -88,8 +88,11 @@ test('branded shell is the default and document layout preserves each workspace 
   const shell = page.getByRole('group', { name: 'Workspace shell example', exact: true })
   await expect(shell.locator('.workspace-shell__desktop-toggle .bbb-brand-logo')).toBeVisible()
   await shell.getByRole('navigation', { name: 'Studio desktop navigation' }).getByRole('link', { name: 'Projects 3' }).click()
+  // Navigation moves focus to the page heading; let it settle before using the keyboard elsewhere.
+  await expect(shell.getByRole('heading', { name: 'Projects', exact: true })).toBeFocused()
   const variants = page.getByRole('radiogroup', { name: 'Workspace layout', exact: true })
-  await variants.getByRole('radio', { name: 'Branded', exact: true }).focus()
+  const branded = variants.getByRole('radio', { name: 'Branded', exact: true })
+  await branded.focus()
   await page.keyboard.press('ArrowRight')
   await expect(variants.getByRole('radio', { name: 'Document', exact: true })).toBeChecked()
   const document = page.getByRole('group', { name: 'Document workspace example', exact: true })
