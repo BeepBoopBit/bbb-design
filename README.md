@@ -254,7 +254,7 @@ failures are written to the ignored `test-results/` directory. Runtime UI librar
 are split into a separate production chunk for caching.
 
 `npm run release:prepare` stages the site, source registry, and CLI tarball locally.
-GitHub Actions runs release, browser, visual, hosting, and packed-consumer checks
+GitHub Actions runs release, browser, hosting, and packed-consumer checks
 only when a Git tag is pushed. Passing checks deploy that tag's checked site to
 `ui.beepboopbit.com`. Once npm trusted publishing is configured and enabled, new
 CLI versions publish after deployment verification. Branch pushes and pull requests
@@ -269,7 +269,8 @@ with VoiceOver or other assistive technology.
 
 The completion suite also runs in Firefox and WebKit through `test:browsers`.
 Visual baselines cover brands, modes, density, RTL, enlarged text, and key overlays.
-Use `npm run test:container -- --project=visual` for the pinned rendering environment;
+The baselines are local and gitignored; generate and compare them with
+`npm run test:container -- --project=visual` in the pinned rendering environment;
 see [the quality guide](docs/QUALITY.md) for browser setup and snapshot review.
 
 New foundations cover content conventions and internationalization. ThemeProvider

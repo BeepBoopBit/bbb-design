@@ -90,7 +90,8 @@ podman run --rm --init --ipc=host --security-opt label=disable \
 
 Docker can run the same image; omit the Podman-specific security option and set
 the user as described in [QUALITY.md](QUALITY.md). Browser screenshot comparisons
-must use the pinned image. Review differences before changing baselines.
+must use the pinned image. Review differences before changing baselines. Baselines
+are local (gitignored), so run the visual project before tagging; CI does not.
 
 ## Cloudflare setup
 
@@ -138,7 +139,7 @@ includes the complete historical registry and a hashed deployment configuration.
 `push.tags: ['**']`. Branch pushes, pull requests, and manual dispatch do not run
 it. Tag deletion does not run its jobs. It uses Node 24, a locked npm install, and Playwright's
 `v1.63.0-noble` image. It runs release preparation, the cross-browser completion
-suite, reviewed visual comparisons, the independent packed-CLI consumer, and the
+suite, the independent packed-CLI consumer, and the
 local Cloudflare checks below.
 Changing the locked Playwright version requires updating the workflow image too.
 

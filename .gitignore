@@ -44,3 +44,6 @@ registry-dist
 .wrangler/
 /.lore/
 /.sonar/
+
+# Visual baselines are generated locally in the pinned container, not committed
+tests/screenshots/

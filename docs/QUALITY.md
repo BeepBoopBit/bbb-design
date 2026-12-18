@@ -70,7 +70,8 @@ the project, including node_modules, and starts the test server inside the conta
 Run `npm ci` first. Browser downloads are included in the image; the first run may
 download the image. Traces and failure screenshots remain in the unique temporary
 directory printed by the runner, so concurrent workspace checks do not delete them.
-Reviewed screenshot baselines stay under `tests/screenshots/` in the project.
+Screenshot baselines live under `tests/screenshots/`. They are gitignored and
+kept locally, not committed, so the release workflow does not compare them.
 The runner chooses an available test-server port; set `BBB_TEST_PORT` to select
 one explicitly. Native runs keep port 5180 unless overridden.
 
@@ -79,7 +80,7 @@ npm run test:container -- --project=chromium --project=firefox --project=webkit
 npm run test:container -- --project=visual
 ```
 
-Use this pinned environment for the committed Linux screenshot baselines. Fonts
+Use this pinned environment for the local Linux screenshot baselines. Fonts
 and platform rendering can differ on a host machine. Playwright documents the
 [container setup](https://playwright.dev/docs/docker) and why
 [screenshots depend on the rendering environment](https://playwright.dev/docs/test-snapshots).
@@ -92,7 +93,8 @@ densities, desktop/mobile, Arabic, enlarged text, calendars, commands, and table
 Screenshot-only CSS hides the surrounding sticky Gallery header so it cannot
 obscure component captures. Component styles are preserved.
 
-After an intentional design change, generate candidates in the pinned environment:
+On a fresh clone, or after an intentional design change, generate baselines in the
+pinned environment:
 
 ```sh
 npm run test:container -- --project=visual --update-snapshots
