@@ -177,7 +177,10 @@ try {
   // app's custom brand as well as ordinary built-in CSS, without touching BBB.
   const tokensPath = resolve(src, 'bbb/foundations/tokens.css')
   const original = await readFile(tokensPath, 'utf8')
-  await writeFile(tokensPath, original.replace('--bbb-brand-ember: #bd542f;', '--bbb-brand-ember: #123456;'))
+  // The primary button fills with the Standard brand's accent swatch.
+  const editedTokens = original.replace('--bbb-brand-accent: #18181b;', '--bbb-brand-accent: #123456;')
+  if (editedTokens === original) throw new Error('Update the copied-token edit: --bbb-brand-accent: #18181b; was not found in tokens.css.')
+  await writeFile(tokensPath, editedTokens)
   run(process.execPath, ['src/bbb/foundations/sync-tokens.mjs'])
   const originalButton = await readFile(resolve(src, 'bbb/components/Button/Button.tsx'), 'utf8')
   await writeFile(resolve(src, 'bbb/components/Button/Button.tsx'), originalButton.replace('      {...props}\n', '      {...props}\n      data-source-owned="true"\n'))
