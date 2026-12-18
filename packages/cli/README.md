@@ -33,7 +33,7 @@ npx @beepboopbit/ui@latest list
 npx @beepboopbit/ui@latest add button text-field dialog
 ```
 
-The app must already use React and React DOM 19.2.x, TypeScript 6.x, Vite, and
+The app must already use React and React DOM 19.2.x, TypeScript 6.x or 7.x, Vite, and
 plain CSS. Existing compatible React 19.x declarations starting at 19.2 are
 accepted. Other frameworks and package managers need separate support.
 
@@ -97,7 +97,7 @@ npm ci
 npm run build:registry
 npm run cli -- init --cwd ../my-app --registry ./registry-dist --dry-run
 npm run pack:cli
-npm exec --package=./.copy-consumer/beepboopbit-ui-0.1.3.tgz -- bbb-ui --help
+npm exec --package=./.copy-consumer/beepboopbit-ui-0.1.4.tgz -- bbb-ui --help
 ```
 
 The tarball filename follows this package's version. See

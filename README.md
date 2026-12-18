@@ -12,7 +12,7 @@ Copy the source into your app, customize it, and own the files.
 
 ## Add to your app
 
-Use Node.js 24 and npm with an existing React 19.2.x, TypeScript 6.x, Vite app
+Use Node.js 24 and npm with an existing React 19.2.x, TypeScript 6.x or 7.x, Vite app
 using plain CSS. [Create an app first](docs/ADOPTION.md#create-an-app) if needed.
 Run the published installer inside your app. The CLI downloads components from
 the [live source registry](https://ui.beepboopbit.com/r/manifest.json); no BBB

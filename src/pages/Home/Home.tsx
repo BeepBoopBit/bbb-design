@@ -163,7 +163,7 @@ export function Home() {
 
     <section className="home-start" aria-labelledby="start-heading">
       <div className="home-section-copy"><span className="site-eyebrow">From browsing to building</span><h2 id="start-heading" className="site-section-heading">Start with one good piece.</h2><p>Set up BBB in your React app, add a component, and build from there. The installer copies the files. You take it from there.</p><Link href={sitePath('getting-started')}>Read the setup guide <Icon name="arrow-right" /></Link></div>
-      <div className="home-install"><div className="home-install__label"><Icon name="square-terminal" /><span>In your existing React app</span></div><CodeBlock language="sh" label="Install BBB" code={'npx @beepboopbit/ui@latest init\nnpx @beepboopbit/ui@latest add button'} /><p>React 19.2 · TypeScript 6 · Vite · Node.js 24</p></div>
+      <div className="home-install"><div className="home-install__label"><Icon name="square-terminal" /><span>In your existing React app</span></div><CodeBlock language="sh" label="Install BBB" code={'npx @beepboopbit/ui@latest init\nnpx @beepboopbit/ui@latest add button'} /><p>React 19.2 · TypeScript 6–7 · Vite · Node.js 24</p></div>
     </section>
     <SiteFooter />
   </>

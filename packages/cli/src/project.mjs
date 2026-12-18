@@ -20,7 +20,7 @@ export async function readProject(directory) {
   if (!pkg || typeof pkg !== 'object' || Array.isArray(pkg)) throw new Error(`Expected a package object in ${packagePath}.`)
   if ((pkg.packageManager && !pkg.packageManager.startsWith('npm@')) || await exists(resolve(root, 'pnpm-lock.yaml')) || await exists(resolve(root, 'yarn.lock')) || await exists(resolve(root, 'bun.lock')) || await exists(resolve(root, 'bun.lockb'))) throw new Error('This CLI currently supports npm projects. Use manual source copying for other package managers.')
   const deps = declarations(pkg)
-  for (const [name, range] of [['react', '>=19.2.0 <20'], ['react-dom', '>=19.2.0 <20'], ['typescript', '>=6 <7']]) {
+  for (const [name, range] of [['react', '>=19.2.0 <20'], ['react-dom', '>=19.2.0 <20'], ['typescript', '>=6 <8']]) {
     const declared = semver.validRange(deps[name])
     if (!deps[name] || !declared || !semver.subset(declared, range)) throw new Error(`This source release requires ${name} ${range}. Review your project's declared version first.`)
     const installed = await installedVersion(root, name)

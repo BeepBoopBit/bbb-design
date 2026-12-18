@@ -121,6 +121,18 @@ test('dependency conflicts, unsupported hosts, and npm failure leave sources and
   await assert.rejects(init(root), /supports npm/)
 })
 
+test('TypeScript 6 and 7 apps are accepted; TypeScript 5 and 8 are not', async () => {
+  for (const [typescript, accepted] of [['~6.0.2', true], ['~7.0.2', true], ['^7.0.0', true], ['~5.9.0', false], ['^8.0.0', false], ['>=6', false]]) {
+    const root = await app()
+    const pkgPath = resolve(root, 'package.json')
+    const pkg = await json(pkgPath)
+    pkg.devDependencies.typescript = typescript
+    await writeFile(pkgPath, JSON.stringify(pkg))
+    if (accepted) await init(root)
+    else await assert.rejects(init(root), /requires typescript >=6 <8/)
+  }
+})
+
 test('setup rechecks files after dependency installation and rejects symbolic destinations', async () => {
   const root = await app()
   await assert.rejects(invoke(root, ['init', '--registry', registryPath], { install: async () => {

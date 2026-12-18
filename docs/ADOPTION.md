@@ -9,7 +9,7 @@ The [component library](https://ui.beepboopbit.com/components),
 Run the installer with `npx` inside your app, or [copy a downloaded bundle](#copy-a-downloaded-bundle).
 
 Before you begin, install Node.js 24 and npm. Your app must use React and
-React DOM 19.2.x, TypeScript 6.x, Vite, and plain CSS. Next.js and other frameworks
+React DOM 19.2.x, TypeScript 6.x or 7.x, Vite, and plain CSS. Next.js and other frameworks
 need separate compatibility checks. The installer adds required packages such as
 React Aria, Lucide, and date utilities automatically.
 
@@ -123,6 +123,19 @@ ThemeProvider supplies typography, appearance, locale, direction, and overlay
 support. Wrap your app or the area using BBB once, keeping fields and dialogs
 inside that provider. The example follows the system's light/dark preference;
 set `mode="light"` or `mode="dark"` to choose explicitly.
+
+BBB's type uses Onest for text, Parkinsans for headings, and Martian Mono for code.
+The copied source names these fonts but does not bundle them, so without this step
+your app falls back to system fonts. Load them in `my-app/index.html`, inside `<head>`:
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@400..700&family=Onest:wght@400..700&family=Martian+Mono:wght@400..500&display=swap" rel="stylesheet" />
+```
+
+You can self-host the same fonts instead, or point the `--bbb-font-*` tokens at
+your own.
 
 You also installed TextField and Dialog. Import them from the copied files, then
 place the dialog inside the same ThemeProvider:

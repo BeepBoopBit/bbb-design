@@ -26,9 +26,12 @@ try {
   const lock = JSON.parse(await readFile(resolve(projectRoot, 'package-lock.json'), 'utf8'))
   const pkg = JSON.parse(await readFile(resolve(projectRoot, 'package.json'), 'utf8'))
   const versions = names => Object.fromEntries(names.map(name => [name, lock.packages[`node_modules/${name}`].version]))
+  // BBB_CONSUMER_TYPESCRIPT checks the copied source against another supported
+  // TypeScript line (for example ~7.0.2) instead of the repository's own.
+  const typescript = process.env.BBB_CONSUMER_TYPESCRIPT
   await writeFile(resolve(directory, 'package.json'), JSON.stringify({ name: 'bbb-source-consumer-check', private: true, type: 'module',
     dependencies: versions(['react', 'react-dom', ...(packedCLI ? [] : Object.keys(pkg.dependencies))]),
-    devDependencies: versions(['@types/react', '@types/react-dom', 'typescript', 'vite', '@vitejs/plugin-react']) }, null, 2))
+    devDependencies: { ...versions(['@types/react', '@types/react-dom', 'typescript', 'vite', '@vitejs/plugin-react']), ...(typescript ? { typescript } : {}) } }, null, 2))
   const run = (command, args) => execFileSync(command, args, { cwd: directory, stdio: 'inherit', env: { ...process.env, CI: '1' } })
   // Give init a real Vite entrypoint and imported app stylesheet to discover.
   await writeFile(resolve(src, 'main.tsx'), "import './index.css'\n")
@@ -85,6 +88,7 @@ try {
   await writeFile(resolve(directory, 'tsconfig.json'), JSON.stringify({ compilerOptions: { target: 'ES2023', lib: ['ES2023', 'DOM', 'DOM.Iterable'],
     module: 'ESNext', moduleResolution: 'Bundler', jsx: 'react-jsx', strict: true, skipLibCheck: true, noEmit: true, verbatimModuleSyntax: true }, include: ['src'] }, null, 2))
   if (!packedCLI) run('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund'])
+  run(process.execPath, ['node_modules/typescript/bin/tsc', '--version'])
   run(process.execPath, ['node_modules/typescript/bin/tsc', '--noEmit'])
   run(process.execPath, ['node_modules/vite/bin/vite.js', 'build'])
   const port = await new Promise((resolvePort, reject) => {

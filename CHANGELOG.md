@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### 0.5.1: TypeScript 7 support (source 0.5.1, CLI 0.1.4)
+
+- **TypeScript 7.** The installer and source releases accept TypeScript 6.x or
+  7.x. New `npm create vite` apps ship TypeScript 7, which `init` refused before.
+  Releases now also typecheck and build every copied bundle under TypeScript 7.
+- **Fonts in the guide.** Getting started shows how to load Onest, Parkinsans, and
+  Martian Mono; the copied source names them but does not bundle them.
+- **Deployment checks** back off when the host rate-limits verification requests.
+- Visual screenshot baselines are no longer committed; generate them locally in
+  the pinned container.
+
 ### 0.5.0: Soft rebrand (source 0.5.0, CLI 0.1.3)
 
 Breaking for copied source; update components and foundations together.

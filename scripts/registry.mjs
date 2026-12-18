@@ -188,7 +188,7 @@ export async function createRegistry({ checkTokens = false } = {}) {
       type: 'registry:item', title: definition.title, description, dependencies, files, docs: setup,
       categories: [definition.category], meta: { bbb: { schemaVersion: config.schemaVersion, release: pkg.version, targetRoot: config.targetRoot,
         category: definition.category, entrypoints, design: catalog.find(item => gallery[item.id] === definition.name)?.design,
-        compatibility: { react: '>=19.2.0 <20', typescript: '>=6 <7', framework: 'Vite', styling: 'CSS' },
+        compatibility: { react: '>=19.2.0 <20', typescript: '>=6 <8', framework: 'Vite', styling: 'CSS' },
         components: [...new Set([...sources.keys()].filter(path => path.startsWith('src/components/') && !path.endsWith('.md')).map(path => slug(path.split('/')[2])))].sort(),
         hashes: Object.fromEntries(files.map(file => [file.target, hash(file.content)])) } } })
   }

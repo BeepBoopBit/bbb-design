@@ -39,6 +39,10 @@ jobs:
       - run: npm run test:hosting -- --reporter=line --max-failures=5
       - run: npm run test:browsers -- --reporter=line --max-failures=5
       - run: npm run test:release:consumer
+      - name: Check the copied source with TypeScript 7
+        run: npm run test:release:consumer
+        env:
+          BBB_CONSUMER_TYPESCRIPT: '~7.0.2'
       - name: Upload checked release files
         uses: actions/upload-artifact@v7
         with:
