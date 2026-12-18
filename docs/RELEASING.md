@@ -10,7 +10,7 @@ The current repository versions are:
 
 | Artifact | Identity | Version |
 | --- | --- | --- |
-| Editable source | Root `bbb-design` package version | `0.4.5` (local candidate) |
+| Editable source | Root `bbb-design` package version | `0.5.0` |
 | Installer | npm `@beepboopbit/ui`, command `bbb-ui` | `0.1.3` |
 
 Source 0.2.0 remains frozen and available on the live registry. Repository changes
@@ -160,8 +160,8 @@ to deploy, push it to `main`, then create and push a version tag pointing to it:
 
 ```sh
 git push origin main
-git tag -a v0.4.5 -m "Release source 0.4.5 and CLI 0.1.3"
-git push origin v0.4.5
+git tag -a v0.5.0 -m "Release source 0.5.0 and CLI 0.1.3"
+git push origin v0.5.0
 ```
 
 Creating a local tag does not deploy. Pushing the tag starts all release checks

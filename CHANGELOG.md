@@ -2,11 +2,11 @@
 
 ## Unreleased
 
-### 0.5.0: Soft rebrand (source candidate, not frozen)
+### 0.5.0: Soft rebrand (source 0.5.0, CLI 0.1.3)
 
 Breaking for copied source; update components and foundations together.
 
-- **Neutral default brand.** BBB now ships ink on white with true greys, a paper
+- **Neutral default brand, now called Standard.** BBB now ships ink on white with true greys, a paper
   chrome behind an inset white canvas, and a blue for supporting details, so a
   product can put its own brand on top. Brand swatches are renamed to
   `--bbb-brand-ink`, `-accent`, `-support`, `-tint`, and `-paper`
@@ -36,6 +36,13 @@ Breaking for copied source; update components and foundations together.
   and data in context) and component examples (app shell, colored checkbox,
   priority task row, brand logo, filter group, document workspace). Large
   examples load on demand.
+- **Sidebar colors:** `--bbb-color-sidebar-*` tokens and the `.bbb-sidebar-region`
+  class give a sidebar its own readable color family (match, tinted, dark, accent).
+- **SidebarNavigation:** on the collapsed rail, a collapsible section or an item
+  with children is one icon that opens its pages in a menu beside the rail.
+- **Docs site:** sections in the top bar, a full-height icon-led sidebar that
+  slides in from home, and a Theme studio (`/themes`) for building, saving and
+  applying custom themes across the site, with ten starter themes.
 
 Local source candidate `0.4.5`; installer version remains unchanged.
 
